@@ -35,18 +35,18 @@ const daData: ServicePageData = {
   lang: "da",
   alternates,
   path: "/b2b",
-  name: "B2B-samarbejde",
-  serviceType: "Malerarbejde for virksomheder og samarbejde med andre firmaer",
-  title: "Malerfirma til virksomheder | B2B-samarbejde – MAN MALER",
+  name: "Leje af malere til firmaer",
+  serviceType: "Udlejning af malere og malerhold til firmaer og entreprenører",
+  title: "Leje af malere til firmaer & entreprenører – MAN MALER",
   description:
-    "MAN MALER samarbejder med virksomheder, entreprenører og ejendomsadministratorer om malerarbejde. Fast kontaktperson, klar tidsplan og gratis tilbud.",
+    "Brug for flere malere? MAN MALER stiller erfarne malere og malerhold til rådighed for entreprenører og firmaer. Fast kontaktperson og svar inden for 24 timer.",
   keywords:
-    "b2b maler, malerfirma til virksomheder, underentreprenør maler, rammeaftale maler, maler til erhverv, ejendomsadministrator maler, malerarbejde entreprenør",
+    "leje af malere, malere til leje, udlejning af malere, underentreprenør maler, maler til entreprenører, malerhold, malerhjælp til firmaer, b2b maler",
   breadcrumb: [{ name: "Forside", to: "/" }, { name: "B2B" }],
-  h1: "Malerfirma til virksomheder og samarbejdspartnere",
+  h1: "Leje af malere til firmaer og entreprenører",
   lead:
-    "Vi maler for virksomheder og samarbejder med entreprenører, ejendomsadministratorer og andre fagfolk. Fast kontaktperson, klar tidsplan og et tilbud, der er til at forstå.",
-  heroPoints: ["Gratis og uforpligtende tilbud", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
+    "Mangler I hænder på en opgave? Vi stiller erfarne malere til rådighed, enkeltvis eller som hold, så jeres projekt kan komme videre. Fast kontaktperson og svar inden for 24 timer.",
+  heroPoints: ["Malere til rådighed efter behov", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
   image: {
     src: hallwayImg,
     alt: "To malere i en entré, klar til at gå i gang med istandsættelsen",
@@ -55,99 +55,99 @@ const daData: ServicePageData = {
     { src: hallwayImg, alt: "To malere i en entré, klar til at gå i gang med istandsættelsen" },
     { src: paintedWallImg, alt: "Maler ved en nymalet væg med stuklister i en lejlighed" },
   ],
-  imageHeading: "Malerarbejde, der passer ind i jeres forretning",
+  imageHeading: "Flere malere, når I har brug for dem",
   imageParagraphs: [
-    "For en virksomhed handler et malerprojekt om mere end maling. Lokalerne skal kunne bruges, kunder og medarbejdere må ikke forstyrres, og tidsplanen skal holde.",
-    "Derfor arbejder vi struktureret: en fast kontaktperson hos os, et skriftligt tilbud med omfang og tidsplan, og en aflevering, hvor vi gennemgår resultatet sammen med jer.",
+    "Har I flere opgaver, end jeres egne folk kan nå, eller mangler I en maler i en periode? Så kan vi stille en eller flere malere til rådighed.",
+    "Vi aftaler på forhånd, hvor mange malere I har brug for, hvor længe, og hvem der er jeres kontaktperson hos os. Så ved I, hvad der sker, og hvornår.",
   ],
   summary: {
     heading: "Kort fortalt",
     items: [
-      "Vi arbejder både direkte for virksomheder og som samarbejdspartner for andre firmaer.",
-      "I får en fast kontaktperson og en skriftlig tidsplan.",
-      "Arbejdet planlægges efter jeres drift, også uden for åbningstid.",
-      "Enkeltopgave, flere lokationer eller løbende vedligeholdelse: vi tilpasser aftalen.",
+      "Vi stiller malere til rådighed for firmaer og entreprenører, enkeltvis eller som hold.",
+      "Vi kan også tage et helt malerarbejde som underentreprenør.",
+      "I har en fast kontaktperson og aftaler antal malere og periode på forhånd.",
+      "Arbejdet kan ligge uden for åbningstid, i weekenden eller i etaper.",
     ],
   },
   intro: {
-    heading: "Hvem samarbejder vi med?",
+    heading: "Hvornår lejer firmaer malere hos os?",
     paragraphs: [
+      "Det sker typisk, når en entreprenør eller et byggefirma har en travl periode, en stram deadline eller mangler malere til en bestemt opgave. I kan leje en enkelt maler eller et hold, i få dage eller i længere tid.",
       <>
-        Vi har to slags samarbejder. Det ene er direkte for virksomheder, der har brug for malerarbejde i egne lokaler:
-        kontorer, butikker, institutioner, lagerlokaler og ejendomme. Her kan du se, hvordan vi griber det an, på siden
-        om <Link to="/ydelser/erhvervsmaling" className={link}>erhvervsmaling</Link>.
+        Vi kan også tage hele malerarbejdet som underentreprenør, så I får én samlet aftale. Ejendomsadministratorer og
+        boligforeninger bruger os både til enkeltopgaver og løbende vedligeholdelse. Har I brug for malerarbejde i egne
+        lokaler, kan du læse om vores <Link to="/ydelser/erhvervsmaling" className={link}>erhvervsmaling</Link>.
       </>,
-      "Det andet er samarbejde med andre firmaer. Vi kan indgå som underentreprenør eller specialist i større projekter, for eksempel for entreprenører og byggefirmaer, ejendomsadministratorer og boligforeninger, rådgivere og arkitekter, eller virksomheder med flere lokationer.",
-      "Fælles for begge er, at I har brug for en maler, der leverer til tiden, kommunikerer klart og kan tilpasse sig jeres drift og jeres øvrige håndværkere.",
+      "Fælles for alle er, at I skal kunne regne med, at malerne møder op, kender faget og kan arbejde sammen med jeres øvrige håndværkere.",
     ],
   },
   steps: {
-    heading: "Sådan starter et samarbejde",
+    heading: "Sådan lejer I malere",
     items: [
       {
         title: "Henvendelse",
-        text: "Fortæl os kort om opgaven eller samarbejdet: hvad der skal males, hvor, og hvornår. Billeder, tegninger og mål hjælper.",
+        text: "Fortæl, hvor mange malere I har brug for, til hvilken opgave, hvor og hvornår. Billeder, tegninger og mål hjælper.",
       },
       {
         title: "Afklaring",
-        text: "Vi aftaler en besigtigelse eller et kort møde, afklarer krav til materialer, driftstider og adgang, og udpeger jeres faste kontaktperson.",
+        text: "Vi taler opgaven igennem, afklarer krav til materialer, adgang og arbejdstider, og udpeger jeres faste kontaktperson.",
       },
       {
-        title: "Tilbud og plan",
-        text: "I får et skriftligt tilbud med omfang, tidsplan og materialer. Ved flere lokationer eller løbende arbejde laver vi et samlet forslag.",
+        title: "Aftale",
+        text: "I får en skriftlig aftale med antal malere, periode og startdato. Ved et helt malerarbejde får I et tilbud med omfang og tidsplan.",
       },
       {
         title: "Udførelse",
-        text: "Vi udfører arbejdet efter planen, etapevis eller uden for åbningstid, hvis det er aftalt, og holder jer opdateret undervejs.",
+        text: "Malerne møder op efter aftalen. Vi holder jer opdateret og tilpasser, hvis behovet ændrer sig.",
       },
       {
-        title: "Aflevering og opfølgning",
-        text: "Vi gennemgår resultatet sammen med jer. Ved løbende aftaler aftaler vi, hvornår næste opgave eller eftersyn skal ligge.",
+        title: "Afslutning og opfølgning",
+        text: "Når opgaven er slut, gennemgår vi forløbet med jer og aftaler, hvis I får brug for malere igen.",
       },
     ],
   },
   table: {
-    heading: "Samarbejdsmodeller",
-    intro: "Ikke to virksomheder har samme behov. Her er de modeller, vi oftest aftaler, og hvem de passer til.",
-    columns: ["Model", "Sådan fungerer det", "Passer til"],
+    heading: "Samarbejdsformer",
+    intro: "Ikke to firmaer har samme behov. Her er de former, vi oftest aftaler, og hvem de passer til.",
+    columns: ["Form", "Sådan fungerer det", "Passer til"],
     rows: [
       {
-        p: "Enkeltopgave",
-        d: "Ét projekt med tilbud, tidsplan og aflevering.",
-        h: "Kontor eller butik, der skal males én gang.",
+        p: "En enkelt maler",
+        d: "En erfaren maler til rådighed i en periode.",
+        h: "Entreprenører med spidsbelastning eller en bestemt opgave.",
+      },
+      {
+        p: "Malerhold",
+        d: "Flere malere, der arbejder sammen på samme projekt.",
+        h: "Større opgaver med stram tidsplan.",
+      },
+      {
+        p: "Underentreprise",
+        d: "Vi tager hele malerarbejdet og koordinerer med jeres øvrige fag.",
+        h: "Entreprenører, byggefirmaer og rådgivere.",
       },
       {
         p: "Flere lokationer",
-        d: "Samlet tilbud og samme farver og kvalitet på alle adresser.",
+        d: "Samlet aftale og samme kvalitet på alle adresser.",
         h: "Kæder, filialer og virksomheder med flere afdelinger.",
       },
       {
         p: "Løbende vedligeholdelse",
         d: "Fast aftale om løbende malerarbejde, så lokalerne holdes i stand.",
-        h: "Ejendomme, institutioner og virksomheder med slid i lokalerne.",
-      },
-      {
-        p: "Underentreprise",
-        d: "Vi leverer malerarbejdet som del af et større projekt og koordinerer med jeres øvrige fag.",
-        h: "Entreprenører, byggefirmaer og rådgivere.",
-      },
-      {
-        p: "Ejendomme og foreninger",
-        d: "Tilbud, der kan bruges i beslutningsprocessen, og planlægning med hensyn til beboere og lejere.",
-        h: "Ejendomsadministratorer, boligforeninger og ejerforeninger.",
+        h: "Ejendomme, institutioner og boligforeninger.",
       },
     ],
   },
   price: {
-    heading: "Det skal vi bruge for at give et godt tilbud",
+    heading: "Det skal vi bruge for at give en aftale",
     paragraphs: [
-      "Jo mere vi ved, jo mere præcist bliver tilbuddet. I behøver ikke have alt klar, men disse oplysninger hjælper:",
+      "Jo mere vi ved, jo hurtigere kan vi svare. I behøver ikke have alt klar, men disse oplysninger hjælper:",
     ],
     items: [
-      "Adresse eller adresser, og typen af lokale: kontor, butik, lager eller andet.",
-      "Omtrentligt areal og antal rum eller etager.",
-      "Ønsket periode, og om arbejdet skal ske uden for åbningstid.",
-      "Særlige krav, for eksempel lavemitterende maling, brandfarver eller adgangsregler.",
+      "Hvor mange malere I har brug for, og til hvilken opgave.",
+      "Adresse eller adresser, og typen af lokale eller byggeplads.",
+      "Ønsket startdato og periode, og om arbejdet skal ske uden for åbningstid.",
+      "Særlige krav, for eksempel adgangsregler, sikkerhed eller materialer.",
       "Billeder, tegninger eller en kort beskrivelse af opgaven.",
       "Navn og telefonnummer på en kontaktperson hos jer.",
     ],
@@ -184,28 +184,32 @@ const daData: ServicePageData = {
   },
   faqs: [
     {
+      q: "Kan vi leje malere fra jer?",
+      a: "Ja. Vi stiller malere til rådighed for firmaer og entreprenører, enkeltvis eller som hold. Fortæl, hvor mange I har brug for og i hvilken periode, så vender vi tilbage inden for 24 timer.",
+    },
+    {
+      q: "Kan I levere et helt hold malere?",
+      a: "Ja. Fortæl os om opgaven og tidsplanen, så aftaler vi, hvor mange malere der skal til.",
+    },
+    {
       q: "Arbejder I som underentreprenør for andre firmaer?",
       a: "Ja. Vi indgår gerne som underentreprenør eller specialist i større projekter og koordinerer med jeres øvrige fag. Fortæl os om omfang og tidsplan, så vender vi tilbage.",
     },
     {
       q: "Kan vi få en fast kontaktperson?",
-      a: "Ja. I får en fast kontaktperson hos os fra tilbud til aflevering, så I ikke skal forklare opgaven flere gange.",
+      a: "Ja. I får en fast kontaktperson hos os fra første henvendelse til opgaven er slut, så I ikke skal forklare opgaven flere gange.",
     },
     {
       q: "Tilbyder I løbende vedligeholdelse eller rammeaftaler?",
       a: "Ja, mange virksomheder og ejendomme har glæde af en fast aftale om løbende malerarbejde. Kontakt os, så finder vi en model, der passer til jeres behov.",
     },
     {
-      q: "Kan I male flere lokationer med ens resultat?",
-      a: "Ja. I får et samlet tilbud, og vi planlægger forløbet, så alle adresser får de samme farver og samme kvalitet.",
-    },
-    {
       q: "Kan arbejdet foregå uden for åbningstid?",
       a: "Ja. Vi planlægger gerne arbejdet om aftenen, i weekenden eller i etaper, så driften kan fortsætte.",
     },
     {
-      q: "Hvordan får vi et tilbud?",
-      a: "Send adresse, type af lokale og ønsket periode via kontaktformularen, eller ring til os. Ved større opgaver besigtiger vi først. Tilbuddet er gratis og uforpligtende.",
+      q: "Hvordan kommer vi i gang?",
+      a: "Send antal malere, adresse og ønsket periode via kontaktformularen, eller ring til os. Ved større opgaver besigtiger vi først. Tilbuddet er gratis og uforpligtende.",
     },
     {
       q: "Hvilke områder dækker I?",
@@ -249,8 +253,8 @@ const enLabels: ServicePageLabels = {
   about: "Read more about MAN MALER",
   ctaText: "Contact us today for a free, non-binding quote.",
   breadcrumbAria: "Breadcrumb",
-  faqHeading: () => "Frequently asked questions about B2B partnerships",
-  citiesHeading: () => "B2B partnerships in your area",
+  faqHeading: () => "Frequently asked questions about hiring painters",
+  citiesHeading: () => "Painters for hire in your area",
 };
 
 const enData: ServicePageData = {
@@ -258,18 +262,18 @@ const enData: ServicePageData = {
   labels: enLabels,
   alternates,
   path: "/en/b2b",
-  name: "B2B partnerships",
-  serviceType: "Painting for businesses and partnerships with other companies",
-  title: "Painting company for businesses | B2B – MAN MALER",
+  name: "Painters for hire",
+  serviceType: "Painters and painting teams for hire to businesses and contractors",
+  title: "Hire painters for businesses & contractors – MAN MALER",
   description:
-    "MAN MALER works with businesses, contractors and property administrators on painting projects. One contact person, a clear schedule and a free quote.",
+    "Need more painters? MAN MALER provides experienced painters and painting teams to contractors and businesses. One contact person and a reply within 24 hours.",
   keywords:
-    "b2b painter, painting company for businesses, painting subcontractor, framework agreement painter, commercial painter Copenhagen, property administrator painter, painter Zealand",
+    "painters for hire, hire painters, painting subcontractor, painters for contractors, painting team, painter Copenhagen, b2b painter, painter Zealand",
   breadcrumb: [{ name: "Home", to: "/" }, { name: "B2B" }],
-  h1: "A painting company for businesses and partners",
+  h1: "Painters for hire for businesses and contractors",
   lead:
-    "We paint for businesses and work with contractors, property administrators and other professionals. One contact person, a clear schedule and a quote that is easy to understand.",
-  heroPoints: ["Free, non-binding quote", "Reply within 24 hours", "Covering Copenhagen and all of Zealand"],
+    "Short of hands on a job? We provide experienced painters, one at a time or as a team, so your project can keep moving. One contact person and a reply within 24 hours.",
+  heroPoints: ["Painters available as you need them", "Reply within 24 hours", "Covering Copenhagen and all of Zealand"],
   image: {
     src: hallwayImg,
     alt: "Two painters in a hallway, ready to start the refurbishment",
@@ -278,97 +282,102 @@ const enData: ServicePageData = {
     { src: hallwayImg, alt: "Two painters in a hallway, ready to start the refurbishment" },
     { src: paintedWallImg, alt: "Painter next to a freshly painted wall with a decorative cornice in an apartment" },
   ],
-  imageHeading: "Painting that fits into your business",
+  imageHeading: "More painters when you need them",
   imageParagraphs: [
-    "For a business, a painting project is about more than paint. The premises must stay usable, customers and staff must not be disturbed, and the schedule has to hold.",
-    "That is why we work in a structured way: one contact person on our side, a written quote with scope and schedule, and a handover where we walk through the result together.",
+    "Do you have more work than your own people can handle, or do you need a painter for a period? Then we can make one or more painters available.",
+    "We agree in advance how many painters you need, for how long, and who your contact person is on our side. That way you know what happens and when.",
   ],
   summary: {
     heading: "In short",
     items: [
-      "We work directly for businesses and as a partner for other companies.",
-      "You get one contact person and a written schedule.",
-      "Work is planned around your operations, including outside opening hours.",
-      "Single job, multiple locations or ongoing maintenance: we adapt the agreement.",
+      "We provide painters to businesses and contractors, one at a time or as a team.",
+      "We can also take on a whole painting job as a subcontractor.",
+      "You have one contact person and agree the number of painters and the period in advance.",
+      "Work can take place outside opening hours, at weekends or in phases.",
     ],
   },
   intro: {
-    heading: "Who do we work with?",
+    heading: "When do businesses hire painters from us?",
     paragraphs: [
-      "We have two kinds of collaboration. The first is directly for businesses that need painting in their own premises: offices, shops, institutions, warehouses and properties.",
-      "The second is working with other companies. We can join as a subcontractor or specialist on larger projects, for example for contractors and building companies, property administrators and housing associations, advisers and architects, or companies with several locations.",
-      "What both have in common is that you need a painter who delivers on time, communicates clearly and adapts to your operations and your other trades.",
+      "It typically happens when a contractor or building company has a busy period, a tight deadline or lacks painters for a specific job. You can hire a single painter or a team, for a few days or for longer.",
+      <>
+        We can also take on the whole painting job as a subcontractor, so you get one single agreement. Property
+        administrators and housing associations use us for both one-off jobs and ongoing maintenance. If you need
+        painting in your own premises, you can read about our{" "}
+        <Link to={langPath("/ydelser/erhvervsmaling", "en")} className={link}>commercial painting</Link>.
+      </>,
+      "What all of them have in common is that you need to be able to count on the painters turning up, knowing the trade and working alongside your other trades.",
     ],
   },
   steps: {
-    heading: "How a partnership starts",
+    heading: "How to hire painters",
     items: [
       {
         title: "Enquiry",
-        text: "Tell us briefly about the job or the collaboration: what needs painting, where and when. Photos, drawings and measurements help.",
+        text: "Tell us how many painters you need, for which job, where and when. Photos, drawings and measurements help.",
       },
       {
         title: "Clarification",
-        text: "We arrange a site visit or a short meeting, clarify requirements for materials, operating hours and access, and appoint your permanent contact person.",
+        text: "We talk through the job, clarify requirements for materials, access and working hours, and appoint your permanent contact person.",
       },
       {
-        title: "Quote and plan",
-        text: "You receive a written quote with scope, schedule and materials. For several locations or ongoing work we prepare a joint proposal.",
+        title: "Agreement",
+        text: "You get a written agreement with the number of painters, the period and the start date. For a whole painting job you get a quote with scope and schedule.",
       },
       {
         title: "Execution",
-        text: "We carry out the work according to the plan, in phases or outside opening hours if agreed, and keep you updated along the way.",
+        text: "The painters turn up as agreed. We keep you updated and adjust if your needs change.",
       },
       {
-        title: "Handover and follow-up",
-        text: "We review the result with you. For ongoing agreements we agree when the next job or inspection should take place.",
+        title: "Wrap-up and follow-up",
+        text: "When the job is finished we go through it with you and agree what happens if you need painters again.",
       },
     ],
   },
   table: {
-    heading: "Collaboration models",
-    intro: "No two businesses have the same needs. These are the models we agree most often, and who they suit.",
-    columns: ["Model", "How it works", "Suits"],
+    heading: "Ways of working together",
+    intro: "No two companies have the same needs. Here are the arrangements we agree most often, and who they suit.",
+    columns: ["Arrangement", "How it works", "Suits"],
     rows: [
       {
-        p: "Single job",
-        d: "One project with a quote, a schedule and a handover.",
-        h: "An office or shop that needs painting once.",
+        p: "One painter",
+        d: "An experienced painter available for a period.",
+        h: "Contractors with a peak load or a specific job.",
+      },
+      {
+        p: "Painting team",
+        d: "Several painters working together on the same project.",
+        h: "Larger jobs with a tight schedule.",
+      },
+      {
+        p: "Subcontracting",
+        d: "We take the whole painting job and coordinate with your other trades.",
+        h: "Contractors, building companies and advisers.",
       },
       {
         p: "Multiple locations",
-        d: "One joint quote and the same colours and quality at every address.",
+        d: "One agreement and the same quality at every address.",
         h: "Chains, branches and companies with several departments.",
       },
       {
         p: "Ongoing maintenance",
-        d: "A standing agreement for recurring painting work so the premises stay in good condition.",
-        h: "Properties, institutions and businesses with wear in their premises.",
-      },
-      {
-        p: "Subcontracting",
-        d: "We deliver the painting as part of a larger project and coordinate with your other trades.",
-        h: "Contractors, building companies and advisers.",
-      },
-      {
-        p: "Properties and associations",
-        d: "Quotes that can be used in the decision process, and planning that takes residents and tenants into account.",
-        h: "Property administrators, housing associations and owners' associations.",
+        d: "A standing agreement for ongoing painting so the premises are kept in good order.",
+        h: "Properties, institutions and housing associations.",
       },
     ],
   },
   price: {
-    heading: "What we need to give you a good quote",
+    heading: "What we need to give you an agreement",
     paragraphs: [
-      "The more we know, the more precise the quote. You do not need to have everything ready, but this information helps:",
+      "The more we know, the faster we can reply. You do not need to have everything ready, but this information helps:",
     ],
     items: [
-      "The address or addresses, and the type of premises: office, shop, warehouse or other.",
-      "Approximate area and number of rooms or floors.",
-      "Preferred period, and whether the work must take place outside opening hours.",
-      "Special requirements, for example low-emission paint, brand colours or access rules.",
+      "How many painters you need and for which job.",
+      "Address or addresses, and the type of premises or building site.",
+      "Preferred start date and period, and whether the work must take place outside opening hours.",
+      "Special requirements, for example access rules, safety or materials.",
       "Photos, drawings or a short description of the job.",
-      "The name and phone number of a contact person at your company.",
+      "Name and phone number of a contact person on your side.",
     ],
     closing: (
       <>
@@ -403,28 +412,32 @@ const enData: ServicePageData = {
   },
   faqs: [
     {
+      q: "Can we hire painters from you?",
+      a: "Yes. We provide painters to businesses and contractors, one at a time or as a team. Tell us how many you need and for what period, and we will reply within 24 hours.",
+    },
+    {
+      q: "Can you provide a whole team of painters?",
+      a: "Yes. Tell us about the job and the schedule and we will agree how many painters are needed.",
+    },
+    {
       q: "Do you work as a subcontractor for other companies?",
-      a: "Yes. We are happy to join larger projects as a subcontractor or specialist and coordinate with your other trades. Tell us the scope and schedule and we will get back to you.",
+      a: "Yes. We are happy to join as a subcontractor or specialist on larger projects and coordinate with your other trades. Tell us the scope and schedule and we will get back to you.",
     },
     {
       q: "Can we have a permanent contact person?",
-      a: "Yes. You get one contact person on our side from quote to handover, so you do not have to explain the job more than once.",
+      a: "Yes. You get one contact person on our side from the first enquiry until the job is finished, so you do not have to explain the job more than once.",
     },
     {
       q: "Do you offer ongoing maintenance or framework agreements?",
-      a: "Yes, many businesses and properties benefit from a standing agreement for recurring painting work. Contact us and we will find a model that fits your needs.",
-    },
-    {
-      q: "Can you paint several locations with the same result?",
-      a: "Yes. You receive one joint quote and we plan the project so every address gets the same colours and the same quality.",
+      a: "Yes, many businesses and properties benefit from a standing agreement for ongoing painting. Contact us and we will find a model that suits your needs.",
     },
     {
       q: "Can the work take place outside opening hours?",
-      a: "Yes. We are happy to plan the work in the evening, at weekends or in phases so your operations can continue.",
+      a: "Yes. We are happy to plan the work in the evening, at weekends or in phases so operations can continue.",
     },
     {
-      q: "How do we get a quote?",
-      a: "Send the address, type of premises and preferred period through the contact form, or call us. For larger jobs we visit first. The quote is free and non-binding.",
+      q: "How do we get started?",
+      a: "Send the number of painters, the address and the period you need through the contact form, or call us. For larger jobs we visit first. The quote is free and non-binding.",
     },
     {
       q: "Which areas do you cover?",
