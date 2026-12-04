@@ -12,6 +12,10 @@ const translations = {
     "nav.contact": "Kontakt",
     "nav.cta": "Få et tilbud",
 
+    "hero.line1": "Vi spartler og maler.",
+    "hero.line2": "Vi holder, hvad vi aftaler.",
+    "hero.line3": "Du får prisen sort på hvidt.",
+    "hero.line4": "Så er valget trygt og frit.",
     "hero.title": "Professionel Maler i Hedehusene og på hele Sjælland",
     "hero.subtitle": "Professionelt malerfirma i Hedehusene med opgaver i København, Ballerup, Roskilde, Hvidovre, Herlev, Glostrup, Lyngby, Gentofte, Greve, Køge og hele Sjælland. Vi udfører indendørs maling, udendørs maling, facademaling, spartling og renovering af lejligheder, huse og erhvervsejendomme.",
     "hero.cta": "Få et gratis tilbud",
@@ -325,6 +329,10 @@ const translations = {
     "nav.contact": "Contact",
     "nav.cta": "Get a quote",
 
+    "hero.line1": "We fill and paint.",
+    "hero.line2": "We keep what we agree.",
+    "hero.line3": "You get the price in black and white.",
+    "hero.line4": "So the choice is safe and free.",
     "hero.title": "Professional Painter in Hedehusene and Across Zealand",
     "hero.subtitle": "Professional painting company serving Copenhagen, Ballerup, Roskilde, Hvidovre, Herlev, Glostrup, Lyngby, Gentofte, Greve, Køge and across Zealand. We provide interior painting, exterior painting, facade painting, renovation and commercial painting for apartments, houses and businesses.",
     "hero.cta": "Get a free quote",

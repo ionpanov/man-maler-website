@@ -135,18 +135,27 @@ return (
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-4xl md:text-6xl font-display font-bold mb-6 leading-tight text-primary-foreground"
+            className="text-5xl sm:text-7xl md:text-8xl font-sans font-extrabold uppercase tracking-tight mb-6 leading-none text-primary-foreground"
           >
-            {t("hero.title")}
+            MAN MALER
           </motion.h1>
 
           <motion.p
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-lg md:text-xl mb-10 text-primary-foreground/90"
+            className="mb-10 text-primary-foreground font-sans"
           >
-            {t("hero.subtitle")}
+            <span className="block text-xl md:text-3xl font-semibold leading-snug">
+              {t("hero.line1" as any)}
+              <br />
+              {t("hero.line2" as any)}
+            </span>
+            <span className="block mt-5 text-xl md:text-3xl font-semibold leading-snug">
+              {t("hero.line3" as any)}
+              <br />
+              {t("hero.line4" as any)}
+            </span>
           </motion.p>
 
           <motion.div
