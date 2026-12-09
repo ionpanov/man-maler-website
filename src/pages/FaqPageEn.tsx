@@ -86,6 +86,11 @@ const GROUPS: { id: string; title: string; faqs: Faq[] }[] = [
         more: { to: "/ydelser", label: "See all our services" },
       },
       {
+        q: "Can we hire painters for our business?",
+        a: "Yes. We provide painters and painting teams to businesses and contractors, and we can also take on a whole painting job as a subcontractor. Tell us how many painters you need and for what period.",
+        more: { to: "/en/b2b", label: "Read about hiring painters for businesses" },
+      },
+      {
         q: "What is the difference between interior painting and renovation?",
         a: "Interior painting is painting walls, ceilings and woodwork on a surface that is in reasonable condition. Renovation is when the surfaces first need to be restored, for example after moisture or mould damage, with extensive filling, or together with other tradespeople.",
         more: { to: "/ydelser/renovering", label: "Read more about renovation" },

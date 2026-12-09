@@ -8,7 +8,7 @@ const TEXT = {
   da: {
     title: "Udforsk mere",
     services: "Vores ydelser",
-    b2b: "B2B-samarbejde for virksomheder",
+    b2b: "Leje af malere og B2B-samarbejde",
     faq: "Ofte stillede spørgsmål om malerarbejde",
     areas: "Se alle områder, vi dækker",
     prices: "Se priser på malerarbejde",
@@ -17,7 +17,7 @@ const TEXT = {
   en: {
     title: "Explore more",
     services: "Our services",
-    b2b: "B2B partnerships for businesses",
+    b2b: "Painters for hire and B2B partnerships",
     faq: "Frequently asked questions about painting",
     areas: "See all areas we cover",
     prices: "See our prices",

@@ -416,6 +416,9 @@ export default function MalerTaastrup() {
               <Link to="/priser" className="inline-block py-1 text-primary font-medium hover:underline">
                 Se priser på malerarbejde →
               </Link>
+              <Link to="/b2b" className="inline-block py-1 text-primary font-medium hover:underline">
+                Leje af malere og malerhold →
+              </Link>
               <Link to="/ydelser/indendoers-maling" className="inline-block py-1 text-primary font-medium hover:underline">
                 Indvendig maling i Taastrup →
               </Link>

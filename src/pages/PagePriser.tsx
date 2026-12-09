@@ -47,6 +47,8 @@ const COPY = {
     orSee: ", eller se, hvordan vi",
     linkFlex: "tilpasser vores program",
     after: "efter dig.",
+    b2bLead: "Er I et firma eller en entreprenør, kan I også",
+    b2bLink: "leje malere og malerhold",
     and: "og",
     howTitle: "Sådan får du en pris på din opgave",
     howSend: "Skriv til os med:",
@@ -120,6 +122,8 @@ const COPY = {
     orSee: ", or see how we",
     linkFlex: "adapt our schedule",
     after: "to you.",
+    b2bLead: "If you are a business or a contractor, you can also",
+    b2bLink: "hire painters and painting teams",
     and: "and",
     howTitle: "How to get a price for your job",
     howSend: "Write to us with:",
@@ -275,6 +279,9 @@ export default function PagePriser({ lang = "da" }: { lang?: Lang }) {
               <Link to={L("/ydelser/erhvervsmaling")} className={link}>{c.linkCommercial}</Link>
               {c.orSee}{" "}
               <Link to={L("/ydelser/maler-aften-weekend")} className={link}>{c.linkFlex}</Link> {c.after}
+            </p>
+            <p className="text-muted-foreground leading-relaxed mt-4">
+              {c.b2bLead} <Link to={L("/b2b")} className={link}>{c.b2bLink}</Link>{lang === "en" ? " from us." : " hos os."}
             </p>
           </AnimatedSection>
         </div>

@@ -206,7 +206,7 @@ const data: ServicePageData = {
       </>,
       <>
         If you want an ongoing partnership, or you are a company looking for a painter for larger projects, you can read about our{" "}
-        <Link to={p("/b2b")} className={link}>B2B partnership</Link>. If the business also needs renovation after damage, you can read about our{" "}
+        <Link to={p("/b2b")} className={link}>painters for hire and B2B partnership</Link>. If the business also needs renovation after damage, you can read about our{" "}
         <Link to={p("/ydelser/renovering")} className={link}>renovation</Link>. For the outside of the property, see our{" "}
         <Link to={p("/ydelser/facademaling")} className={link}>facade painting</Link>, and for the premises inside our{" "}
         <Link to={p("/ydelser/indendoers-maling")} className={link}>interior painting</Link>.

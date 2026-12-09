@@ -404,6 +404,9 @@ export default function MalerHerlev() {
               <Link to="/priser" className="inline-block py-1 text-primary font-medium hover:underline">
                 Se priser på malerarbejde →
               </Link>
+              <Link to="/b2b" className="inline-block py-1 text-primary font-medium hover:underline">
+                Leje af malere til firmaer →
+              </Link>
               <Link to="/ydelser/indendoers-maling" className="inline-block py-1 text-primary font-medium hover:underline">
                 Indvendig maling i Herlev →
               </Link>

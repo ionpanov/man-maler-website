@@ -38,7 +38,7 @@ export default function Footer() {
     { name: lang === "en" ? "Move-out painting" : "Maling ved fraflytning", href: langPath("/ydelser/maling-ved-fraflytning", lang) },
     { name: lang === "en" ? "Minor repairs" : "Mindre reparationer", href: langPath("/ydelser/mindre-reparationer", lang) },
     { name: lang === "en" ? "Evenings and weekends" : "Maler aften og weekend", href: langPath("/ydelser/maler-aften-weekend", lang) },
-    { name: lang === "en" ? "B2B partnerships" : "B2B-samarbejde", href: b2bPath(lang) },
+    { name: lang === "en" ? "Painters for hire (B2B)" : "Leje af malere (B2B)", href: b2bPath(lang) },
     { name: lang === "en" ? "Prices" : "Priser", href: langPath("/priser", lang) },
     { name: lang === "en" ? "FAQ" : "Ofte stillede spørgsmål", href: langPath("/ofte-stillede-spoergsmaal", lang) },
     { name: lang === "en" ? "All areas" : "Alle Områder", href: langPath("/omraader", lang) },

@@ -375,6 +375,9 @@ export default function MalerBrondbyEn() {
               <Link to={L("/priser")} className="inline-block py-1 text-primary font-medium hover:underline">
                 See our prices →
               </Link>
+              <Link to={L("/b2b")} className="inline-block py-1 text-primary font-medium hover:underline">
+                Hire painters for your business →
+              </Link>
               <Link to={L("/ydelser/indendoers-maling")} className="inline-block py-1 text-primary font-medium hover:underline">
                 Interior painting in Brøndby →
               </Link>

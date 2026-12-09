@@ -84,6 +84,11 @@ const GROUPS: { id: string; title: string; faqs: Faq[] }[] = [
         more: { to: "/ydelser", label: "Se alle vores ydelser" },
       },
       {
+        q: "Kan vi leje malere til vores firma?",
+        a: "Ja. Vi stiller malere og malerhold til rådighed for firmaer og entreprenører, og vi kan også tage et helt malerarbejde som underentreprenør. Fortæl, hvor mange malere I har brug for, og i hvilken periode.",
+        more: { to: "/b2b", label: "Læs om leje af malere til firmaer" },
+      },
+      {
         q: "Hvad er forskellen på indvendig maling og renovering?",
         a: "Indvendig maling er maling af vægge, lofter og træværk på et underlag, der er i rimelig stand. Renovering er, når overfladerne først skal bringes tilbage i stand, for eksempel efter fugt- eller skimmelskader, med omfattende spartling eller sammen med andre håndværkere.",
         more: { to: "/ydelser/renovering", label: "Læs mere om renovering" },
