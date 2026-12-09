@@ -35,6 +35,8 @@ export default function Footer() {
     { name: lang === "en" ? "Facade painting" : "Facademaling", href: langPath("/ydelser/facademaling", lang) },
     { name: lang === "en" ? "Renovation" : "Renovering", href: langPath("/ydelser/renovering", lang) },
     { name: lang === "en" ? "Commercial painting" : "Erhvervsmaling", href: langPath("/ydelser/erhvervsmaling", lang) },
+    { name: lang === "en" ? "Move-out painting" : "Maling ved fraflytning", href: langPath("/ydelser/maling-ved-fraflytning", lang) },
+    { name: lang === "en" ? "Minor repairs" : "Mindre reparationer", href: langPath("/ydelser/mindre-reparationer", lang) },
     { name: lang === "en" ? "Evenings and weekends" : "Maler aften og weekend", href: langPath("/ydelser/maler-aften-weekend", lang) },
     { name: lang === "en" ? "B2B partnerships" : "B2B-samarbejde", href: b2bPath(lang) },
     { name: lang === "en" ? "Prices" : "Priser", href: langPath("/priser", lang) },

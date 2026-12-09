@@ -133,7 +133,7 @@ const data: ServicePageData = {
       </>,
       <>
         Skal boligen gøres klar til salg, kan det betale sig at prioritere entré, stue og køkken. Læs mere om det under <Link to="/maler-taastrup" className="text-primary hover:underline">Taastrup</Link>.
-        Ved fraflytning er hurtig og ensartet maling vigtig, både i private lejemål (se <Link to="/maler-roskilde" className="text-primary hover:underline">Roskilde</Link>) og i almene boliger, som i <Link to="/maler-ishoj" className="text-primary hover:underline">Ishøj</Link>.
+        Ved fraflytning er hurtig og ensartet maling vigtig (læs om vores <Link to="/ydelser/maling-ved-fraflytning" className="text-primary hover:underline">maling og istandsættelse ved fraflytning</Link>), både i private lejemål (se <Link to="/maler-roskilde" className="text-primary hover:underline">Roskilde</Link>) og i almene boliger, som i <Link to="/maler-ishoj" className="text-primary hover:underline">Ishøj</Link>.
       </>,
       <>
         I kontorer og butikker planlægger vi arbejdet uden for åbningstid, så driften ikke forstyrres. Du kan læse om erhvervsopgaver og brandfarver på siderne for <Link to="/maler-ballerup" className="text-primary hover:underline">Ballerup</Link>, <Link to="/maler-herlev" className="text-primary hover:underline">Herlev</Link> og <Link to="/maler-naestved" className="text-primary hover:underline">Næstved</Link>.

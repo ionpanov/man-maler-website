@@ -57,6 +57,20 @@ export const SERVICE_PAGES = [
     blurb: "Maler om aftenen og i weekenden, med et program tilpasset dit.",
     blurbEn: "Painting in the evening and at weekends, on a schedule that suits you.",
   },
+  {
+    name: "Maling ved fraflytning",
+    nameEn: "Move-out painting",
+    path: "/ydelser/maling-ved-fraflytning",
+    blurb: "Istandsættelse og maling af lejligheden, så den er klar til aflevering eller nye lejere.",
+    blurbEn: "Repairs and painting so the apartment is ready for handover or new tenants.",
+  },
+  {
+    name: "Mindre reparationer",
+    nameEn: "Minor repairs",
+    path: "/ydelser/mindre-reparationer",
+    blurb: "Huller i vægge, revner og småskader, også efter montering af døre.",
+    blurbEn: "Holes in walls, cracks and small damage, also after doors have been fitted.",
+  },
 ] as const;
 
 export const FAQ_PATH = "/ofte-stillede-spoergsmaal";

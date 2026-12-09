@@ -157,7 +157,7 @@ const data: ServicePageData = {
       </>,
       <>
         If the home is being made ready for sale, it can pay to prioritise the hallway, living room and kitchen. Read more under <Link to={langPath("/maler-taastrup", "en")} className={link}>Taastrup</Link>.
-        At move-out, fast and even painting matters, both in private rentals (see <Link to={langPath("/maler-roskilde", "en")} className={link}>Roskilde</Link>) and in social housing, as in <Link to={langPath("/maler-ishoj", "en")} className={link}>Ishøj</Link>.
+        At move-out, fast and even painting matters (read about our <Link to={langPath("/ydelser/maling-ved-fraflytning", "en")} className={link}>move-out painting and repairs</Link>), both in private rentals (see <Link to={langPath("/maler-roskilde", "en")} className={link}>Roskilde</Link>) and in social housing, as in <Link to={langPath("/maler-ishoj", "en")} className={link}>Ishøj</Link>.
       </>,
       <>
         In offices and shops we plan the work outside opening hours, so operations are not disturbed. You can read about business jobs and brand colours on the pages for <Link to={langPath("/maler-ballerup", "en")} className={link}>Ballerup</Link>, <Link to={langPath("/maler-herlev", "en")} className={link}>Herlev</Link> and <Link to={langPath("/maler-naestved", "en")} className={link}>Næstved</Link>.

@@ -46,6 +46,10 @@ import ServiceRenovation from "./pages/ServiceRenovation";
 import ServiceCommercial from "./pages/ServiceCommercial";
 import ServiceFlexible from "./pages/ServiceFlexible";
 import PagePriser from "./pages/PagePriser";
+import ServiceMoveOut from "./pages/ServiceMoveOut";
+import ServiceMoveOutEn from "./pages/ServiceMoveOutEn";
+import ServiceRepairs from "./pages/ServiceRepairs";
+import ServiceRepairsEn from "./pages/ServiceRepairsEn";
 import BilingualRoute from "./components/BilingualRoute";
 import ServiceIndoorEn from "./pages/ServiceIndoorEn";
 import MalerKobenhavnEn from "./pages/MalerKobenhavnEn";
@@ -112,6 +116,10 @@ const App = () => (
                   <Route path="/en/services/commercial-painting" element={<BilingualRoute daPath="/ydelser/erhvervsmaling" da={<ServiceCommercial />} en={<ServiceCommercialEn />} />} />
                   <Route path="/ydelser/maler-aften-weekend" element={<BilingualRoute daPath="/ydelser/maler-aften-weekend" da={<ServiceFlexible />} en={<ServiceFlexibleEn />} />} />
                   <Route path="/en/services/evenings-weekends" element={<BilingualRoute daPath="/ydelser/maler-aften-weekend" da={<ServiceFlexible />} en={<ServiceFlexibleEn />} />} />
+                  <Route path="/ydelser/maling-ved-fraflytning" element={<BilingualRoute daPath="/ydelser/maling-ved-fraflytning" da={<ServiceMoveOut />} en={<ServiceMoveOutEn />} />} />
+                  <Route path="/en/services/move-out-painting" element={<BilingualRoute daPath="/ydelser/maling-ved-fraflytning" da={<ServiceMoveOut />} en={<ServiceMoveOutEn />} />} />
+                  <Route path="/ydelser/mindre-reparationer" element={<BilingualRoute daPath="/ydelser/mindre-reparationer" da={<ServiceRepairs />} en={<ServiceRepairsEn />} />} />
+                  <Route path="/en/services/minor-repairs" element={<BilingualRoute daPath="/ydelser/mindre-reparationer" da={<ServiceRepairs />} en={<ServiceRepairsEn />} />} />
                   <Route path="/priser" element={<BilingualRoute daPath="/priser" da={<PagePriser />} en={<PagePriser lang="en" />} />} />
                   <Route path="/en/prices" element={<BilingualRoute daPath="/priser" da={<PagePriser />} en={<PagePriser lang="en" />} />} />
                   <Route path="/ofte-stillede-spoergsmaal" element={<BilingualRoute daPath="/ofte-stillede-spoergsmaal" da={<FaqPage />} en={<FaqPageEn />} />} />

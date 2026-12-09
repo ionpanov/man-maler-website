@@ -15,6 +15,8 @@ export const EN_ROUTES: Record<string, string> = {
   "/ydelser/erhvervsmaling": "/en/services/commercial-painting",
   "/ydelser/maler-aften-weekend": "/en/services/evenings-weekends",
   "/omraader": "/en/areas",
+  "/ydelser/maling-ved-fraflytning": "/en/services/move-out-painting",
+  "/ydelser/mindre-reparationer": "/en/services/minor-repairs",
 };
 
 /** Every city page has an English twin at /en/painter-<slug> (Copenhagen is /en/painter-copenhagen). */

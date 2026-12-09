@@ -1,0 +1,223 @@
+import { Link } from "react-router-dom";
+import ServicePageTemplate, { ServicePageData } from "@/components/ServicePageTemplate";
+import { hreflangAlternates } from "@/lib/enRoutes";
+import { PRICES } from "@/lib/prices";
+import imgA from "@/assets/b2b-gallery-1-t.webp";
+import imgB from "@/assets/b2b-gallery-6-t.webp";
+import g1t from "@/assets/b2b-gallery-1-t.webp";
+import g1f from "@/assets/b2b-gallery-1-f.webp";
+import g5t from "@/assets/b2b-gallery-5-t.webp";
+import g5f from "@/assets/b2b-gallery-5-f.webp";
+import g6t from "@/assets/b2b-gallery-6-t.webp";
+import g6f from "@/assets/b2b-gallery-6-f.webp";
+import g7t from "@/assets/b2b-gallery-7-t.webp";
+import g7f from "@/assets/b2b-gallery-7-f.webp";
+
+const link = "text-primary hover:underline";
+const PATH = "/ydelser/mindre-reparationer";
+
+const data: ServicePageData = {
+  alternates: hreflangAlternates(PATH),
+  path: PATH,
+  name: "Mindre reparationer",
+  serviceType: "Mindre reparationer og spartling i bolig",
+  title: "Reparation af huller i væg | Mindre reparationer – MAN MALER",
+  description:
+    "Reparation af huller i væg, revner og småskader, også efter montering af døre. Spartling og maling, så væggen ser pæn ud. Gratis tilbud.",
+  keywords:
+    "reparation af huller i væg, spartling af huller i væg, reparation af dybe huller i væg, reparation af store huller i væg, mindre reparationer, reparation efter montering af dør, spartling af huller, småreparationer lejlighed",
+  h1: "Reparation af huller i væg og andre mindre reparationer",
+  lead:
+    "Et hul efter et billede, en skramme efter flytning eller kanterne omkring en nymonteret dør? Små skader ødelægger helhedsindtrykket. Vi reparerer, spartler og maler, så skaden ikke kan ses.",
+  heroPoints: ["Små opgaver er velkomne", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
+  image: { src: imgA, alt: "Maler spartler væg over dør i en entré med rød glittebrætte" },
+  images: [
+    { src: imgA, alt: "Maler spartler væg over dør i en entré med rød glittebrætte" },
+    { src: imgB, alt: "Maler glitter væg med rød glittebrætte i en lejlighed" },
+  ],
+  imageHeading: "Små skader, pænt udført",
+  imageParagraphs: [
+    "Mindre reparationer er ofte det, der gør forskellen på en lejlighed, der ser færdig ud, og en, der ikke gør. Det kan være skruehuller, revner eller kanter, der er blevet ujævne.",
+    "Vi spartler, sliber og maler, så reparationen forsvinder i væggen. Både små og store opgaver er velkomne.",
+  ],
+  summary: {
+    heading: "Kort fortalt",
+    items: [
+      "Huller, revner og småskader i vægge og lofter.",
+      "Reparation og maling efter montering af døre, karme og lister.",
+      "Du får en pris på forhånd, og små opgaver regnes efter tid.",
+      "Kan samles med maling af hele rummet.",
+    ],
+  },
+  intro: {
+    heading: "Hvilke reparationer kan vi tage?",
+    paragraphs: [
+      "Vi reparerer huller i vægge, fra små skruehuller til dybe og store huller, revner i spartlede vægge og skader, der opstår ved flytning og håndværkerarbejde.",
+      <>
+        Efter montering af nye døre er der ofte kanter, spartel og lister, der skal pudses af og males. Det tager vi også.
+        Du kan læse mere om vores{" "}
+        <Link to="/ydelser/indendoers-maling" className={link}>indvendige maling</Link>.
+      </>,
+      "Skal reparationen følges af maling, kan vi male hele væggen, så farven bliver ensartet. Ellers retoucherer vi lokalt, hvor det er muligt.",
+    ],
+  },
+  steps: {
+    heading: "Sådan foregår en reparation",
+    items: [
+      {
+        title: "Billeder og beskrivelse",
+        text: "Send et par billeder og fortæl, hvor mange skader der er, og hvor de sidder.",
+      },
+      {
+        title: "Pris på forhånd",
+        text: "Du får en pris, før vi går i gang. Små opgaver regnes efter tid, større får et samlet tilbud.",
+      },
+      {
+        title: "Aftale om tidspunkt",
+        text: "Vi aftaler dag og tid. Flere små opgaver kan med fordel samles på én dag.",
+      },
+      {
+        title: "Reparation",
+        text: "Vi fylder og spartler skaden, lader det tørre og sliber, så overfladen bliver jævn.",
+      },
+      {
+        title: "Maling og afslutning",
+        text: "Vi maler eller retoucherer, rydder op og gennemgår resultatet med dig.",
+      },
+    ],
+  },
+  table: {
+    heading: "Typiske reparationer",
+    intro: "Skaderne ligner hinanden fra bolig til bolig. Her er dem, vi oftest reparerer.",
+    columns: ["Skade", "Sådan reparerer vi", "Vær opmærksom på"],
+    rows: [
+      {
+        p: "Små huller (skruer, dyvler)",
+        d: "Fylder og spartler, sliber og maler over.",
+        h: "Maling på kun én plet kan afvige i farve. Vi aftaler, om hele væggen skal males.",
+      },
+      {
+        p: "Dybe og store huller",
+        d: "Fylder i flere lag, spartler og sliber, så overfladen bliver jævn.",
+        h: "Store huller kræver tørretid mellem lagene.",
+      },
+      {
+        p: "Revner",
+        d: "Åbner revnen, fylder og spartler, så den ikke kan ses.",
+        h: "Gentagne revner kan skyldes bevægelser i væggen. Send billeder.",
+      },
+      {
+        p: "Efter montering af dør",
+        d: "Spartler og retoucherer kanter, karm og lister, og maler bagefter.",
+        h: "Aftal farven, så den passer til resten af rummet.",
+      },
+      {
+        p: "Fuger og kanter",
+        d: "Fuger med acryl og silikone ved lister, vinduer og vægge.",
+        h: "Gamle fuger skal ofte fjernes først.",
+      },
+      {
+        p: "Småskader efter flytning",
+        d: "Retoucherer skrammer og afskrabninger.",
+        h: "Ofte hurtigt klaret, hvis flere kan samles.",
+      },
+    ],
+  },
+  price: {
+    heading: "Hvad koster en mindre reparation?",
+    paragraphs: [
+      "Små reparationer regnes som udgangspunkt efter tid. Her er de priser, der oftest bruges. Alle priser er i DKK inkl. 25 % moms. Send billeder, så får du en pris, før vi går i gang.",
+      "Disse forhold har størst betydning for prisen:",
+    ],
+    priceList: [15, 16, 17, 2, 13, 14].map((index) => PRICES[index]),
+    priceListAfter: 1,
+    items: [
+      "Antal og størrelse på hullerne og skaderne.",
+      "Om væggen skal males bagefter, helt eller delvist.",
+      "Højde og adgang.",
+      "Hvor mange små opgaver der kan samles på én dag.",
+    ],
+    closing: (
+      <>
+        Send billeder via <Link to="/kontakt" className={link}>kontaktformularen</Link>, så får du svar inden for 24
+        timer. Tilbuddet er gratis og uforpligtende.
+      </>
+    ),
+  },
+  context: {
+    heading: "Reparation sammen med maling og fraflytning",
+    paragraphs: [
+      <>
+        Mange samler reparationerne med maling af rummet. Skal lejligheden afleveres, kan du læse om vores{" "}
+        <Link to="/ydelser/maling-ved-fraflytning" className={link}>maling og istandsættelse ved fraflytning</Link>.
+      </>,
+      <>
+        Vi arbejder i hele København og på Sjælland, blandt andet i{" "}
+        <Link to="/maler-ballerup" className={link}>Ballerup</Link>,{" "}
+        <Link to="/maler-herlev" className={link}>Herlev</Link>,{" "}
+        <Link to="/maler-glostrup" className={link}>Glostrup</Link>,{" "}
+        <Link to="/maler-roskilde" className={link}>Roskilde</Link>,{" "}
+        <Link to="/maler-greve" className={link}>Greve</Link> og{" "}
+        <Link to="/maler-koebenhavn" className={link}>København</Link>.
+      </>,
+      <>
+        Er skaden større, for eksempel efter vand eller fugt, kan du læse om vores{" "}
+        <Link to="/ydelser/renovering" className={link}>renovering</Link>. Se også alle vores{" "}
+        <Link to="/priser" className={link}>priser</Link>.
+      </>,
+    ],
+  },
+  gallery: {
+    heading: "Reparation og spartling i praksis",
+    intro:
+      "Billeder fra rigtige opgaver, hvor vi spartler og glitter vægge og lofter, før der males. Klik på et billede for at se det i stor størrelse.",
+    photos: [
+      { thumb: g1t, full: g1f, alt: "Maler spartler væg over dør i entré med rød glittebrætte", caption: "Spartling af væg over dør" },
+      { thumb: g6t, full: g6f, alt: "Maler glitter væg med rød glittebrætte i en lejlighed", caption: "Finspartling med glittebrætte" },
+      { thumb: g7t, full: g7f, alt: "Maler spartler langs stuklisten i loftet i en lejlighed", caption: "Spartling langs stuklisten" },
+      { thumb: g5t, full: g5f, alt: "Maler på stige glitter væg ved stuklister og franske døre", caption: "Glitning af væg ved stuklister" },
+    ],
+    labels: {
+      open: (alt) => `Åbn billede: ${alt}`,
+      close: "Luk",
+      prev: "Forrige billede",
+      next: "Næste billede",
+      counter: (current, total) => `${current} / ${total}`,
+    },
+  },
+  faqs: [
+    {
+      q: "Hvordan reparerer man huller i væg?",
+      a: "Små huller fyldes med spartel, slibes jævne og males. Dybe og store huller fyldes i flere lag, så overfladen holder. Vi kan tage det for dig, så resultatet bliver jævnt og ikke kan ses.",
+    },
+    {
+      q: "Hvad koster reparation af huller i væg?",
+      a: "Det afhænger af antal og størrelse. Timeprisen for reparation af huller og revner er 750 kr. inkl. moms. Send billeder, så får du en pris på forhånd.",
+    },
+    {
+      q: "Kan I reparere og male efter montering af døre?",
+      a: "Ja. Vi spartler, retoucherer og maler kanter, karme og lister, så overgangen til væggen bliver pæn.",
+    },
+    {
+      q: "Skal hele væggen males efter en reparation?",
+      a: "Ofte ja, hvis væggen skal se ensartet ud. En enkelt plet kan ses, især i lys eller på ældre maling. Vi vurderer det og siger, hvad der giver det bedste resultat.",
+    },
+    {
+      q: "Kan I tage meget små opgaver?",
+      a: "Ja, små opgaver er velkomne. Det kan være en god idé at samle flere på én dag.",
+    },
+    {
+      q: "Hvor hurtigt kan I komme?",
+      a: "Det afhænger af, hvor travlt vi har. Skriv, hvornår du har brug for det, så svarer vi inden for 24 timer.",
+    },
+    {
+      q: "Kan I reparere huller, før lejligheden afleveres?",
+      a: "Ja. Læs mere på siden om maling og istandsættelse ved fraflytning.",
+    },
+  ],
+  ctaTitle: "Har du et hul eller en skade, der skal væk?",
+};
+
+export default function ServiceRepairs() {
+  return <ServicePageTemplate data={data} />;
+}

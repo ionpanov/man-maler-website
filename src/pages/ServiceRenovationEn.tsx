@@ -172,7 +172,7 @@ const data: ServicePageData = {
       <>
         If the home is being made ready for sale or rental, a targeted refurbishment can make a big difference. Read
         more about getting a home ready for sale under <Link to={p("/maler-taastrup")} className={link}>Taastrup</Link> and about
-        move-out under <Link to={p("/maler-roskilde")} className={link}>Roskilde</Link>. When the renovation is finished, the house can also
+        move-out under <Link to={p("/ydelser/maling-ved-fraflytning")} className={link}>move-out painting</Link>. When the renovation is finished, the house can also
         get a new <Link to={p("/ydelser/facademaling")} className={link}>facade</Link>, or you can see how we work
         with <Link to={p("/ydelser/indendoers-maling")} className={link}>interior painting</Link>.
       </>,

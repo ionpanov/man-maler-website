@@ -149,7 +149,7 @@ const data: ServicePageData = {
       <>
         Skal boligen gøres klar til salg eller udlejning, kan en målrettet istandsættelse gøre en stor forskel. Læs
         mere om salgsklargøring under <Link to="/maler-taastrup" className={link}>Taastrup</Link> og om fraflytning
-        under <Link to="/maler-roskilde" className={link}>Roskilde</Link>. Når renoveringen er færdig, kan huset også
+        under <Link to="/ydelser/maling-ved-fraflytning" className={link}>maling ved fraflytning</Link>. Når renoveringen er færdig, kan huset også
         få en ny <Link to="/ydelser/facademaling" className={link}>facade</Link>, eller du kan se, hvordan vi arbejder
         med <Link to="/ydelser/indendoers-maling" className={link}>indvendig maling</Link>.
       </>,

@@ -12,7 +12,7 @@ const TEXT = {
     faq: "Ofte stillede spørgsmål om malerarbejde",
     areas: "Se alle områder, vi dækker",
     prices: "Se priser på malerarbejde",
-    names: ["Indvendig maling", "Facademaling", "Renovering", "Erhvervsmaling", "Fleksibel maler (aften og weekend)"],
+    names: ["Indvendig maling", "Facademaling", "Renovering", "Erhvervsmaling", "Fleksibel maler (aften og weekend)", "Maling ved fraflytning", "Mindre reparationer"],
   },
   en: {
     title: "Explore more",
@@ -21,7 +21,7 @@ const TEXT = {
     faq: "Frequently asked questions about painting",
     areas: "See all areas we cover",
     prices: "See our prices",
-    names: ["Interior painting", "Facade painting", "Renovation", "Commercial painting", "Flexible painter (evenings and weekends)"],
+    names: ["Interior painting", "Facade painting", "Renovation", "Commercial painting", "Flexible painter (evenings and weekends)", "Move-out painting", "Minor repairs"],
   },
 } as const;
 
