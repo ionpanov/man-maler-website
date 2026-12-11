@@ -28,7 +28,7 @@ Maler Ydelser | Indendørs & Udendørs Maling | MAN MALER
 
 <meta
 name="description"
-content="Professionelle malerydelser i København og på Sjælland. Indendørs maling, facademaling, renovering, træbeskyttelse og erhvervsmaling for boliger og virksomheder."
+content="Malerydelser i København og på Sjælland: indendørs maling, facademaling, renovering, træbeskyttelse og erhvervsmaling for boliger og virksomheder."
 />
 
 <meta

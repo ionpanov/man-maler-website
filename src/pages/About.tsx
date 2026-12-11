@@ -56,7 +56,7 @@ export default function About() {
 
 <meta
 name="description"
-content="Læs om MAN MALER – et professionelt malerfirma i København og på Sjælland. Vi leverer kvalitetsmalerarbejde med fokus på præcision, pålidelighed og tilfredse kunder."
+content="Læs om MAN MALER, et malerfirma i København og på Sjælland. Vi leverer kvalitetsmalerarbejde med fokus på præcision, pålidelighed og tilfredse kunder."
 />
 
 <meta

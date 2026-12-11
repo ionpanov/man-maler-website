@@ -109,7 +109,7 @@ const galleryImages = allImagesFromFolder.filter((img) => {
 
 <meta
 name="description"
-content="Se vores malerprojekter i København, Ballerup og på Sjælland. Professionelt malerarbejde, facademaling, indendørs maling og renovering for boliger og virksomheder."
+content="Se vores malerprojekter i København, Ballerup og på Sjælland: malerarbejde, facademaling, indendørs maling og renovering for boliger og virksomheder."
 />
 
 <meta

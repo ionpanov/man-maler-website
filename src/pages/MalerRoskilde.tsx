@@ -88,7 +88,7 @@ export default function MalerRoskilde() {
     <>
       <HreflangLinks daPath="/maler-roskilde" lang="da" />
       <Helmet>
-        <title>Maler Roskilde | Malerfirma, indvendig maling & gratis tilbud</title>
+        <title>Maler Roskilde | Indvendig maling & gratis tilbud</title>
         <meta
           name="description"
           content="Få hjælp til at vælge maler i Roskilde, afklare arbejdsomfang og vurdere tilbud til indvendig maling, fraflytning og facade."
@@ -100,7 +100,7 @@ export default function MalerRoskilde() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-roskilde" />
 
-        <meta property="og:title" content="Maler Roskilde | Malerfirma, indvendig maling & gratis tilbud" />
+        <meta property="og:title" content="Maler Roskilde | Indvendig maling & gratis tilbud" />
         <meta
           property="og:description"
           content="Professionelt malerfirma i Roskilde. Indvendig maling, facademaling, renovering og erhvervsmaling. Gratis og uforpligtende tilbud."
@@ -110,7 +110,7 @@ export default function MalerRoskilde() {
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Roskilde | Malerfirma, indvendig maling & gratis tilbud" />
+        <meta name="twitter:title" content="Maler Roskilde | Indvendig maling & gratis tilbud" />
         <meta
           name="twitter:description"
           content="Professionelt malerfirma i Roskilde. Gratis og uforpligtende tilbud."
