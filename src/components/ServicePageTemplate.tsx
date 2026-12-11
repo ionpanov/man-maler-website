@@ -122,7 +122,9 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
       thumbnailUrl: abs(photo.thumb),
       name: photo.caption,
       description: photo.alt,
-      creator: { "@id": `${ORIGIN}/#organization` },
+      creator: { "@type": "Organization", name: "MAN MALER", url: ORIGIN },
+      creditText: "MAN MALER",
+      copyrightNotice: `© ${new Date().getFullYear()} MAN MALER`,
     })),
   };
 
