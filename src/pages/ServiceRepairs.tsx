@@ -61,6 +61,14 @@ const data: ServicePageData = {
       "Skal reparationen følges af maling, kan vi male hele væggen, så farven bliver ensartet. Ellers retoucherer vi lokalt, hvor det er muligt.",
     ],
   },
+  relatedService: {
+    heading: "Maling af døre og karme",
+    description:
+      "Trænger en gammel dør til ny maling? Vi sliber, udbedrer mindre skrammer og maler dørblad, kanter og karm. Du kan også få et tilbud på en enkelt dør.",
+    photoTip:
+      "Send et billede af hver side af døren og et nærbillede af karmen. Skriv gerne, hvor mange døre der skal males, og hvilken farve du ønsker.",
+    linkLabel: "Send billeder og få et tilbud",
+  },
   steps: {
     heading: "Sådan foregår en reparation",
     items: [

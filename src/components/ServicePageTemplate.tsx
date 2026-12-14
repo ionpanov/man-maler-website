@@ -65,6 +65,7 @@ export interface ServicePageData {
   breadcrumb?: Crumb[];
   summary?: { heading: string; items: string[] };
   intro: { heading: string; paragraphs: ReactNode[] };
+  relatedService?: { heading: string; description: string; photoTip: string; linkLabel: string };
   steps: { heading: string; items: { title: string; text: string }[] };
   table: {
     heading: string;
@@ -282,6 +283,24 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
           </AnimatedSection>
         </div>
       </section>
+
+      {data.relatedService && (
+        <section className="px-6 pb-16" aria-labelledby="related-service-heading">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <h2 id="related-service-heading" className="mb-3 text-2xl font-display font-semibold text-card-foreground">
+              {data.relatedService.heading}
+            </h2>
+            <p className="mb-3 max-w-prose leading-relaxed text-muted-foreground">{data.relatedService.description}</p>
+            <p className="mb-5 max-w-prose leading-relaxed text-muted-foreground">{data.relatedService.photoTip}</p>
+            <Link
+              to={langPath("/kontakt", lang)}
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {data.relatedService.linkLabel}
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* STEPS */}
       <section className="py-20 px-6 bg-card">
