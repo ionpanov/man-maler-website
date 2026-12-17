@@ -15,21 +15,19 @@ const link = "text-primary hover:underline";
 
 const COPY = {
   da: {
-    title: "Priser på malerarbejde | Fra 65 kr./m² – MAN MALER",
-    description:
-      "Se MAN MALERs priser på malerarbejde i København og på Sjælland: vægge, lofter, spartling, tapet og døre. Priser i DKK inkl. moms og gratis tilbud.",
+    title: "Malerpriser pr. m² og pr. time – se priser hos MAN MALER",
+    description: "Se vejledende priser inkl. moms på maling, spartling og glasfilt. Brug regneeksemplet til at se forskellen på gulvareal og det areal, vi maler.",
     keywords:
       "maler priser, maler pris københavn, pris på malerarbejde, maling pr. m2, maler timepris, hvad koster en maler, malerpriser sjælland, spartling pris, tapetfjernelse pris",
     crumbHome: "Forside",
     crumbHere: "Priser",
     aria: "Brødkrumme",
-    h1: "Priser på malerarbejde i København og på Sjælland",
-    lead: "Her kan du se, hvad de mest almindelige maleropgaver koster. Alle priser er i danske kroner og inkl. 25 % moms.",
+    h1: "Malerpriser pr. m² og pr. time",
+    lead: "Hvad koster det at male en stue? Start med de flader, du vil have malet. Her finder du vores vejledende priser i kroner inkl. 25 % moms. Den samlede pris afhænger blandt andet af underlaget, farven og adgangen til rummet.",
     points: ["København og hele Sjælland", "Svar inden for 24 timer", "Gratis og uforpligtende tilbud"],
-    cta: "Få et gratis tilbud",
-    listTitle: "Prisliste",
-    listIntro:
-      "Priserne er vejledende, fordi den endelige pris afhænger af opgaven. Står der \"efter opgaven\", giver vi en pris, når vi har set billeder eller været forbi.",
+    cta: "Få en pris på din opgave",
+    listTitle: "Sådan læser du prislisten",
+    listIntro: "Vægge og lofter måles hver for sig. Fodlister regnes i løbende meter, mens døre med karm opgøres pr. stk. Vi aftaler, hvilken prisform der gælder for arbejdet, inden vi går i gang.",
     listNote:
       "Priserne er i DKK inkl. 25 % moms. Pris pr. time bruges, hvor opgaven ikke kan måles i m², stk. eller meter.",
     factorsTitle: "Hvad gør, at prisen bliver højere eller lavere?",
@@ -50,22 +48,25 @@ const COPY = {
     b2bLead: "Er I et firma eller en entreprenør, kan I også",
     b2bLink: "leje malere og malerhold",
     and: "og",
-    howTitle: "Sådan får du en pris på din opgave",
+    howTitle: "Få en pris på dit rum",
     howSend: "Skriv til os med:",
     howItems: [
       "Hvor boligen eller lokalet ligger",
-      "Antal rum og cirka hvor mange kvadratmeter",
+      "Antal rum, loftshøjde og mål. Skriv gerne, om du oplyser gulvareal eller vægareal",
       "Hvad der skal males: vægge, lofter, træværk",
       "Billeder af rummene og eventuelle skader",
     ],
-    howNote:
-      "Billederne kan du lægge direkte ind i kontaktformularen. Vi svarer inden for 24 timer, og tilbuddet er gratis og uforpligtende.",
+    howNote: "Send mål og billeder af væggene, især hvis der er revner, mørke farver eller løst tapet. Vi skriver i tilbuddet, hvordan materialer, afdækning, kørsel og oprydning indgår i prisen.",
     faqTitle: "Ofte stillede spørgsmål om priser",
     faqs: [
       { q: "Er priserne med moms?", a: "Ja. Alle priser på siden er i danske kroner og inkluderer 25 % moms." },
       {
-        q: "Er det en fast pris, eller kan den ændre sig?",
-        a: "Priserne på siden er vejledende. Når vi har set opgaven, kan vi aftale en fast pris, så du ved, hvad det ender på.",
+        q: "Skal jeg lægge timeprisen oven i m²-prisen?",
+        a: "Vi angiver i tilbuddet, hvordan hver opgave afregnes. Du skal ikke lægge de to kolonner sammen for den samme behandling.",
+      },
+      {
+        q: "Kan jeg få en fast pris?",
+        a: "Ja, når vi har afklaret opgaven og underlagets stand. Hvis noget er uklart på billederne, tager vi det med dig først.",
       },
       {
         q: "Hvad koster det at male vægge pr. m²?",
@@ -166,6 +167,49 @@ const COPY = {
   },
 } as const;
 
+function RoomExample() {
+  const [wall, ceiling] = PRICES;
+  if (!wall.min || !wall.max || !ceiling.min || ceiling.max !== ceiling.min) return null;
+  const wallMin = 40 * wall.min;
+  const wallMax = 40 * wall.max;
+  const ceilingPrice = 20 * ceiling.min;
+  const kr = (amount: number) => amount.toLocaleString("da-DK");
+
+  return (
+    <section className="px-6 py-12 bg-warm-surface scroll-mt-24" id="regneeksempel">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-4 text-2xl md:text-3xl font-display font-semibold">Regneeksempel for en stue på 20 m²</h2>
+        <p className="leading-relaxed text-muted-foreground">En stue på 4 × 5 m har 20 m² gulv. Med 2,5 m til loftet er der 18 × 2,5 = 45 m² væg. Trækker vi 5 m² vinduer og døre fra i dette eksempel, er der 40 m² væg tilbage.</p>
+        <h3 className="mt-6 mb-3 text-lg font-semibold">Hvad koster det at male vægge og loft hver for sig?</h3>
+        <dl className="rounded-xl border border-border divide-y bg-card">
+          <div className="flex flex-wrap justify-between gap-2 p-4">
+            <dt>40 m² væg, 2 strøg</dt>
+            <dd>{kr(wallMin)}–{kr(wallMax)} kr.</dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-2 p-4">
+            <dt>20 m² plant loft</dt>
+            <dd>{kr(ceilingPrice)} kr.</dd>
+          </div>
+          <div className="flex flex-wrap justify-between gap-2 p-4 font-semibold">
+            <dt>I alt inkl. moms</dt>
+            <dd>{kr(wallMin + ceilingPrice)}–{kr(wallMax + ceilingPrice)} kr.</dd>
+          </div>
+        </dl>
+        <p className="mt-4 leading-relaxed text-muted-foreground">
+          Eksemplet omfatter kun vægge og loft. Spartling, træværk og andre ydelser er ikke regnet med.
+          Vi beskriver i tilbuddet, hvordan materialer, afdækning, kørsel og oprydning indgår i prisen.
+        </p>
+        <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/maler-koebenhavn" className="py-2 font-medium text-primary hover:underline">Maler i København →</Link>
+              <Link to="/ydelser/indendoers-maling#lejlighed" className="py-2 font-medium text-primary hover:underline">Maling af lejlighed →</Link>
+              <Link to="/ydelser/indendoers-maling#spartling-og-filt" className="py-2 font-medium text-primary hover:underline">Spartling og filt →</Link>
+            </div>
+        <Link className="inline-block mt-6 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-cta-hover" to="/kontakt">Få en pris på din opgave</Link>
+      </div>
+    </section>
+  );
+}
+
 export default function PagePriser({ lang = "da" }: { lang?: Lang }) {
   const c = COPY[lang];
   const path = lang === "en" ? EN_ROUTES[PRICE_PATH] : PRICE_PATH;
@@ -241,6 +285,9 @@ export default function PagePriser({ lang = "da" }: { lang?: Lang }) {
             >
               {c.cta}
             </Link>
+            {lang === "da" && (
+              <div className="mt-4"><Link className="inline-block py-2 text-primary font-medium hover:underline" to="/priser#regneeksempel">Se prisen for en stue på 20 m² ↓</Link></div>
+            )}
           </AnimatedSection>
         </div>
       </section>
@@ -258,6 +305,8 @@ export default function PagePriser({ lang = "da" }: { lang?: Lang }) {
           </AnimatedSection>
         </div>
       </section>
+
+      {lang === "da" && <RoomExample />}
 
       {/* WHAT AFFECTS PRICE */}
       <section className="py-20 px-6">

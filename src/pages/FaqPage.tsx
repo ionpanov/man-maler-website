@@ -3,7 +3,7 @@ import HreflangLinks from "@/components/HreflangLinks";
 import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, MapPin, ShieldCheck } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
-import { CITIES, SERVICE_PAGES } from "@/lib/cities";
+import { painterIn, CITIES, SERVICE_PAGES } from "@/lib/cities";
 import interiorImg from "@/assets/interior.webp";
 
 const ORIGIN = "https://manmaler.dk";
@@ -18,8 +18,13 @@ interface Faq {
 const GROUPS: { id: string; title: string; faqs: Faq[] }[] = [
   {
     id: "tilbud-og-pris",
-    title: "Tilbud og pris",
+    title: "Tilbud, pris og opmåling",
     faqs: [
+      {
+        q: "Skal jeg kende væggenes areal?",
+        a: "Nej. Send gerne rummets længde, bredde og loftshøjde. Har du kun boligens gulvareal, så markér det som gulvareal.",
+        more: { to: "/priser#regneeksempel", label: "Se et regneeksempel for en stue" },
+      },
       {
         q: "Er et tilbud fra MAN MALER gratis?",
         a: "Ja. Vi giver altid et gratis og uforpligtende tilbud, efter vi har set eller fået beskrevet opgaven. Du betaler ikke for besigtigelse eller tilbud.",
@@ -51,13 +56,21 @@ const GROUPS: { id: string; title: string; faqs: Faq[] }[] = [
     title: "Forløb og praktiske spørgsmål",
     faqs: [
       {
+        q: "Kan jeg vælge forskellige farver i samme rum?",
+        a: "Ja. Vis gerne på en tegning eller et billede, hvor hver farve skal begynde og slutte.",
+      },
+      {
+        q: "Hvornår kan jeg bruge rummet igen?",
+        a: "Det afhænger af behandlingen og de valgte produkter. Vi gennemgår det med dig, når vi planlægger opgaven.",
+      },
+      {
         q: "Hvor lang tid i forvejen skal jeg booke en maler?",
         a: "Jo tidligere, jo bedre. Facademaling er sæsonbetonet og bookes bedst i god tid før foråret, mens indvendig maling ofte kan planlægges med kortere varsel. Kontakt os, så fortæller vi, hvornår vi kan starte.",
         more: { to: "/ydelser/facademaling", label: "Læs om facademaling og det rette tidspunkt" },
       },
       {
         q: "Skal jeg selv flytte møblerne?",
-        a: "Mindre møbler flytter og afdækker vi. Ønsker du, at vi også håndterer tungere møbler, aftaler vi det på forhånd, så det fremgår af tilbuddet.",
+        a: "Vi aftaler med dig, hvad der skal flyttes, og hvad der kan blive stående under afdækning.",
       },
       {
         q: "Kan jeg blive boende, mens I maler?",
@@ -130,9 +143,8 @@ const ALL_FAQS = GROUPS.flatMap((group) => group.faqs);
 
 export default function FaqPage() {
   const url = `${ORIGIN}${PATH}`;
-  const title = "Ofte stillede spørgsmål om maler | MAN MALER";
-  const description =
-    "Svar på de mest stillede spørgsmål om malerarbejde: tilbud og pris, forløb, indvendig maling, facademaling, renovering og områder. Få et gratis tilbud.";
+  const title = "Spørgsmål om malerarbejde, priser og tilbud – MAN MALER";
+  const description = "Find svar om priser, farver, møbler og tidsplan. Se, hvilke billeder der hjælper os med at vurdere din opgave, før du beder om et tilbud.";
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -194,12 +206,11 @@ export default function FaqPage() {
             </ol>
           </nav>
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              Ofte stillede spørgsmål om maler og malerarbejde
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              Ofte stillede spørgsmål om malerarbejde
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Her finder du svar på det, vores kunder oftest spørger om: tilbud og pris, hvordan et forløb foregår, og
-              hvad vi kan hjælpe med i København og på Sjælland.
+              Har du fået nøglerne til en ny bolig, eller skal der males i et enkelt rum? Her kan du se, hvad det er godt at afklare, inden vi giver et tilbud.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -219,7 +230,7 @@ export default function FaqPage() {
               to="/kontakt"
               className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
-              Få et gratis tilbud
+              Stil os et spørgsmål
             </Link>
           </AnimatedSection>
         </div>
@@ -330,7 +341,7 @@ export default function FaqPage() {
                   className="flex items-center gap-2 px-4 py-2 rounded-full bg-warm-surface hover:bg-warm-surface-hover transition text-sm font-medium text-foreground border border-border"
                 >
                   <MapPin size={14} className="text-primary flex-shrink-0" />
-                  Maler i {city.name}
+                  {painterIn(city.name)}
                 </Link>
               ))}
             </div>

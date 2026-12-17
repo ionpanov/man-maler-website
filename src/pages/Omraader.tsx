@@ -6,7 +6,7 @@ import { MapPin } from "lucide-react";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ExploreLinks from "@/components/ExploreLinks";
-import { REGIONS, cityByPath } from "@/lib/cities";
+import { painterIn, REGIONS, cityByPath } from "@/lib/cities";
 const GROUPS = REGIONS.map((region) => ({
   title: region.title,
   cities: region.paths.map((path) => cityByPath(path)!),
@@ -17,10 +17,10 @@ export default function Omraader() {
     <>
       <HreflangLinks daPath="/omraader" lang="da" />
       <Helmet>
-        <title>Malerfirma på Sjælland | Se Alle Vores Områder – MAN MALER</title>
+        <title>Maler på Sjælland – se vores områder og find din by</title>
         <meta
           name="description"
-          content="MAN MALER dækker hele Sjælland — se hvilke byer og områder vi udfører malerarbejde i, fra Ballerup og Greve til Køge og Helsingør."
+          content="MAN MALER kører fra Hedehusene til København, Vestegnen og resten af Sjælland. Find din by, eller send postnummer og en kort beskrivelse af opgaven."
         />
         <meta
           name="keywords"
@@ -29,20 +29,20 @@ export default function Omraader() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/omraader" />
 
-        <meta property="og:title" content="Malerfirma på Sjælland | MAN MALER" />
+        <meta property="og:title" content="Maler på Sjælland – se vores områder og find din by" />
         <meta
           property="og:description"
-          content="Se alle de byer og områder på Sjælland, hvor MAN MALER udfører professionelt malerarbejde."
+          content="MAN MALER kører fra Hedehusene til København, Vestegnen og resten af Sjælland. Find din by, eller send postnummer og en kort beskrivelse af opgaven."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/omraader" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Malerfirma på Sjælland | MAN MALER" />
+        <meta name="twitter:title" content="Maler på Sjælland – se vores områder og find din by" />
         <meta
           name="twitter:description"
-          content="Se alle de byer og områder, hvor MAN MALER udfører malerarbejde."
+          content="MAN MALER kører fra Hedehusene til København, Vestegnen og resten af Sjælland. Find din by, eller send postnummer og en kort beskrivelse af opgaven."
         />
       </Helmet>
 
@@ -52,19 +52,17 @@ export default function Omraader() {
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder" }]} />
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              Vores Områder på Sjælland
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              Her udfører vi malerarbejde på Sjælland
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              MAN MALER udfører professionelt malerarbejde i mange byer og
-              kommuner på Sjælland. Vælg din by nedenfor for at se, hvad vi
-              tilbyder netop dér.
+              Vi kører ud fra Hedehusene. Find din by herunder for at se, hvilke opgaver vi kan hjælpe med i dit område. Du er også velkommen til at sende dit postnummer direkte til os.
             </p>
             <Link
               to="/kontakt"
               className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
-              Få et gratis tilbud
+              Send mit postnummer og min opgave
             </Link>
           </AnimatedSection>
         </div>
@@ -86,7 +84,7 @@ export default function Omraader() {
                     className="flex items-center gap-2 p-4 rounded-xl bg-card border border-border shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all text-sm font-medium text-foreground"
                   >
                     <MapPin size={16} className="text-primary flex-shrink-0" />
-                    Maler i {city.name}
+                    {painterIn(city.name)}
                   </Link>
                 ))}
               </div>
@@ -97,16 +95,40 @@ export default function Omraader() {
 
       <ExploreLinks showAreas={false} />
 
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-3">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">København og Frederiksberg</h2>
+              <p className="leading-relaxed text-muted-foreground">Skal en lejlighed males, mens du bor der, eller i dagene mellem to flytninger? Skriv gerne etage, adgang og den dato, hvor rummene skal være klar.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Vestegnen og Roskilde</h2>
+              <p className="leading-relaxed text-muted-foreground">Vi hjælper med både enkelte rum og hele boliger. Skal vi give en pris på et hus, må du gerne dele opgaven op i indvendigt og udvendigt arbejde.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Nordsjælland og det øvrige Sjælland</h2>
+              <p className="leading-relaxed text-muted-foreground">Send postnummer, omfang og ønsket tidspunkt. Så kan vi afklare, hvornår vi kan løse opgaven, og hvordan kørsel indgår i tilbuddet.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/maler-koebenhavn" className="py-2 font-medium text-primary hover:underline">Maler i København →</Link>
+              <Link to="/maler-frederiksberg" className="py-2 font-medium text-primary hover:underline">Maler på Frederiksberg →</Link>
+              <Link to="/maler-greve" className="py-2 font-medium text-primary hover:underline">Maler i Greve →</Link>
+              <Link to="/maler-hedehusene" className="py-2 font-medium text-primary hover:underline">Maler i Hedehusene →</Link>
+            </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="relative py-28 px-6 overflow-hidden bg-primary">
         <AnimatedSection>
           <div className="relative max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-primary-foreground">
-              Ser du ikke dit område på listen?
+              Min by står ikke på listen. Kan I stadig hjælpe?
             </h2>
             <p className="text-lg mb-10 text-primary-foreground/90">
-              Kontakt os alligevel — vi dækker hele Sjælland og giver altid et
-              gratis og uforpligtende tilbud.
+              Send postnummer og en kort beskrivelse, så vender vi tilbage om mulighederne.
             </p>
             <Link
               to="/kontakt"

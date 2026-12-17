@@ -37,15 +37,39 @@ const daData: ServicePageData = {
   path: "/b2b",
   name: "Leje af malere til firmaer",
   serviceType: "Udlejning af malere og malerhold til firmaer og entreprenører",
-  title: "Leje af malere til firmaer & entreprenører – MAN MALER",
-  description:
-    "Brug for flere malere? MAN MALER stiller erfarne malere og malerhold til rådighed for entreprenører og firmaer. Fast kontaktperson og svar inden for 24 timer.",
+  title: "Leje af malere og malerentreprise på Sjælland – MAN MALER",
+  description: "Mangler I en maler eller et helt hold? Send arbejdssted, periode og opgavetype. Vi afklarer bemanding og ansvar for jeres malerarbejde.",
   keywords:
     "leje af malere, malere til leje, udlejning af malere, underentreprenør maler, maler til entreprenører, malerhold, malerhjælp til firmaer, b2b maler",
   breadcrumb: [{ name: "Forside", to: "/" }, { name: "B2B" }],
   h1: "Leje af malere til firmaer og entreprenører",
-  lead:
-    "Mangler I hænder på en opgave? Vi stiller erfarne malere til rådighed, enkeltvis eller som hold, så jeres projekt kan komme videre. Fast kontaktperson og svar inden for 24 timer.",
+  lead: "Mangler I ekstra hænder i en periode, eller vil I have et samlet tilbud på malerarbejdet? Vi aftaler på forhånd, hvem der planlægger opgaven, og hvem der står for materialerne.",
+  quote: { text: "Forespørg om bemanding", to: "/kontakt?opgave=b2b" },
+  more: [
+    { to: "/ydelser/erhvervsmaling", label: "Erhvervsmaling" },
+    { to: "/ydelser/maler-aften-weekend", label: "Aften og weekend" },
+    { to: "/om-os", label: "Om MAN MALER" },
+  ],
+  guide: [
+    {
+      title: "En maler eller et hold",
+      paragraphs: [
+        "Send byggepladsens postnummer, forventet opstart og varighed. Skriv gerne, hvilke behandlinger der skal udføres, og hvor mange rum der er klar til opstart.",
+      ],
+    },
+    {
+      title: "En samlet malerentreprise",
+      paragraphs: [
+        "Har I en arbejdsbeskrivelse, tegninger eller en mængdeliste, så send det relevante materiale. Vi gennemgår flader, grænseflader til andre fag og krav til aflevering.",
+      ],
+    },
+    {
+      title: "Før vi bekræfter en aftale",
+      paragraphs: [
+        "Vi afklarer adgang, arbejdstider, kontaktperson og eventuelle ændringer i tidsplanen. Derefter kan vi tage stilling til bemanding og pris.",
+      ],
+    },
+  ],
   heroPoints: ["Malere til rådighed efter behov", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
   image: {
     src: hallwayImg,
@@ -153,8 +177,8 @@ const daData: ServicePageData = {
     ],
     closing: (
       <>
-        Send det via <Link to="/kontakt" className={link}>kontaktformularen</Link>, så vender vi tilbage inden for
-        24 timer. Tilbuddet er altid gratis og uforpligtende.
+        Brug <Link to="/kontakt?opgave=b2b" className={link}>formularen til erhverv</Link> til en kort beskrivelse og billeder.
+        Send tegninger i PDF-format til <a className={link} href="mailto:info@manmaler.dk">info@manmaler.dk</a>.
       </>
     ),
   },
@@ -183,6 +207,10 @@ const daData: ServicePageData = {
     ],
   },
   faqs: [
+    {
+      q: "Kan I dele arbejdet op i etaper?",
+      a: "Ja, det kan vi aftale ud fra jeres byggeplan. Angiv gerne, hvornår hver etape er klar, og hvem der godkender afleveringen.",
+    },
     {
       q: "Kan vi leje malere fra jer?",
       a: "Ja. Vi stiller malere til rådighed for firmaer og entreprenører, enkeltvis eller som hold. Fortæl, hvor mange I har brug for og i hvilken periode, så vender vi tilbage inden for 24 timer.",
@@ -381,7 +409,7 @@ const enData: ServicePageData = {
     ],
     closing: (
       <>
-        Send it through the <Link to="/kontakt" className={link}>contact form</Link> and we will reply within
+        Send it through the <Link to="/kontakt?opgave=b2b" className={link}>contact form</Link> and we will reply within
         24 hours. The quote is always free and non-binding.
       </>
     ),

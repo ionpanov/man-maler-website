@@ -10,14 +10,38 @@ const data: ServicePageData = {
   path: "/ydelser/facademaling",
   name: "Facademaling",
   serviceType: "Facademaling og udvendig maling",
-  title: "Facademaling | Maler til villa & rækkehus – MAN MALER",
-  description:
-    "Facademaling af villaer, rækkehuse og ejendomme på Sjælland. Afrensning, reparation og vejrbestandig maling. Gratis og uforpligtende tilbud fra MAN MALER.",
+  title: "Facademaling af huse og rækkehuse på Sjælland – MAN MALER",
+  description: "Skal facaden males? Send billeder af huset og de steder, hvor malingen skaller. Vi vurderer underlag, adgang og forarbejde, før du får en pris.",
   keywords:
     "facademaling, maling af facade, facaderenovering, malerfirma facade, facademaling pris, maler villa, maling af hus udvendigt, stillads",
-  h1: "Facademaling i København og på Sjælland",
-  lead:
-    "Vi maler facader på villaer, rækkehuse og ejendomme. Grundig afrensning, reparation af puds, fuger og træværk, og vejrbestandig maling, der beskytter huset i mange år.",
+  h1: "Facademaling af huse og rækkehuse på Sjælland",
+  lead: "En facade kan se fin ud fra vejen, selv om malingen løsner sig under et vindue. Send både et billede af hver side af huset og nærbilleder af de områder, du er i tvivl om.",
+  quote: { text: "Send billeder af facaden", to: "/kontakt" },
+  more: [
+    { to: "/maler-greve", label: "Maler i Greve" },
+    { to: "/omraader", label: "Se vores områder" },
+    { to: "/referencer", label: "Tidligere opgaver" },
+  ],
+  guide: [
+    {
+      title: "Hvad skal vi vide om facaden?",
+      paragraphs: [
+        "Fortæl os gerne, om huset er pudset, tidligere malet eller har synligt murværk. Hvis du ved, hvilken maling der sidst er brugt, må du gerne sende et billede af etiketten.",
+      ],
+    },
+    {
+      title: "Højde og adgang påvirker prisen",
+      paragraphs: [
+        "En udestue, en smal passage eller en høj gavl kan ændre måden, vi kommer til på. Vis også terrænet omkring huset, så vi kan vurdere behovet for adgangsudstyr.",
+      ],
+    },
+    {
+      title: "Hvilke dele af huset skal med?",
+      paragraphs: [
+        "Skriv, om det kun gælder murfladerne, eller om vinduer, udhæng og andet træværk også skal vurderes. Vi afgrænser de enkelte dele i tilbuddet.",
+      ],
+    },
+  ],
   heroPoints: ["Gratis og uforpligtende tilbud", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
   image: {
     src: exteriorImg,
@@ -29,11 +53,9 @@ const data: ServicePageData = {
     "Hos MAN MALER udfører vi facademaling med fokus på forarbejdet. Du får et skriftligt tilbud, hvor afrensning, reparationer, stillads eller lift, og antal strøg er beskrevet, så du ved præcis, hvad der indgår.",
   ],
   intro: {
-    heading: "Hvornår skal facaden males?",
+    heading: "Hvilke flader skal males?",
     paragraphs: [
-      "De fleste huse giver tydelige signaler, før skaderne for alvor opstår. Afskallende maling, krakeleringer og revner, misfarvning, alger og mos, og maling der smitter af som kridt, når du stryger hånden over væggen, er alle tegn på, at beskyttelsen er ved at forsvinde.",
-      "Hvor ofte en facade skal males, afhænger af materiale, vejrforhold og den maling, der sidder på i dag. Som tommelfingerregel skal træbeklædning typisk males hyppigere end pudsede eller murede facader, som ofte holder i omkring ti år eller mere. Nær kysten og på facader mod vest slides malingen hurtigere.",
-      "Facademaling udføres bedst fra sen forår til sensommer, når vejret er tørt, og temperaturen typisk ligger over 5 grader. Det giver maling og grunder de bedste betingelser for at binde. Vi anbefaler at booke i god tid, da efterspørgslen er størst, når sæsonen starter.",
+      "En pudset facade, en træbeklædt gavl og vinduer har ofte brug for hver sin behandling. Vi gennemgår fladerne hver for sig, så du kan se, hvad tilbuddet omfatter.",
     ],
   },
   steps: {
@@ -174,8 +196,8 @@ const data: ServicePageData = {
       a: "Det afhænger af materialet og vejrforholdene. Træbeklædning skal typisk males hyppigere end pudsede og murede facader, som ofte holder i omkring ti år eller mere. Tegn på, at det er tid, er afskalning, revner, misfarvning, alger og maling, der smitter af.",
     },
     {
-      q: "Hvornår på året kan facaden males?",
-      a: "Bedst fra sen forår til sensommer, når vejret er tørt, og temperaturen typisk ligger over 5 grader. Tørre forhold er afgørende for, at malingen binder og resultatet holder.",
+      q: "Hvornår kan facaden males?",
+      a: "Vi planlægger efter underlaget, vejret og kravene til det valgte produkt. Vi bekræfter tidspunktet, når forholdene tillader arbejdet.",
     },
     {
       q: "Skal der stillads på?",

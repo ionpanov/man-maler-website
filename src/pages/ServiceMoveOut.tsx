@@ -23,14 +23,38 @@ const data: ServicePageData = {
   path: PATH,
   name: "Maling ved fraflytning",
   serviceType: "Maling og istandsættelse af lejlighed ved fraflytning",
-  title: "Istandsættelse ved fraflytning | Maling – MAN MALER",
-  description:
-    "Maling og istandsættelse ved fraflytning af lejlighed i København og på Sjælland. Huller, spartling og maling, klar til afleveringen. Gratis tilbud.",
+  title: "Maling ved fraflytning i København – tilbud fra MAN MALER",
+  description: "Skal lejligheden afleveres? Send datoen for flyttesyn, udlejers krav og billeder. Få et skriftligt tilbud på maling og reparation af huller.",
   keywords:
     "istandsættelse ved fraflytning, maling ved fraflytning, maling af flyttelejlighed, maling af lejlighed ved fraflytning, istandsættelse af lejlighed, maler til flyttelejlighed, fraflytningsmaling, maling ved fraflytning af lejebolig",
-  h1: "Maling og istandsættelse ved fraflytning i København og på Sjælland",
-  lead:
-    "Skal lejligheden afleveres, eller skal den gøres klar til nye lejere? Vi tager os af hullerne, spartlingen og malingen, så boligen står klar til tiden. Du får et gratis tilbud og svar inden for 24 timer.",
+  h1: "Maling ved fraflytning i København og på Sjælland",
+  lead: "Har du fået en dato for fraflytningssynet? Send den sammen med udlejers skriftlige krav og billeder af boligen. Så kan vi gennemgå det arbejde, du ønsker udført, før nøglerne skal afleveres.",
+  quote: { text: "Send dato og billeder", to: "/kontakt?opgave=fraflytning" },
+  more: [
+    { to: "/ydelser/mindre-reparationer", label: "Reparation af huller i væggen" },
+    { to: "/priser", label: "Se malerpriser" },
+    { to: "/maler-koebenhavn", label: "Maler i København" },
+  ],
+  guide: [
+    {
+      title: "Hvad står der i udlejers krav?",
+      paragraphs: [
+        "Skal kun væggene males, eller står lofter, døre og karme også på listen? Vi bruger kravene som udgangspunkt og skriver tydeligt, hvilke rum og flader tilbuddet omfatter.",
+      ],
+    },
+    {
+      title: "Send billeder af huller og slid",
+      paragraphs: [
+        "Tag et billede af hele væggen og et nærbillede af skaden. Det hjælper os med at vurdere reparationer efter hylder, tv-beslag og billeder. Oplys gerne, hvis du kender farvekoden.",
+      ],
+    },
+    {
+      title: "Hvornår er lejligheden tom?",
+      paragraphs: [
+        "Vi skal kende både den første dag, vi kan komme ind, og den sidste dag, arbejdet kan være i gang. Skriv også, hvis der er aftalt gulvslibning eller rengøring i samme periode.",
+      ],
+    },
+  ],
   heroPoints: ["Klar til aflevering eller nye lejere", "Svar inden for 24 timer", "Gratis og uforpligtende tilbud"],
   image: { src: imgA, alt: "Tom lejlighed med afdækket gulv, klar til maling" },
   images: [
@@ -52,28 +76,9 @@ const data: ServicePageData = {
     ],
   },
   intro: {
-    heading: "Hvad er istandsættelse ved fraflytning?",
+    heading: "Planlæg malingen før flyttesynet",
     paragraphs: [
-      "Når en lejer flytter ud, skal lejligheden afleveres i den stand, lejekontrakten kræver. Det handler typisk om at reparere skader, spartle huller, male vægge og lofter og få lejligheden til at fremstå ensartet. Det kaldes istandsættelse ved fraflytning, og malerarbejdet er ofte den største del af det.",
-      <>
-        Hvad lejeren skal stå for, afhænger af lejekontrakten og af lejeloven. Som udgangspunkt skal lejeren ikke betale
-        for almindeligt slid og ælde, og lejeren skal ikke bringe lejligheden i bedre stand, end den var ved
-        indflytningen. Du kan læse mere hos{" "}
-        <a
-          href="https://www.bolius.dk/depositum-ved-leje-af-lejlighed-saadan-faar-du-noget-af-det-tilbage-34994"
-          target="_blank"
-          rel="noopener"
-          className={link}
-        >
-          Bolius
-        </a>
-        . Vi giver ikke juridisk rådgivning, så er du i tvivl, så tjek lejekontrakten eller kontakt Huslejenævnet.
-      </>,
-      <>
-        Vi hjælper begge sider. Lejere får lejligheden sat i stand, så syn og aflevering går glat. Udlejere,
-        ejendomsadministratorer og boligforeninger får lejligheden hurtigt klar til de næste lejere. Du kan også læse om
-        vores <Link to="/b2b" className={link}>B2B-samarbejde</Link>.
-      </>,
+      "Skriv både den dag, boligen er tom, og den dag, nøglerne skal afleveres. Hvis gulvene også skal slibes, aftaler vi, hvornår vi kan komme til panelerne.",
     ],
   },
   steps: {
@@ -157,7 +162,7 @@ const data: ServicePageData = {
     ],
     closing: (
       <>
-        Send billeder via <Link to="/kontakt" className={link}>kontaktformularen</Link>, så får du svar inden for 24
+        Send billeder via <Link to="/kontakt?opgave=fraflytning" className={link}>kontaktformularen</Link>, så får du svar inden for 24
         timer. Tilbuddet er gratis og uforpligtende.
       </>
     ),
@@ -212,12 +217,20 @@ const data: ServicePageData = {
   },
   faqs: [
     {
+      q: "Kan I love, at jeg får hele mit depositum tilbage?",
+      a: "Nej. Udlejer vurderer boligen ved afleveringen. Vi kan beskrive og udføre de maleropgaver, vi har aftalt med dig.",
+    },
+    {
+      q: "Hvad hvis jeg kun har fået mundtlig besked?",
+      a: "Bed gerne udlejer om at bekræfte flader og farver på skrift. Det gør det lettere at afgrænse tilbuddet.",
+    },
+    {
       q: "Hvad er istandsættelse ved fraflytning?",
       a: "Det er det arbejde, der gør en lejlighed klar til aflevering, når en lejer flytter ud: reparation af skader, spartling, maling og ofte rengøring. Hvad lejeren skal stå for, står i lejekontrakten.",
     },
     {
       q: "Hvem betaler for maling ved fraflytning?",
-      a: "Det afhænger af lejekontrakten og lejeloven. Som udgangspunkt skal lejeren ikke betale for almindeligt slid og ælde, men for skader og misligholdelse. Er du i tvivl, så tjek lejekontrakten eller kontakt Huslejenævnet. Vi giver ikke juridisk rådgivning.",
+      a: "Afklar med udlejer, hvem der bestiller arbejdet og modtager fakturaen. Vi kan specificere rum og behandlinger i tilbuddet, så I har et fælles grundlag for aftalen.",
     },
     {
       q: "Hvad koster maling af en lejlighed ved fraflytning?",
@@ -229,7 +242,7 @@ const data: ServicePageData = {
     },
     {
       q: "Kan I male i weekenden eller om aftenen?",
-      a: "Ja, efter aftale. Vores faste tider er hverdage 07–20, og vi arbejder også i weekenden efter aftale og ved akutte opgaver.",
+      a: "Ja, efter aftale. Du kan kontakte os alle dage kl. 07:00–20:00. Skal vi male om aftenen eller i weekenden, aftaler vi tidspunktet med dig på forhånd.",
     },
     {
       q: "Kan I også reparere huller og skader før malingen?",

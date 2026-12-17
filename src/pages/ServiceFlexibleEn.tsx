@@ -48,7 +48,7 @@ const data: ServicePageData = {
   },
   imageHeading: "A painting schedule that starts with you",
   imageParagraphs: [
-    "Our regular hours are weekdays from 07:00 to 20:00, but we also work after 20:00 and at weekends when that suits you better. It is about finding a time when you as the customer feel comfortable and can keep up with your own work and your family.",
+    "You can reach us every day from 07:00 to 20:00. Evening and weekend painting appointments are arranged in advance.",
     "You tell us when there is access and when you would like peace and quiet, and we make a plan that holds. You get a written quote with a schedule, so there are no surprises.",
   ],
   intro: {
@@ -182,7 +182,7 @@ const data: ServicePageData = {
   faqs: [
     {
       q: "Can you paint in the evening?",
-      a: "Yes. Our regular hours are weekdays 07:00–20:00, but we fit our schedule to yours, also after 20:00 if that suits better.",
+      a: "Yes. You can reach us every day from 07:00 to 20:00. Evening and weekend painting appointments are arranged in advance.",
     },
     {
       q: "Can you paint at weekends?",

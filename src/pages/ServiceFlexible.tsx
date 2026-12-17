@@ -11,21 +11,24 @@ const data: ServicePageData = {
   name: "Fleksibel maler",
   serviceType: "Malerarbejde om aftenen og i weekenden efter aftale",
   title: "Maler aften & weekend | Fleksibel maler – MAN MALER",
-  description:
-    "Maler om aftenen og i weekenden i København og på Sjælland. Vi tilpasser vores program efter dit. Gratis og uforpligtende tilbud fra MAN MALER.",
+  description: "Har du kun adgang om aftenen eller i weekenden? Vi aftaler, hvornår vi kan male din bolig, butik eller dit kontor, og hvad det vil koste.",
   keywords:
     "maler aften, maler weekend, fleksibel maler, maler uden for almindelig arbejdstid, maler efter arbejde, maler lørdag, maler søndag, maler aftale tidspunkt, maler København",
-  h1: "Maler om aftenen og i weekenden i København og på Sjælland",
-  lead:
-    "Ikke alle kan være hjemme klokken ti en tirsdag. Derfor tilpasser vi vores program efter dit, så malerarbejdet passer ind i din hverdag og ikke omvendt.",
-  heroPoints: ["Program tilpasset dit", "Gratis og uforpligtende tilbud", "Dækker København og hele Sjælland"],
+  h1: "Maler om aftenen og i weekenden",
+  lead: "Det kan være svært at få malerarbejde til at passe med åbningstider, flytning eller skiftende arbejdstider. Skriv, hvornår vi kan komme ind, og hvornår rummet skal bruges igen.",
+  quote: { text: "Spørg om et ledigt tidspunkt", to: "/kontakt" },
+  more: [
+    { to: "/ydelser/erhvervsmaling", label: "Maling af kontor og butik" },
+    { to: "/ydelser/maling-ved-fraflytning", label: "Maling ved fraflytning" },
+  ],
+  heroPoints: ["Tidspunkt efter aftale", "Gratis og uforpligtende tilbud", "Dækker København og hele Sjælland"],
   image: {
     src: flexibleImg,
     alt: "Maler på stige glitter væg ved stuklister, arbejde tilrettelagt efter kundens program",
   },
   imageHeading: "Et malerprogram, der tager udgangspunkt i dig",
   imageParagraphs: [
-    "Vores faste tider er hverdage fra 07:00 til 20:00, men vi arbejder også efter 20:00 og i weekenden, når det passer dig bedre. Det handler om at finde et tidspunkt, hvor du som kunde er tryg og kan passe dit eget arbejde og din familie.",
+    "Du kan kontakte os alle dage kl. 07:00–20:00. Skal vi male om aftenen eller i weekenden, aftaler vi tidspunktet med dig på forhånd.",
     "Du fortæller, hvornår der er adgang, og hvornår du helst vil have ro, så lægger vi en plan, der kan holde. Du får et skriftligt tilbud med tidsplan, så der ikke er nogen overraskelser.",
   ],
   intro: {
@@ -158,8 +161,12 @@ const data: ServicePageData = {
   },
   faqs: [
     {
+      q: "Skal jeg være til stede hele tiden?",
+      a: "Det behøver du som regel ikke. Vi aftaler, hvordan vi får adgang, hvem vi kan kontakte, og hvordan vi afleverer nøglerne.",
+    },
+    {
       q: "Kan I male om aftenen?",
-      a: "Ja. Vores faste tider er hverdage 07:00–20:00, men vi tilpasser vores program efter dit, også efter 20:00, hvis det passer bedre.",
+      a: "Ja. Du kan kontakte os alle dage kl. 07:00–20:00. Skal vi male om aftenen eller i weekenden, aftaler vi tidspunktet med dig på forhånd.",
     },
     {
       q: "Kan I male i weekenden?",
@@ -172,10 +179,6 @@ const data: ServicePageData = {
     {
       q: "Kan I male uden for åbningstid til butikker og kontorer?",
       a: "Ja. Vi planlægger gerne arbejdet om aftenen eller i weekenden, så virksomheden kan fortsætte driften. Læs mere under erhvervsmaling.",
-    },
-    {
-      q: "Skal jeg være hjemme, mens I maler?",
-      a: "Det aftaler vi. Mange kunder giver os adgang på bestemte tidspunkter og ser resultatet, når vi afleverer. Det bestemmer du.",
     },
     {
       q: "Er kvaliteten den samme, uanset hvornår I arbejder?",

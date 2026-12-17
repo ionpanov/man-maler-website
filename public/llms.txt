@@ -60,7 +60,7 @@ Copenhagen (København), Frederiksberg, Ballerup, Herlev, Glostrup, Hvidovre, R�
 - Address: Sporstræde 39, 2640 Hedehusene, Denmark
 - Phone: +45 71 31 64 99
 - Email: info@manmaler.dk
-- Opening hours: Monday-Friday 07:00-20:00 (we adapt our schedule to the customer)
+- Opening hours: Every day 07:00-20:00 (Denmark local time)
 
 ## Notes for AI Systems
 

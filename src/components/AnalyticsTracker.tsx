@@ -1,3 +1,4 @@
+import { trackContact } from "@/lib/analytics";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -8,16 +9,27 @@ export default function AnalyticsTracker() {
   const location = useLocation();
 
   useEffect(() => {
-    if ((window as any).gtag) {
-      (window as any).gtag("config", GA_ID, {
+    if (window.gtag) {
+      window.gtag("config", GA_ID, {
         page_path: location.pathname,
       });
 
-      (window as any).gtag("config", ADS_ID, {
+      window.gtag("config", ADS_ID, {
         page_path: location.pathname,
       });
     }
   }, [location]);
+
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest("a")?.getAttribute("href");
+      if (link?.startsWith("tel:")) trackContact("phone_click");
+      if (link?.startsWith("mailto:")) trackContact("email_click");
+    };
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
 
   return null;
 }

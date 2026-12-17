@@ -10,14 +10,38 @@ const data: ServicePageData = {
   path: "/ydelser/erhvervsmaling",
   name: "Erhvervsmaling",
   serviceType: "Erhvervsmaling og malerarbejde til virksomheder",
-  title: "Erhvervsmaling | Maler til kontor & butik – MAN MALER",
-  description:
-    "Erhvervsmaling til kontorer, butikker, institutioner og lagerlokaler i København og på Sjælland. Planlagt uden driftsforstyrrelser. Gratis tilbud.",
+  title: "Erhvervsmaling i København til kontor og butik – MAN MALER",
+  description: "Få malet kontor, butik eller fællesarealer i København. Vi aftaler adgang, etaper og arbejdstider med jer og giver et skriftligt tilbud.",
   keywords:
     "erhvervsmaling, maler kontor, butiksmaling, maling af lager, malerfirma erhverv, ejendomsvedligeholdelse, maler institution, malerarbejde virksomhed",
   h1: "Erhvervsmaling i København og på Sjælland",
-  lead:
-    "Vi maler kontorer, butikker, institutioner, lagerlokaler og ejendomme, planlagt så driften forstyrres mindst muligt. Fast kontaktperson, klar tidsplan og et tilbud, der er til at forstå.",
+  lead: "Skal mødelokalet være klar mandag morgen, eller må butikken kun være lukket en enkelt dag? Fortæl os, hvornår lokalerne er i brug. Vi vurderer, hvordan arbejdet kan deles op, inden vi giver et tilbud.",
+  quote: { text: "Få tilbud på erhvervsmaling", to: "/kontakt?opgave=erhverv" },
+  more: [
+    { to: "/ydelser/maler-aften-weekend", label: "Arbejde uden for åbningstid" },
+    { to: "/b2b", label: "Leje af malere" },
+    { to: "/referencer", label: "Se vores referencer" },
+  ],
+  guide: [
+    {
+      title: "Kontorer og mødelokaler",
+      paragraphs: [
+        "En plantegning og en liste over de rum, der kan frigives først, gør det lettere at planlægge. Vi aftaler, hvem der flytter inventar, og hvordan arbejdspladserne beskyttes.",
+      ],
+    },
+    {
+      title: "Butikker og fællesarealer",
+      paragraphs: [
+        "Ved indgange, gange og trapper skal der være en plan for adgang. Vi gennemgår med jer, hvornår de enkelte områder kan males og tages i brug igen.",
+      ],
+    },
+    {
+      title: "Et tilbud, der følger jeres tidsplan",
+      paragraphs: [
+        "Send gerne antal rum, ønsket start, sidste frist og eventuelle farvekoder. Har I brug for arbejde efter lukketid, tager vi højde for det i planlægningen og prisen.",
+      ],
+    },
+  ],
   heroPoints: ["Gratis og uforpligtende tilbud", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
   image: {
     src: commercialImg,
@@ -29,11 +53,9 @@ const data: ServicePageData = {
     "Hos MAN MALER planlægger vi arbejdet efter din drift, ofte om aftenen, i weekenden eller i etaper. Du får et skriftligt tilbud med omfang, tidsplan og materialer, så du ved, hvad der sker, og hvornår.",
   ],
   intro: {
-    heading: "Hvad omfatter erhvervsmaling?",
+    heading: "En maleropgave med en klar tidsplan",
     paragraphs: [
-      "Erhvervsmaling dækker malerarbejde i alle former for erhvervslokaler: kontorer og mødelokaler, butikker og showrooms, kantiner og personalerum, lagerhaller og produktionslokaler, institutioner som skoler og plejehjem, samt fællesarealer i ejendomme, for eksempel opgange og kældergange.",
-      "Kravene varierer meget. I et kontor handler det om et roligt arbejdsmiljø og ofte om at matche virksomhedens brandfarver. I en butik skal facade og lokale understøtte brandet, mens arbejdet helst foregår uden for åbningstid. I institutioner kræves ofte lavemitterende maling og planlægning uden for brugstid, og i industrilokaler stilles der krav til slidstyrke og rengøring.",
-      "Mange virksomheder har desuden behov for løbende vedligeholdelse frem for enkeltstående opgaver. Her kan vi aftale et fast forløb, så lokalerne holdes i stand, uden at du skal finde en ny maler hver gang.",
+      "Fortæl os, hvilke lokaler der skal være i brug under arbejdet. Vi deler opgaven op efter jeres åbningstider og aftaler en kontaktperson for hver etape.",
     ],
   },
   steps: {
@@ -158,7 +180,7 @@ const data: ServicePageData = {
     closing: (
       <>
         Derfor giver vi et skriftligt tilbud med omfang, tidsplan og materialer. Har du flere lokationer, giver vi gerne
-        et samlet tilbud. Kontakt os via <Link to="/kontakt" className={link}>kontaktformularen</Link>, så vender vi
+        et samlet tilbud. Kontakt os via <Link to="/kontakt?opgave=erhverv" className={link}>kontaktformularen</Link>, så vender vi
         tilbage inden for 24 timer.
       </>
     ),
@@ -192,8 +214,8 @@ const data: ServicePageData = {
   },
   faqs: [
     {
-      q: "Kan I male uden for åbningstid?",
-      a: "Ja. Vi planlægger gerne arbejdet om aftenen, i weekenden eller i etaper, så virksomheden kan holde åbent og fortsætte driften.",
+      q: "Kan I arbejde om aftenen eller i weekenden?",
+      a: "Ja, efter aftale. Vi gennemgår adgang, støjhensyn og nødvendig tørretid, før vi bekræfter tidspunktet.",
     },
     {
       q: "Hvordan undgår I at forstyrre driften?",

@@ -106,7 +106,7 @@ export default function Footer() {
           </p>
 
           <p className="text-gray-200 text-sm mt-2">
-            Email: info@manmaler.dk
+            <a className="inline-block py-2 hover:text-orange-500 transition" href="mailto:info@manmaler.dk">info@manmaler.dk</a>
           </p>
 
           <p className="text-gray-200 text-sm mt-2">
@@ -217,7 +217,7 @@ export default function Footer() {
             </a>
           </p>
         )}
-        <p className="text-xs">{t("footer.operated" as any)}</p>
+        <p className="text-xs">{t("footer.operated")}</p>
       </div>
 
     </footer>

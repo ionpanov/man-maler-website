@@ -46,6 +46,10 @@ const SURFACE_TABLE = [
 
 const FAQS = [
   {
+    q: "Kan I give et tilbud på én gavl?",
+    a: "Ja. Send et billede af hele gavlen og pladsen foran den, så vi kan se højde og adgang.",
+  },
+  {
     q: "Maler I parcelhuse i Greve?",
     a: "Ja. Greve har mange parcelhuskvarterer, og vi udfører både facademaling, indendørs maling og renovering tilpasset den boligtype.",
   },
@@ -76,10 +80,10 @@ export default function MalerGreve() {
     <>
       <HreflangLinks daPath="/maler-greve" lang="da" />
       <Helmet>
-        <title>Maler Greve | Malerfirma, indvendig maling & facade</title>
+        <title>Maler i Greve – indvendig maling og facade – MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Greve til parcelhuse ved kysten. Indvendig maling, vejrbestandig facademaling og træbeskyttelse. Gratis og uforpligtende tilbud."
+          content="Få malet huset i Greve, Hundige eller Karlslunde. Send billeder af rum, facade eller træværk, og få et skriftligt tilbud på det arbejde, du ønsker."
         />
         <meta
           name="keywords"
@@ -88,35 +92,34 @@ export default function MalerGreve() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-greve" />
 
-        <meta property="og:title" content="Maler Greve | Malerfirma, indvendig maling & facade" />
+        <meta property="og:title" content="Maler i Greve – indvendig maling og facade – MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Greve. Indvendig maling, facademaling og træbeskyttelse. Gratis og uforpligtende tilbud."
+          content="Få malet huset i Greve, Hundige eller Karlslunde. Send billeder af rum, facade eller træværk, og få et skriftligt tilbud på det arbejde, du ønsker."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-greve" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Greve | Malerfirma, indvendig maling & facade" />
+        <meta name="twitter:title" content="Maler i Greve – indvendig maling og facade – MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Greve. Gratis og uforpligtende tilbud."
+          content="Få malet huset i Greve, Hundige eller Karlslunde. Send billeder af rum, facade eller træværk, og få et skriftligt tilbud på det arbejde, du ønsker."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Greve" }]} />
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              Maler i Greve
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              Maler i Greve til hus, rækkehus og lejlighed
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til parcelhuse og villaer ved kysten i Greve —
-              facademaling, indendørs maling og træbeskyttelse.
+              Vil du have malet stuerne nu og facaden senere? Vi hjælper med indvendig og udvendig maling i Greve, Hundige, Karlslunde og Tune. Du kan få arbejdet delt op, så det passer til din bolig og din kalender.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -136,7 +139,7 @@ export default function MalerGreve() {
               to="/kontakt"
               className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
-              Få et gratis tilbud
+              Send din opgave i Greve
             </Link>
           </AnimatedSection>
         </div>
@@ -166,6 +169,30 @@ export default function MalerGreve() {
               <strong>Tune</strong>.
             </p>
           </AnimatedSection>
+        </div>
+      </section>
+
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-3">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Når stue og køkken hænger sammen</h2>
+              <p className="leading-relaxed text-muted-foreground">Skal loftet males gennem hele køkken-alrummet, eller stopper arbejdet ved en bestemt væg? Tag et billede fra hver ende af rummet. Så kan vi aftale præcis, hvor farven skal skifte.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Facader og træværk ved Greve Strand</h2>
+              <p className="leading-relaxed text-muted-foreground">Vis os gerne både den side af huset, der vender ud mod vejret, og de mere beskyttede flader. Vi vurderer, hvilke dele der trænger til behandling, og hvad der kan vente.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Få opdelt prisen</h2>
+              <p className="leading-relaxed text-muted-foreground">Fortæl os, hvilke rum eller facader der har første prioritet. Vi kan skelne mellem det arbejde, du ønsker udført nu, og det, du overvejer til senere.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/ydelser/facademaling" className="py-2 font-medium text-primary hover:underline">Facademaling →</Link>
+              <Link to="/ydelser/indendoers-maling" className="py-2 font-medium text-primary hover:underline">Maling af vægge og lofter →</Link>
+              <Link to="/priser" className="py-2 font-medium text-primary hover:underline">Vejledende priser →</Link>
+            </div>
         </div>
       </section>
 

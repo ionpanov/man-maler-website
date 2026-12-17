@@ -8,7 +8,7 @@ import PriceTable from "@/components/PriceTable";
 import type { PriceRow } from "@/lib/prices";
 import PhotoGallery, { GalleryLabels, GalleryPhoto } from "@/components/PhotoGallery";
 import { cityNameEn, langPath } from "@/lib/enRoutes";
-import { CITIES, FAQ_PATH, SERVICE_PAGES } from "@/lib/cities";
+import { painterIn, CITIES, FAQ_PATH, SERVICE_PAGES } from "@/lib/cities";
 
 export interface ServicePageLabels {
   ctaButton: string;
@@ -78,6 +78,9 @@ export interface ServicePageData {
   gallery?: { heading: string; intro: string; photos: GalleryPhoto[]; labels: GalleryLabels };
   faqs: { q: string; a: string }[];
   ctaTitle: string;
+  quote?: { text: string; to: string };
+  guide?: { id?: string; title: string; paragraphs: string[]; to?: string; link?: string }[];
+  more?: { to: string; label: string }[];
 }
 
 export default function ServicePageTemplate({ data }: { data: ServicePageData }) {
@@ -158,7 +161,7 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
       </Helmet>
 
       {/* HERO */}
-      <section className="relative pt-12 pb-24 px-6 text-center overflow-hidden">
+      <section className="relative pt-10 pb-14 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs
@@ -172,11 +175,17 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
             }
           />
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
               {data.h1}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">{data.lead}</p>
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
+            <Link
+              to={data.quote?.to ?? "/kontakt"}
+              className="inline-block bg-primary text-primary-foreground px-6 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+            >
+              {data.quote?.text ?? L.ctaButton}
+            </Link>
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-6 text-sm text-muted-foreground mt-6">
               <div className="flex items-center gap-2">
                 <ShieldCheck size={16} className="text-primary" />
                 {data.heroPoints[0]}
@@ -190,12 +199,6 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
                 {data.heroPoints[2]}
               </div>
             </div>
-            <Link
-              to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
-            >
-              {L.ctaButton}
-            </Link>
           </AnimatedSection>
         </div>
       </section>
@@ -300,6 +303,25 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
             </Link>
           </div>
         </section>
+      )}
+
+      {data.guide?.map((section) => (
+        <section key={section.title} id={section.id} className="px-6 pb-10 scroll-mt-28">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="mb-3 text-2xl font-display font-semibold">{section.title}</h2>
+            {section.paragraphs.map((text) => (
+              <p key={text} className="mb-3 leading-relaxed text-muted-foreground">{text}</p>
+            ))}
+            {section.to && <Link className="inline-block py-2 text-primary font-medium hover:underline" to={section.to}>{section.link} →</Link>}
+          </div>
+        </section>
+      ))}
+      {data.more && (
+        <div className="mx-auto max-w-4xl px-6 pb-14 flex flex-wrap gap-x-6 gap-y-1">
+          {data.more.map(({ to, label }) => (
+            <Link key={to} to={to} className="py-2 font-medium text-primary hover:underline">{label} →</Link>
+          ))}
+        </div>
       )}
 
       {/* STEPS */}
@@ -534,7 +556,7 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
                   className="flex items-center gap-2 px-4 py-2 rounded-full bg-warm-surface hover:bg-warm-surface-hover transition text-sm font-medium text-foreground border border-border"
                 >
                   <MapPin size={14} className="text-primary flex-shrink-0" />
-                  {L.cityPrefix} {lang === "en" ? cityNameEn(city.name) : city.name}
+                  {lang === "en" ? L.cityPrefix + " " + cityNameEn(city.name) : painterIn(city.name)}
                 </Link>
               ))}
             </div>
@@ -564,10 +586,10 @@ export default function ServicePageTemplate({ data }: { data: ServicePageData })
               {L.ctaText}
             </p>
             <Link
-              to="/kontakt"
-              className="inline-block bg-primary-foreground text-primary px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              to={data.quote?.to ?? "/kontakt"}
+              className="inline-block bg-primary-foreground text-primary px-6 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
-              {L.ctaButton}
+              {data.quote?.text ?? L.ctaButton}
             </Link>
           </div>
         </AnimatedSection>

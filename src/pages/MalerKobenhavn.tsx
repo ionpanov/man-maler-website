@@ -8,86 +8,32 @@ import projectImg from "@/assets/projects/proj53.webp";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import NearbyAreas from "@/components/NearbyAreas";
 import PriceTable from "@/components/PriceTable";
-import { PRICES, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
+import { PRICES_COMMON, priceOfferCatalog } from "@/lib/prices";
 const NEIGHBORHOODS = [
   "Indre By", "Nørrebro", "Østerbro", "Vesterbro", "Amager",
-  "Frederiksberg", "Valby", "Sydhavn", "Nordvest", "Brønshøj",
-];
-
-const CHECKLIST = [
-  {
-    p: "Flader og arbejdsomfang",
-    d: "Hvilke vægge, lofter og træværk der behandles, samt hvilke rum arbejdet omfatter.",
-    h: "Gør det muligt at sammenligne tilbud på samme opgave frem for kun på pris.",
-  },
-  {
-    p: "Forarbejde og reparationer",
-    d: "Om spartling, tapetnedtagning, reparation af revner og håndtering af løs maling, nikotin, fugtspor eller småskader er inkluderet.",
-    h: "God klargøring har stor betydning for jævne flader og et holdbart resultat.",
-  },
-  {
-    p: "Maling og antal lag",
-    d: "Type maling, glans, slidstyrke, vaskbarhed og hvor mange lag der påføres.",
-    h: "Malingens egenskaber skal passe til rummet og underlaget, særligt i eksempelvis køkken, entré og børneværelse.",
-  },
-  {
-    p: "Adgangsforhold",
-    d: "Hvordan forhold som fjerde sal uden elevator, begrænset parkering eller arbejde i en beboet ejendom håndteres.",
-    h: "Adgangsforhold kan påvirke både pris, planlægning og behovet for koordinering.",
-  },
-  {
-    p: "Afdækning og beskyttelse",
-    d: "Hvordan gulve og inventar beskyttes under arbejdet.",
-    h: "Reducerer risikoen for skader og gør forløbet mere smidigt, især hvis boligen er i brug.",
-  },
-  {
-    p: "Oprydning og slutrengøring",
-    d: "Om afdækning fjernes, og om oprydning og slutrengøring er en del af prisen.",
-    h: "Forhindrer uklarhed om, hvad der skal ordnes, når malerarbejdet er afsluttet.",
-  },
-  {
-    p: "Tidsplan",
-    d: "Hvornår arbejdet kan begynde, hvor længe det forventes at vare, og hvordan arbejdet tilrettelægges, hvis du bliver boende undervejs.",
-    h: "Gør det lettere at vurdere, hvordan projektet påvirker hverdagen.",
-  },
+  "Valby", "Sydhavn", "Nordvest", "Brønshøj",
 ];
 
 const FAQS = [
   {
-    q: "Hvad koster en maler i København?",
-    a: "Prisen afhænger af opgavens størrelse, underlag, forarbejde, materialer og adgangsforhold. En besigtigelse eller en detaljeret beskrivelse med mål og billeder giver det bedste grundlag for et præcist, skriftligt tilbud.",
+    q: "Kan I male, mens jeg bor i lejligheden?",
+    a: "Ofte kan vi tage ét rum ad gangen. Vi aftaler på forhånd, hvilke vægge der skal være fri, og hvor møblerne kan stå.",
   },
   {
-    q: "Hvad er timeprisen for en maler i København?",
-    a: "Vores timepriser ligger typisk mellem 593,75 og 812,50 kr. inkl. moms, afhængigt af arbejdet. Slibning ligger i den lave ende, mindre rettelser i den høje. Til større opgaver giver vi som regel en samlet pris, så du kender beløbet, før vi går i gang.",
+    q: "Hvad koster en maler i timen?",
+    a: "Timeprisen afhænger af opgaven. For maling af vægge er den vejledende timepris 625 kr. inkl. moms. Vi aftaler på forhånd, om arbejdet afregnes pr. time eller til en samlet pris.",
   },
   {
-    q: "Hvad koster malerarbejde pr. m²?",
-    a: "Maling af vægge i to strøg koster 65–150 kr./m² inkl. moms, og lofter 115 kr./m². Spartling af vægge starter fra 85 kr./m², og et komplet finish med spartling, grunder, glasfilt og maling fra 350 kr./m². Prisen afhænger af underlag og forarbejde.",
+    q: "Hvor lang tid tager det at male en lejlighed i København?",
+    a: "Det afhænger af antallet af rum, forarbejdet, tørretiden og adgangen til boligen. Send datoen for nøgleoverdragelse og den dag, rummene skal være klar, så vi kan vurdere tidsplanen.",
   },
   {
-    q: "Hvad koster det at få malet 50 m² eller 100 m²?",
-    a: "Det afhænger af, om det er gulvarealet eller væg- og loftsfladerne, der menes, og af forarbejdet. Tag priserne pr. m² i tabellen ovenfor og gang med de flader, der skal males. Send mål og billeder, så får du en samlet pris på din egen opgave.",
+    q: "Hvilke oplysninger skal I bruge om adgang og parkering?",
+    a: "Skriv gerne etage, om der er elevator, og hvor vi kan læsse materialer af. I en ejendom med bagtrappe eller gård må du gerne fortælle, hvilken indgang vi skal bruge.",
   },
   {
-    q: "Hvor finder jeg en billig maler i København?",
-    a: "Den billigste maler er ikke altid den billigste løsning. Hent to eller tre tilbud, og se efter, hvad hvert tilbud indeholder: forarbejde, antal lag, afdækning og oprydning. Så sammenligner du det samme.",
-  },
-  {
-    q: "Hvad skal være med i et tilbud på malerarbejde?",
-    a: "Tilbuddet bør beskrive fladerne, forarbejdet, antal lag, malingstype, materialer, afdækning, oprydning og tidsplan. Det gør det lettere at sammenligne malertilbud og undgå uventede ekstraudgifter.",
-  },
-  {
-    q: "Kan jeg blive boende, mens maleren arbejder?",
-    a: "Ja, ofte. Aftal på forhånd hvordan rum opdeles, møbler dækkes af, og hvornår arbejdet udføres. God planlægning er særligt vigtig i københavnerlejligheder med begrænset plads, parkering eller adgang uden elevator.",
-  },
-  {
-    q: "Hvor lang tid tager det at få malet en lejlighed i København?",
-    a: "Det afhænger af lejlighedens størrelse og omfanget af arbejdet — om der f.eks. også skal spartles eller klargøres overflader først. Vi giver altid en tidsplan sammen med tilbuddet, så du ved præcis, hvad du kan forvente.",
-  },
-  {
-    q: "Udfører I også erhvervsmaling i København?",
-    a: "Ja, vi maler kontorer, butikker og erhvervslokaler i hele København og omegn, ofte uden for normal arbejdstid for at undgå at forstyrre driften.",
+    q: "Maler I også for virksomheder i København?",
+    a: "Ja, vi maler kontorer, butikker og fællesarealer. Vi kan aftale at arbejde i etaper eller uden for jeres åbningstid.",
   },
 ];
 
@@ -110,17 +56,17 @@ export default function MalerKobenhavn() {
     url: "https://manmaler.dk/maler-koebenhavn",
     provider: { "@id": "https://manmaler.dk/#organization" },
     areaServed: { "@type": "City", name: "København" },
-    hasOfferCatalog: priceOfferCatalog(PRICES),
+    hasOfferCatalog: priceOfferCatalog(PRICES_COMMON),
   };
 
   return (
     <>
       <HreflangLinks daPath="/maler-koebenhavn" lang="da" />
       <Helmet>
-        <title>Maler København | Priser fra 65 kr./m² – MAN MALER</title>
+        <title>Maler i København – priser og tilbud fra MAN MALER</title>
         <meta
           name="description"
-          content="Maler i København? Se vores priser på malerarbejde, fx maling af vægge fra 65 kr./m² inkl. moms. Få et gratis tilbud inden for 24 timer fra MAN MALER."
+          content="Skal du have malet i København? Se priser på vægge og lofter, og send billeder af din opgave. Du får et skriftligt tilbud fra MAN MALER."
         />
         <meta
           name="keywords"
@@ -129,10 +75,10 @@ export default function MalerKobenhavn() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-koebenhavn" />
 
-        <meta property="og:title" content="Maler København | Priser fra 65 kr./m² – MAN MALER" />
+        <meta property="og:title" content="Maler i København – priser og tilbud fra MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i København. Indendørs maling, facademaling, renovering og erhvervsmaling. Gratis og uforpligtende tilbud."
+          content="Skal du have malet i København? Se priser på vægge og lofter, og send billeder af din opgave. Du får et skriftligt tilbud fra MAN MALER."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-koebenhavn" />
@@ -142,97 +88,74 @@ export default function MalerKobenhavn() {
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler København | Priser fra 65 kr./m² – MAN MALER" />
+        <meta name="twitter:title" content="Maler i København – priser og tilbud fra MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i København. Gratis og uforpligtende tilbud."
+          content="Skal du have malet i København? Se priser på vægge og lofter, og send billeder af din opgave. Du får et skriftligt tilbud fra MAN MALER."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-8 sm:py-14 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i København" }]} />
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              Maler i København
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              Maler i København til lejligheder, huse og erhverv
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Dit lokale malerfirma i København — indendørs og udendørs maling,
-              renovering og erhvervsmaling til boliger og virksomheder i hele byen.
+            <p className="text-lg md:text-xl text-muted-foreground mb-6">
+              Skal stuen have en ny farve, eller skal hele lejligheden stå klar, før du flytter ind? Vi maler vægge, lofter og træværk i København. Send et par billeder og din ønskede dato, så kan vi vurdere opgaven.
             </p>
-            <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
+            <Link
+              to="/kontakt"
+              className="inline-block bg-primary text-primary-foreground px-5 sm:px-8 py-4 rounded-lg font-semibold text-base sm:text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+            >
+              Send billeder og få et tilbud
+            </Link>
+            <Link to="/maler-koebenhavn#priser" className="inline-block px-5 py-4 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-6 text-sm text-muted-foreground mt-6">
               <div className="flex items-center gap-2">
                 <MapPin size={16} className="text-primary" />
                 Dækker hele København
               </div>
               <div className="flex items-center gap-2">
                 <Clock size={16} className="text-primary" />
-                Svar inden for 24 timer
+                Typisk svar inden for 24 timer
               </div>
               <div className="flex items-center gap-2">
                 <ShieldCheck size={16} className="text-primary" />
                 Gratis og uforpligtende tilbud
               </div>
             </div>
-            <Link
-              to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
-            >
-              Få et gratis tilbud
-            </Link>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
+      <section id="priser" className="py-14 px-6 bg-card scroll-mt-24">
         <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <p className="text-muted-foreground mb-4">
-              Leder du efter en maler i København, der kan løfte hjemmet,
-              kontoret eller ejendommen med et flot og holdbart resultat? Det
-              rette malerarbejde handler ikke kun om farver, men også om
-              grundig forberedelse, skarpe detaljer og materialer, der passer
-              til rummene.
-            </p>
-            <p className="text-muted-foreground mb-8">
-              Her får du hjælp til at finde en lokal maler i København og
-              blive klogere på, hvad du bør overveje, før du indhenter et
-              gratis, uforpligtende tilbud.
-            </p>
-
-            <div className="p-6 rounded-2xl bg-warm-surface border border-border">
-              <h2 className="text-lg font-display font-semibold mb-4 text-foreground">
-                ⚡ Kort fortalt
-              </h2>
-              <ul className="space-y-2">
-                {[
-                  "Beskriv opgaven præcist for at få realistiske tilbud og sammenligne priser, materialer og tidsplaner.",
-                  "Vælg maler efter kvalitet, forarbejde og erfaring – ikke kun den laveste pris.",
-                  "Tag højde for adgang, parkering og afdækning i københavnske boliger og ejendomme.",
-                  "Få en skriftlig aftale om flader, maling, behandlinger, materialer og slutrengøring.",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-muted-foreground text-sm">
-                    <CheckCircle size={16} className="text-primary flex-shrink-0 mt-1" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+          <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4">Hvad koster en maler i København?</h2>
+          <p className="mb-6 leading-relaxed text-muted-foreground">
+            Vi beregner vægge og lofter hver for sig. Priserne her er vejledende og inkl. 25 % moms.
+            Underlaget, farveskift og adgang har betydning for den endelige pris.
+          </p>
+          <PriceTable rows={PRICES_COMMON} />
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/priser#regneeksempel" className="py-2 font-medium text-primary hover:underline">Se eksemplet for en stue på 20 m² →</Link>
+              <Link to="/priser" className="py-2 font-medium text-primary hover:underline">Alle malerpriser →</Link>
             </div>
-          </AnimatedSection>
+          <Link className="inline-block mt-6 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-cta-hover" to="/kontakt">Send billeder og få et tilbud</Link>
         </div>
       </section>
 
       {/* CASE HIGHLIGHT */}
-      <section className="py-20 px-6 bg-card">
+      <section className="py-12 px-6 bg-card">
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
           <AnimatedSection>
             <div className="rounded-2xl overflow-hidden shadow-lg">
               <img
                 src={projectImg}
-                alt="Malerarbejde i lejlighed i København"
+                alt="Maler med rulle ved vinduesparti i en lys lejlighed"
                 loading="lazy"
                 className="w-full h-72 object-cover"
               />
@@ -240,217 +163,34 @@ export default function MalerKobenhavn() {
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-card-foreground">
-              Malerarbejde i København
+              Maling af lejlighed i København
             </h2>
-            <p className="text-muted-foreground mb-4">
-              Indvendig maling af lejlighed i København med maling af vægge,
-              lofter og træværk samt spartling og klargøring af overflader —
-              en af de opgavetyper, vi ofte udfører for boligejere i byen.
-            </p>
-            <blockquote className="border-l-4 border-primary pl-4 italic text-foreground mb-2">
-              "Vi fik udført malerarbejde i vores lejlighed, og resultatet var
-              fantastisk. Meget professionelt arbejde, grundigt udført og til
-              tiden. Kan varmt anbefales."
-            </blockquote>
-            <p className="text-sm text-muted-foreground mb-6">— Mette H., København</p>
-            <Link
-              to="/referencer"
-              className="inline-block py-1 text-primary font-medium hover:underline"
-            >
-              Se flere af vores projekter →
-            </Link>
+            <p className="text-muted-foreground mb-4 leading-relaxed">I denne lejlighed omfattede opgaven både vægge, lofter og træværk. Vi klargjorde og spartlede overfladerne, før vi malede. Se især overgangen mellem væg og loft og kanterne langs træværket.</p>
+            <Link to="/referencer" className="inline-block py-2 text-primary font-medium hover:underline">Se flere billeder af vores malerarbejde →</Link>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* PRIS */}
-      <section id="priser" className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-foreground">
-              Hvad koster en maler i København?
-            </h2>
-            <div className="space-y-5 text-muted-foreground leading-relaxed mb-8">
-              <p>
-                Her er vores priser på de mest almindelige opgaver. Alle priser er i danske kroner
-                og inkl. 25 % moms, og de gælder i København og på Sjælland. De er vejledende, fordi
-                den endelige pris afhænger af opgaven.
-              </p>
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-3">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Hvad skal males i din lejlighed?</h2>
+              <p className="leading-relaxed text-muted-foreground">I en lejlighed med højt til loftet kan væggene fylde mere, end plantegningen viser. Send gerne et billede fra døråbningen, så vi kan se loft, paneler og karme. Fortæl, hvilke af dem du vil have med i tilbuddet.</p>
             </div>
-
-            <div className="mb-6">
-              <PriceTable rows={PRICES} />
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Skal boligen afleveres på en bestemt dato?</h2>
+              <p className="leading-relaxed text-muted-foreground">Send datoen for nøgleaflevering og udlejers skriftlige krav. Vi afklarer, hvilke rum der skal males, og hvornår vi kan få adgang. Det gør det lettere at få malerarbejde, gulve og flytning til at passe sammen.</p>
             </div>
-            <p className="text-sm text-muted-foreground mb-10">
-              Priserne er i DKK inkl. 25 % moms. Pris pr. time bruges, hvor opgaven ikke kan måles i
-              m², stk. eller meter. Du kan også se priserne på{" "}
-              <Link to={PRICE_PATH} className="text-primary hover:underline">vores prisside</Link>.
-            </p>
-
-            <h3 className="text-xl font-display font-semibold mb-4 text-foreground">
-              Hvad gør, at prisen bliver højere eller lavere?
-            </h3>
-            <ul className="space-y-3 mb-8">
-              {[
-                "Underlaget: skal der spartles, rettes revner op eller tages tapet ned først?",
-                "Malingen og antal strøg: almindelig vægmaling eller noget, der tåler mere slid i køkken og entré.",
-                "Loftshøjden: høje lofter, som i mange københavnerlejligheder, tager længere tid.",
-                "Adgangen: fjerde sal uden elevator, parkering, og om du bor i boligen, mens vi arbejder.",
-                "Tidspunktet: skal arbejdet ske om aftenen eller i weekenden?",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-muted-foreground">
-                  <CheckCircle size={18} className="text-primary flex-shrink-0 mt-1" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-muted-foreground leading-relaxed mb-10">
-              Når vi har set opgaven, kan vi aftale en fast pris, så du ved, hvad det ender på.
-            </p>
-
-            <div className="p-6 rounded-2xl bg-warm-surface border border-border">
-              <h3 className="text-lg font-display font-semibold mb-3 text-foreground">
-                Sådan får du en pris på din opgave
-              </h3>
-              <p className="text-muted-foreground mb-3">Skriv til os med:</p>
-              <ul className="space-y-1 text-muted-foreground text-sm mb-4 list-disc pl-5">
-                <li>Hvor i København boligen ligger</li>
-                <li>Antal rum og cirka hvor mange kvadratmeter</li>
-                <li>Hvad der skal males: vægge, lofter, træværk</li>
-                <li>Billeder af rummene og eventuelle skader</li>
-              </ul>
-              <p className="text-muted-foreground text-sm mb-5">
-                Billederne kan du lægge direkte ind i kontaktformularen. Vi svarer inden for 24
-                timer, og tilbuddet er gratis og uforpligtende.
-              </p>
-              <Link
-                to="/kontakt"
-                className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-all duration-300"
-              >
-                Få et gratis tilbud
-              </Link>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Fra første billede til skriftligt tilbud</h2>
+              <p className="leading-relaxed text-muted-foreground">Skriv postnummer, etage og om der er elevator. Vi gennemgår billederne og spørger ind til det, der kan påvirke prisen. Når omfanget er afklaret, får du et tilbud med de aftalte flader, behandlinger og en tidsplan.</p>
             </div>
-          </AnimatedSection>
-        </div>
-      </section>
-
-      {/* ARTICLE — FINDE EN MALER */}
-      <section className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-foreground">
-              Finde en maler i København til det rette malerarbejde
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              At finde en maler i København handler ikke kun om at få den
-              laveste pris. Det handler om at vælge en fagperson, der forstår
-              boligens stand, lyset i rummene og de praktiske vilkår, som ofte
-              følger med i byens lejligheder, villaer og erhvervslokaler. Et
-              veludført malerarbejde kan løfte et slidt rum markant, mens
-              dårligt forarbejde hurtigt viser sig som ujævne flader, synlige
-              overgange eller maling, der ikke holder.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Start med at afklare opgaven så konkret som muligt. Skal der
-              blot males vægge i et enkelt rum, eller omfatter arbejdet også
-              lofter, træværk, spartling, tapetnedtagning eller reparation af
-              revner? Jo tydeligere opgaven er beskrevet, desto lettere er det
-              for en maler at give et realistisk tilbud. Det giver også et
-              bedre grundlag for at sammenligne priser, materialer og
-              tidsplaner på tværs af tilbud.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              I København kan adgangsforhold have betydning for både
-              planlægning og pris. En lejlighed på fjerde sal uden elevator,
-              begrænset parkering eller arbejde i en beboet ejendom kræver
-              ofte ekstra koordinering. Spørg derfor ind til, hvordan maleren
-              beskytter gulve og inventar, håndterer afdækning og oprydning
-              samt tilrettelægger arbejdet, hvis du bliver boende undervejs.
-              Det er detaljerne, der adskiller et smidigt forløb fra et
-              projekt, der fylder unødigt i hverdagen.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Den rigtige maling vælges heller ikke alene ud fra farven.
-              Glans, slidstyrke, vaskbarhed og underlag skal passe til rummet.
-              Køkken, entré og børneværelse stiller andre krav end
-              soveværelset, og ældre vægge kan have behov for grundig
-              klargøring, før den endelige farve kommer på. Vores malere
-              vurderer typisk underlaget først, så løs maling, nikotin,
-              fugtspor eller småskader bliver håndteret korrekt frem for blot
-              at blive dækket over.
-            </p>
-            <p className="text-muted-foreground mb-10">
-              Bed gerne om en skriftlig aftale, hvor omfanget er tydeligt
-              beskrevet: hvilke flader der behandles, hvor mange lag der
-              påføres, hvilken type maling der bruges, og om materialer,
-              afdækning og slutrengøring er inkluderet. Referencer og billeder
-              af lignende opgaver kan også sige mere end et generelt løfte om
-              kvalitet. Når forventningerne er afstemt fra begyndelsen, bliver
-              det lettere at vælge en maler, der både passer til opgaven,
-              boligen og det ønskede resultat.
-            </p>
-
-            <h3 className="text-lg font-display font-semibold mb-4 text-foreground">
-              Tjekliste til tilbud fra malere i København
-            </h3>
-
-            {/* Mobile: stacked cards, no horizontal scroll */}
-            <div className="grid gap-4 mb-10 md:hidden">
-              {CHECKLIST.map((row) => (
-                <div key={row.p} className="p-4 rounded-xl bg-warm-surface border border-border">
-                  <p className="font-semibold text-foreground mb-2">{row.p}</p>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    <span className="font-medium text-foreground">Skal med i tilbuddet: </span>
-                    {row.d}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground">Hvorfor: </span>
-                    {row.h}
-                  </p>
-                </div>
-              ))}
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/ydelser/indendoers-maling#lejlighed" className="py-2 font-medium text-primary hover:underline">Maling af lejlighed →</Link>
+              <Link to="/ydelser/maling-ved-fraflytning" className="py-2 font-medium text-primary hover:underline">Maling ved fraflytning →</Link>
             </div>
-
-            {/* Tablet/desktop: full table, no scroll needed */}
-            <div className="hidden md:block mb-10">
-              <table className="w-full text-sm border-collapse table-fixed">
-                <thead>
-                  <tr className="border-b border-border text-left">
-                    <th className="py-3 pr-4 font-semibold text-foreground w-1/5">Punkt at afklare</th>
-                    <th className="py-3 pr-4 font-semibold text-foreground w-2/5">Hvad du bør få beskrevet i tilbuddet</th>
-                    <th className="py-3 font-semibold text-foreground w-2/5">Hvorfor det er relevant</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {CHECKLIST.map((row) => (
-                    <tr key={row.p} className="border-b border-border align-top">
-                      <td className="py-3 pr-4 font-medium text-foreground">{row.p}</td>
-                      <td className="py-3 pr-4 text-muted-foreground">{row.d}</td>
-                      <td className="py-3 text-muted-foreground">{row.h}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <h3 className="text-lg font-display font-semibold mb-4 text-foreground">
-              Vælg den rette maler
-            </h3>
-            <ul className="space-y-2">
-              {[
-                "Beskriv opgaven præcist, inklusive vægge, lofter, træværk og nødvendige reparationer.",
-                "Indhent skriftlige tilbud med materialer, antal lag, afdækning og slutrengøring.",
-                "Afklar adgang, parkering og koordinering ved arbejde i beboede københavnerlejligheder.",
-                "Vælg maling efter rummets slid, vaskbarhed, glans og væggenes tilstand.",
-                "Se referencer og billeder af lignende opgaver, før du vælger.",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-muted-foreground">
-                  <CheckCircle size={18} className="text-primary flex-shrink-0 mt-1" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </AnimatedSection>
         </div>
       </section>
 
@@ -482,21 +222,13 @@ export default function MalerKobenhavn() {
       </section>
 
       {/* LEJLIGHED, FRAFLYTNING, ERHVERV */}
-      <section className="py-20 px-6">
+      <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-foreground">
-              Maler til lejlighed, fraflytning og erhverv
+              Maler til kontorer, butikker og boligforeninger
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
-              <p>
-                Mange henvender sig, når en lejlighed skal afleveres eller udlejes. Så er der en
-                dato, vægge og lofter skal være klar til. Skriv fristen, når du kontakter os, så
-                planlægger vi efter den. Du kan også læse om vores{" "}
-                <Link to="/ydelser/indendoers-maling" className="text-primary hover:underline">indvendige maling</Link>{" "}
-                og{" "}
-                <Link to="/ydelser/renovering" className="text-primary hover:underline">renovering</Link>.
-              </p>
               <p>
                 Kontorer, butikker og boligforeninger males ofte uden for åbningstid, så driften
                 kan fortsætte. Vi tilpasser vores program efter jeres, også{" "}
@@ -511,79 +243,8 @@ export default function MalerKobenhavn() {
         </div>
       </section>
 
-      {/* ARTICLE — KLAR TIL TILBUD */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Maler København: Klar til gratis, uforpligtende tilbud fra vores maler?
-            </h2>
-            <div className="space-y-5 text-muted-foreground leading-relaxed mb-8">
-              <p>
-                Når du skal vælge maler i København, bør det være let at få
-                et klart billede af både opgaven, processen og prisen. Et
-                godt malerarbejde begynder ikke med en standardløsning, men
-                med en grundig vurdering af boligens stand, lysforhold,
-                materialer og dine ønsker til finish. Derfor tager vores
-                maler udgangspunkt i netop dine rum – uanset om det gælder en
-                enkelt væg, en klassisk københavnerlejlighed, en
-                istandsættelse ved fraflytning eller en større renovering af
-                hus eller erhvervslokaler.
-              </p>
-              <p>
-                Du kan få et gratis tilbud, der beskriver arbejdets omfang og
-                de vigtigste forudsætninger, så du ved, hvad der er
-                inkluderet, før arbejdet går i gang. Et uforpligtende tilbud
-                giver dig samtidig ro til at sammenligne løsninger og stille
-                de spørgsmål, der har betydning: Skal væggene spartles helt
-                op? Er der behov for grunder? Hvilken maling passer til
-                køkken, soveværelse eller facade? Og hvordan planlægges
-                arbejdet, så hverdagen påvirkes mindst muligt?
-              </p>
-              <p>
-                Vi mener, at et maler tilbud skal være gennemskueligt frem
-                for blot lavt sat. Derfor kan en fast pris aftales, når
-                opgaven er besigtiget og afgrænset, så der er en fælles
-                forståelse af materialer, forarbejde, antal behandlinger og
-                det ønskede resultat. Det mindsker risikoen for
-                overraskelser undervejs og gør det lettere at træffe en
-                sikker beslutning.
-              </p>
-              <p>
-                Kontakt os, når du har brug for professionel sparring om
-                farver, overflader eller praktisk planlægning i København og
-                omegn. Med billeder, mål eller en kort beskrivelse af
-                opgaven kan vi ofte give en indledende vurdering hurtigt; ved
-                mere omfattende arbejde er en besigtigelse den bedste vej til
-                en præcis løsning. Målet er enkelt: veludført malerarbejde,
-                ordentlig dialog og et tilbud, der er lige så klart som den
-                færdige overflade.
-              </p>
-            </div>
-
-            <h3 className="text-lg font-display font-semibold mb-4 text-card-foreground">
-              Sådan får du et klart tilbud
-            </h3>
-            <ul className="space-y-2">
-              {[
-                "Send billeder, mål og en kort beskrivelse af opgaven.",
-                "Få vurderet overflader, lysforhold og behov for forarbejde.",
-                "Afklar malingtype, farver og ønsket finish i hvert rum.",
-                "Modtag et gennemskueligt tilbud med omfang, materialer og behandlinger.",
-                "Aftal besigtigelse ved større renoveringer eller komplekse opgaver.",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-muted-foreground">
-                  <CheckCircle size={18} className="text-primary flex-shrink-0 mt-1" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </AnimatedSection>
-        </div>
-      </section>
-
       {/* SERVICES RECAP */}
-      <section className="py-20 px-6">
+      <section className="py-12 px-6">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-8 text-foreground text-center">
@@ -629,7 +290,7 @@ export default function MalerKobenhavn() {
       <NearbyAreas current="/maler-koebenhavn" />
 
       {/* FAQ */}
-      <section className="py-20 px-6 bg-card">
+      <section className="py-12 px-6 bg-card">
         <div className="max-w-3xl mx-auto">
           <AnimatedSection>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-10 text-center text-card-foreground">

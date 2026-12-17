@@ -10,14 +10,39 @@ const data: ServicePageData = {
   path: "/ydelser/renovering",
   name: "Renovering",
   serviceType: "Renovering og istandsættelse med malerarbejde",
-  title: "Renovering af bolig | Maler & istandsættelse – MAN MALER",
-  description:
-    "Renovering og istandsættelse af boliger i København og på Sjælland: spartling, vandskade, skimmel, lofter og komplet maling. Gratis og uforpligtende tilbud.",
+  title: "Renovering af vægge og lofter i København – MAN MALER",
+  description: "Skal tapetet ned, eller trænger vægge og lofter til en ny overflade? Vi vurderer reparationer, spartling og maling ud fra dit rum og dine ønsker.",
   keywords:
     "renovering, istandsættelse, boligrenovering, malerfirma renovering, vandskade maling, skimmelbehandling, loftsrenovering, renovering af lejlighed",
-  h1: "Renovering og istandsættelse i København og på Sjælland",
-  lead:
-    "Fra enkelte rum til hele boligen. Vi står for malerarbejdet og istandsættelsen af overflader: reparation, spartling, behandling af fugt- og skimmelskader og en finish, der holder.",
+  h1: "Renovering af vægge og lofter i København",
+  lead: "I ældre boliger gemmer der sig ofte flere lag tapet og tidligere reparationer. Vi begynder med at afklare, hvad der kan bevares, og hvor der er brug for at bygge overfladen op igen.",
+  quote: { text: "Beskriv din renovering", to: "/kontakt" },
+  more: [
+    { to: "/ydelser/mindre-reparationer", label: "Reparation af huller" },
+    { to: "/ydelser/indendoers-maling#spartling-og-filt", label: "Spartling og filt" },
+    { to: "/ydelser/indendoers-maling", label: "Indvendig maling" },
+  ],
+  guide: [
+    {
+      id: "nedtagning-af-tapet",
+      title: "Nedtagning af tapet",
+      paragraphs: [
+        "Send et billede af tapetet og af steder, hvor det løsner sig. Vi beskriver nedtagning og klargøring hver for sig, så du ved, hvad der er taget højde for.",
+      ],
+    },
+    {
+      title: "Når en væg eller et loft er blevet ændret",
+      paragraphs: [
+        "Er der lukket en døråbning, eller har en håndværker trukket nye installationer? Vis os overgangen mellem nyt og gammelt. Vi vurderer, hvor meget af fladen der skal behandles for at få en jævn finish.",
+      ],
+    },
+    {
+      title: "Før vi går videre med malingen",
+      paragraphs: [
+        "Hvis der kommer skader frem under arbejdet, gennemgår vi dem med dig. Vi aftaler eventuelt ekstraarbejde og pris, før vi går videre med det.",
+      ],
+    },
+  ],
   heroPoints: ["Gratis og uforpligtende tilbud", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
   image: {
     src: renovationImg,
@@ -29,11 +54,9 @@ const data: ServicePageData = {
     "Hos MAN MALER varetager vi malerarbejdet og klargøringen af overflader. Kræver opgaven autoriserede fagfolk, for eksempel til el, VVS eller tætning af vådrum, koordinerer vi med dem, så rækkefølgen bliver rigtig, og du ikke skal styre det hele selv.",
   ],
   intro: {
-    heading: "Hvad omfatter renovering og istandsættelse?",
+    heading: "Hvad skal renoveres?",
     paragraphs: [
-      "Renovering dækker over alt fra en gennemgribende istandsættelse af en hel bolig til en enkelt opgave, der er løbet løbsk, som et loft med fugtpletter eller en væg med skimmel. Fælles for opgaverne er, at overfladerne er i dårlig stand, og at de skal bringes tilbage til et plant, rent og holdbart underlag, før der males.",
-      "Typiske opgaver er reparation af huller, revner og samlinger, spartling og slibning, fjernelse af gammelt tapet, behandling af skimmel og afrensning efter vandskade, renovering af lofter, maling af vådrum og behandling af gulve. Efter udskiftning af vinduer eller efterisolering står der desuden ofte spartling og maling tilbage, som skal laves, før boligen er færdig.",
-      "Når mange håndværkere er i spil, er rækkefølgen afgørende. Gulve og vådrum laves typisk før malingen, mens loft og vægge males sidst, så resultatet ikke ødelægges af det efterfølgende arbejde. Vi planlægger vores del, så den passer ind i det samlede forløb.",
+      "Vi klargør og maler vægge, lofter og træværk. Vi aftaler, hvad der skal være færdigt, før vi går i gang, hvis der også skal udføres el-, VVS- eller tømrerarbejde.",
     ],
   },
   steps: {
@@ -99,7 +122,7 @@ const data: ServicePageData = {
       {
         p: "Vådrum",
         d: "Maling med vådrumsegnet maling på de flader, der ikke er flisebeklædte.",
-        h: "Tætning med membran kræver autoriserede fagfolk. Vi koordinerer, så maling kommer til sidst.",
+        h: "Ved arbejde i vådrum aftaler vi med de øvrige fag, hvilke flader der skal være klar, før vi maler.",
       },
       {
         p: "Efter energirenovering",
@@ -161,8 +184,8 @@ const data: ServicePageData = {
       a: "Vi står for malerarbejdet og istandsættelsen af overflader: reparation, spartling, tapet og maling. Kræver opgaven autoriserede fagfolk, for eksempel el, VVS eller tætning af vådrum, koordinerer vi med dem, så rækkefølgen bliver rigtig.",
     },
     {
-      q: "Hvad gør I ved en vandskade?",
-      a: "Vi udfører malerarbejdet, når skaden er afhjulpet og underlaget er tørt: afrensning, spartling og maling. Kilden til skaden skal findes og stoppes først, og tørring udføres af fagfolk. Kontakt altid forsikringen, før arbejdet går i gang.",
+      q: "Hvad gør vi, hvis der er mærker efter vand?",
+      a: "Fortæl os, hvad der er sket, og om årsagen er afklaret. Vi skal vide, at skaden er udbedret, og at underlaget er tørt, før vi kan planlægge malerarbejdet.",
     },
     {
       q: "Kan skimmel males over?",

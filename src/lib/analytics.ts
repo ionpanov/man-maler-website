@@ -1,5 +1,11 @@
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 export function loadGoogleAnalytics() {
-  if ((window as any).gtag) return;
+  if (window.gtag) return;
 
   const GA_ID = "G-K9W1BRJP8M";
   const ADS_ID = "AW-18018377910";
@@ -21,4 +27,19 @@ export function loadGoogleAnalytics() {
     gtag('config', '${ADS_ID}'); // 🔥 AICI era lipsa
   `;
   document.head.appendChild(scriptInline);
+}
+// Only event types are sent. Never include contact fields, images or message text.
+export function trackContact(action: "conversion" | "phone_click" | "email_click") {
+  try {
+    if (localStorage.getItem("cookie-consent") !== "accepted") return;
+    const gtag = window.gtag;
+    if (!gtag) return;
+    if (action === "conversion") {
+      gtag("event", "conversion", { send_to: "AW-18018377910/conversion_event_request_quote" });
+    } else {
+      gtag("event", action, { send_to: "G-K9W1BRJP8M" });
+    }
+  } catch {
+    // A blocked tracker must never change the result of a quote request.
+  }
 }

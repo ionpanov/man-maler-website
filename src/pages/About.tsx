@@ -11,7 +11,7 @@ import foundersImg from "@/assets/vicion4.webp";
 
 import ExploreLinks from "@/components/ExploreLinks";
 export default function About() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const highlights = [
     "Professionel og pålidelig service",
@@ -52,11 +52,11 @@ export default function About() {
 <>
 <Helmet>
 
-<title>Om MAN MALER | Professionelt Malerfirma i København</title>
+<title>Om MAN MALER – mød Ion og Victoria fra Hedehusene</title>
 
 <meta
 name="description"
-content="Læs om MAN MALER, et malerfirma i København og på Sjælland. Vi leverer kvalitetsmalerarbejde med fokus på præcision, pålidelighed og tilfredse kunder."
+content="Mød Ion og Victoria bag MAN MALER. Læs, hvem der planlægger opgaven, og hvordan vi aftaler pris og omfang for dit malerarbejde på Sjælland."
 />
 
 <meta
@@ -70,11 +70,11 @@ content="malerfirma københavn, om malerfirma, professionel maler sjælland, lok
 
 {/* OpenGraph */}
 
-<meta property="og:title" content="Om MAN MALER | Professionelt Malerfirma" />
+<meta property="og:title" content="Om MAN MALER – mød Ion og Victoria fra Hedehusene" />
 
 <meta
 property="og:description"
-content="Lær mere om MAN MALER – et erfarent malerfirma i København og på Sjælland med fokus på kvalitet og tilfredse kunder."
+content="Mød Ion og Victoria bag MAN MALER. Læs, hvem der planlægger opgaven, og hvordan vi aftaler pris og omfang for dit malerarbejde på Sjælland."
 />
 
 <meta property="og:type" content="website" />
@@ -87,11 +87,11 @@ content="Lær mere om MAN MALER – et erfarent malerfirma i København og på S
 
 <meta name="twitter:card" content="summary_large_image" />
 
-<meta name="twitter:title" content="Om MAN MALER | Professionelt Malerfirma" />
+<meta name="twitter:title" content="Om MAN MALER – mød Ion og Victoria fra Hedehusene" />
 
 <meta
 name="twitter:description"
-content="Læs om vores malerfirma og vores værdier. Professionelt malerarbejde i København og på Sjælland."
+content="Mød Ion og Victoria bag MAN MALER. Læs, hvem der planlægger opgaven, og hvordan vi aftaler pris og omfang for dit malerarbejde på Sjælland."
 />
 
 </Helmet>
@@ -101,13 +101,14 @@ content="Læs om vores malerfirma og vores værdier. Professionelt malerarbejde 
 
         <div className="relative max-w-4xl mx-auto">
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              {t("about.title")}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              {lang === "da" ? "Mød Ion og Victoria fra MAN MALER" : t("about.title")}
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              {t("about.subtitle")}
+              {lang === "da" ? "Vi driver MAN Maler ApS fra Hedehusene og arbejder hos private og virksomheder i København og på resten af Sjælland. Hos os begynder en opgave med en samtale om, hvad du vil have lavet." : t("about.subtitle")}
             </p>
+            {lang === "da" && <Link className="inline-block mt-6 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-cta-hover" to="/kontakt">Fortæl os om din opgave</Link>}
           </AnimatedSection>
         </div>
       </section>
@@ -125,8 +126,11 @@ content="Læs om vores malerfirma og vores værdier. Professionelt malerarbejde 
         </h2>
 
         <div className="space-y-4 text-muted-foreground leading-normal text-lg">
+          {lang === "da" && <h3 className="text-xl font-semibold text-foreground">Ion har ansvaret for malerarbejdet</h3>}
           <p>{t("about.story.p1")}</p>
+          {lang === "da" && <h3 className="text-xl font-semibold text-foreground">Victoria står for den daglige drift og kundekontakt</h3>}
           <p>{t("about.story.p2")}</p>
+          {lang === "da" && <h3 className="text-xl font-semibold text-foreground">Det aftaler vi med dig</h3>}
           <p>{t("about.story.p3")}</p>
         </div>
 
@@ -183,7 +187,7 @@ content="Læs om vores malerfirma og vores værdier. Professionelt malerarbejde 
     </AnimatedSection>
 
     <div className="grid md:grid-cols-3 gap-10 items-stretch">
-      {["1", "2", "3"].map((i, idx) => (
+      {(["1", "2", "3"] as const).map((i, idx) => (
         <AnimatedSection key={i} delay={idx * 0.1}>
           <div className="bg-card p-10 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 text-center border border-border h-full flex flex-col">
 
@@ -192,11 +196,11 @@ content="Læs om vores malerfirma og vores værdier. Professionelt malerarbejde 
             </div>
 
             <h3 className="font-semibold text-lg mb-4 text-card-foreground">
-              {t(`about.values.${i}.title` as any)}
+              {t(`about.values.${i}.title`)}
             </h3>
 
             <p className="text-muted-foreground text-sm leading-relaxed flex-grow">
-              {t(`about.values.${i}.desc` as any)}
+              {t(`about.values.${i}.desc`)}
             </p>
 
           </div>
@@ -287,6 +291,24 @@ content="Læs om vores malerfirma og vores værdier. Professionelt malerarbejde 
 </section>
 
       <ExploreLinks />
+
+      {lang === "da" && (
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-1">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Hvordan kontakter jeg jer?</h2>
+              <p className="leading-relaxed text-muted-foreground">Ring på 71 31 64 99, eller send en kort beskrivelse og billeder til info@manmaler.dk.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/referencer" className="py-2 font-medium text-primary hover:underline">Se vores arbejde →</Link>
+              <Link to="/maler-hedehusene" className="py-2 font-medium text-primary hover:underline">Maler i Hedehusene →</Link>
+              <Link to="/ydelser" className="py-2 font-medium text-primary hover:underline">Se vores ydelser →</Link>
+            </div>
+        </div>
+      </section>
+      )}
 
       {/* CTA */}
       <section className="relative py-28 px-6 overflow-hidden bg-primary">

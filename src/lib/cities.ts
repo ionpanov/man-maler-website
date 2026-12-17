@@ -1,3 +1,7 @@
+export function painterIn(town: string) {
+  return town === "Frederiksberg" ? "Maler på Frederiksberg" : "Maler i " + town;
+}
+
 export const CITIES = [
   { name: "København", path: "/maler-koebenhavn" },
   { name: "Frederiksberg", path: "/maler-frederiksberg" },

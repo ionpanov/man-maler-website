@@ -28,10 +28,11 @@ interface Props {
   files: File[];
   onChange: (files: File[]) => void;
   disabled?: boolean;
+  onBusyChange?: (busy: boolean) => void;
   labels: { button: string; hint: string; remove: string; tooLarge: string; limit: string };
 }
 
-export default function PhotoUpload({ files, onChange, disabled, labels }: Props) {
+export default function PhotoUpload({ files, onChange, disabled, labels, onBusyChange }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [previews, setPreviews] = useState<Map<File, string>>(new Map());
@@ -39,6 +40,7 @@ export default function PhotoUpload({ files, onChange, disabled, labels }: Props
   const addFiles = async (picked: FileList | null) => {
     if (!picked?.length) return;
     setBusy(true);
+    onBusyChange?.(true);
     const room = MAX_PHOTOS - files.length;
     if (picked.length > room) toast.error(labels.limit);
     const next: File[] = [];
@@ -55,6 +57,7 @@ export default function PhotoUpload({ files, onChange, disabled, labels }: Props
     setPreviews(nextPreviews);
     onChange([...files, ...next]);
     setBusy(false);
+    onBusyChange?.(false);
     if (inputRef.current) inputRef.current.value = "";
   };
 

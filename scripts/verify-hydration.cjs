@@ -5,6 +5,9 @@ for(const route of ['/', '/maler-koebenhavn','/kontakt']){
  const html=fs.readFileSync(route==='/'?'dist/index.html':`dist${route}/index.html`,'utf8');
  const errors=[]; const vc=new VirtualConsole();vc.on('error',(...args)=>errors.push(args.join(' ')));vc.on('jsdomError',e=>errors.push(e.message));
  const dom=new JSDOM(html,{url:'https://manmaler.dk'+route,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc}); const w=dom.window;
+ // jsdom does not expose the browser encoding APIs used by the upload client.
+ Object.assign(w, { TextEncoder, TextDecoder, Request, Response, Headers, ReadableStream });
+ w.fetch=async()=>{throw new Error("Unexpected request in hydration test")};
  w.scrollTo=()=>{};w.matchMedia=()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}});
  w.ResizeObserver=class{observe(){}unobserve(){}disconnect(){}};
  w.IntersectionObserver=class{observe(){}unobserve(){}disconnect(){}};

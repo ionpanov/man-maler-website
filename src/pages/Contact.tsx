@@ -1,11 +1,12 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useI18n } from "@/lib/i18n";
 import AnimatedSection from "@/components/AnimatedSection";
-import { Mail, MapPin, Phone, Clock, CheckCircle, Instagram, Facebook, ChevronDown, X, Loader2 } from "lucide-react";
+import { Mail, MapPin, Phone, Clock, CheckCircle, Instagram, Facebook, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Helmet } from "react-helmet-async";
 
+import { trackContact } from "@/lib/analytics";
 import PhotoUpload from "@/components/PhotoUpload";
 import { upload } from "@vercel/blob/client";
 import ExploreLinks from "@/components/ExploreLinks";
@@ -17,152 +18,160 @@ function TikTokIcon({ size = 20 }: { size?: number }) {
   );
 }
 
-const SERVICE_KEYS = [
-  "services.extended.category1.title",
-  "services.extended.category2.title",
-  "services.extended.category3.title",
-  "services.extended.category4.title",
+const EMPTY = { name: "", phone: "", email: "", message: "", postalCode: "", date: "", accessDate: "" };
+const inputClass = "block w-full min-w-0 max-w-full rounded-xl border border-input bg-background px-3 py-3 text-base text-foreground focus:ring-2 focus:ring-primary focus:outline-none";
+const services = [
+  ["indvendig", "Indvendig maling", "Interior painting"],
+  ["udvendig", "Udvendig maling", "Exterior painting"],
+  ["renovering", "Renovering og reparation", "Renovation and repairs"],
+  ["fraflytning", "Maling ved fraflytning", "Move-out painting"],
+  ["erhverv", "Erhvervsmaling", "Commercial painting"],
+  ["b2b", "Leje af malere (B2B)", "Painters for hire (B2B)"],
+] as const;
+const surfaces = [
+  ["walls", "Vægge", "Walls"],
+  ["ceilings", "Lofter", "Ceilings"],
+  ["wood", "Træværk", "Woodwork"],
+  ["other", "Andet", "Other"],
 ] as const;
 
 export default function Contact() {
-  const { t } = useI18n();
-  const [form, setForm] = useState({ name: "", email: "",phone: "", message: "" });
+  const { t, lang } = useI18n();
+  const en = lang === "en";
+  const { search } = useLocation();
+  const [form, setForm] = useState(EMPTY);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [selectedSurfaces, setSelectedSurfaces] = useState<string[]>([]);
   const [photos, setPhotos] = useState<File[]>([]);
+  const [preparing, setPreparing] = useState(false);
   const [sending, setSending] = useState(false);
-const [sent, setSent] = useState(false);
-  const serviceOptions = SERVICE_KEYS.map((key) => ({
-    key,
-    label: t(key as any),
-  }));
+  const [sent, setSent] = useState(false);
+  const lock = useRef(false);
+  const confirmation = useRef<HTMLDivElement>(null);
+  const moving = selectedServices.includes("fraflytning");
+  const b2b = selectedServices.includes("b2b");
 
-  const toggleService = (label: string) => {
-    setSelectedServices((prev) =>
-      prev.includes(label) ? prev.filter((s) => s !== label) : [...prev, label]
-    );
-  };
+  useEffect(() => {
+    const requested = new URLSearchParams(search).get("opgave");
+    if (requested && services.some(([id]) => id === requested)) {
+      setSelectedServices([requested]);
+    }
+  }, [search]);
 
-  const removeService = (label: string) => {
-    setSelectedServices((prev) => prev.filter((s) => s !== label));
-  };
+  useEffect(() => {
+    if (sent) confirmation.current?.focus();
+  }, [sent]);
 
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
+  const choices = (
+    options: ReadonlyArray<readonly [string, string, string]>,
+    selected: string[],
+    setSelected: (next: string[]) => void
+  ) => (
+    <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+      {options.map(([id, daLabel, enLabel]) => (
+        <label key={id} className="flex items-center gap-2 cursor-pointer text-sm border border-input rounded-xl p-3 has-[:checked]:border-primary">
+          <input
+            type="checkbox"
+            value={id}
+            className="size-4 shrink-0 accent-primary"
+            checked={selected.includes(id)}
+            onChange={(e) => setSelected(e.target.checked ? [...selected, id] : selected.filter((item) => item !== id))}
+          />
+          {en ? enLabel : daLabel}
+        </label>
+      ))}
+    </div>
+  );
 
-if (!form.name.trim()) {
-  toast.error("Indtast venligst dit navn");
-  return;
-}
-
-if (!form.email.trim()) {
-  toast.error("Indtast venligst din email");
-  return;
-}
-
-if (!form.phone.trim()) {
-  toast.error("Indtast venligst dit telefonnummer"); // ✅ HERE
-  return;
-}
-
-if (!form.message.trim()) {
-  toast.error("Indtast venligst en besked");
-  return;
-}
-
-  if (selectedServices.length === 0) {
-    toast.error(t("contact.services.error" as any));
-    return;
-  }
-
-  setSending(true);
-
-  try {
-    let photoUrls: string[] = [];
-    if (photos.length > 0) {
-      try {
-        const batch = Date.now().toString(36);
-        const uploaded = await Promise.all(
-          photos.map((file, index) =>
-            upload(`inquiries/${batch}-${index}-${file.name.replace(/[^\w.-]/g, "_")}`, file, {
-              access: "public",
-              handleUploadUrl: "/api/upload",
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (lock.current || preparing || sent) return;
+    if (![form.name, form.email, form.phone, form.message].every((v) => v.trim())) {
+      toast.error(en ? "Please complete all required fields." : "Udfyld alle de obligatoriske felter.");
+      return;
+    }
+    if (!selectedServices.length) {
+      toast.error(t("contact.services.error"));
+      return;
+    }
+    if (moving && form.date && form.accessDate && form.date < form.accessDate) {
+      toast.error(en ? "Check the access and handover dates." : "Tjek datoerne for adgang og nøgleaflevering.");
+      return;
+    }
+    lock.current = true;
+    setSending(true);
+    try {
+      const details = [
+        form.postalCode && "Postnummer: " + form.postalCode,
+        moving && form.accessDate && "Adgang fra: " + form.accessDate,
+        form.date && (moving ? "Nøgleaflevering: " : "Ønsket dato: ") + form.date,
+        selectedSurfaces.length && "Flader: " + surfaces.filter(([id]) => selectedSurfaces.includes(id)).map(([, label]) => label).join(", "),
+      ].filter(Boolean);
+      let photoUrls: string[] = [];
+      if (photos.length) {
+        try {
+          const batch = crypto.randomUUID();
+          const uploaded = await Promise.all(
+            photos.map((file, index) => {
+              const extension = file.name.split(".").pop()?.replace(/[^a-z0-9]/gi, "") || "jpg";
+              return upload("inquiries/" + batch + "-" + index + "." + extension, file, {
+                access: "public",
+                handleUploadUrl: "/api/upload",
+              });
             })
-          )
-        );
-        photoUrls = uploaded.map((blob) => blob.url);
-      } catch (uploadError) {
-        console.error("Photo upload error:", uploadError);
-        toast.error(t("contact.photos.uploadError" as any));
-        return;
+          );
+          photoUrls = uploaded.map((blob) => blob.url);
+        } catch {
+          toast.error(t("contact.photos.uploadError"));
+          return;
+        }
       }
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          message: [...details, form.message.trim()].join("\n"),
+          services: services.filter(([id]) => selectedServices.includes(id)).map(([, label]) => label),
+          photos: photoUrls,
+        }),
+      });
+      if (!response.ok || (await response.json()).success !== true) {
+        throw new Error("Unconfirmed submission");
+      }
+      setSent(true);
+      setForm(EMPTY);
+      setSelectedServices([]);
+      setSelectedSurfaces([]);
+      setPhotos([]);
+      trackContact("conversion");
+    } catch {
+      toast.error(t("contact.error"));
+    } finally {
+      lock.current = false;
+      setSending(false);
     }
-
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: form.name,
-        email: form.email,
-        phone: form.phone, // ✅ NEW
-        message: form.message,
-        services: selectedServices,
-        photos: photoUrls,
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error("Failed to send email");
-    }
-
-
-
-// 🔥 Google Ads conversion tracking
-if (typeof window !== "undefined" && (window as any).gtag) {
-(window as any).gtag("event", "conversion", {
-  send_to: "AW-18018377910/conversion_event_request_quote",
-  event_callback: () => {},
-  event_timeout: 2000,
-});
-}
-setSent(true);
-
-    setForm({
-      name: "",
-      email: "",
-      message: "",
-      phone: "",
-    });
-
-    setSelectedServices([]);
-    setPhotos([]);
-
-  } catch (err) {
-    console.error("Contact form error:", err);
-    toast.error(t("contact.error" as any));
-  } finally {
-    setSending(false);
-  }
-};
+  };
 
   const infoItems = [
     { icon: Phone, title: t("contact.info.phone.title"), value: t("contact.info.phone"), href: "tel:+4571316499" },
-    { icon: Mail, title: "Email", value: t("contact.info.email") },
+    { icon: Mail, title: "Email", value: t("contact.info.email"), href: "mailto:info@manmaler.dk" },
     { icon: MapPin, title: t("footer.address"), value: t("contact.info.address") },
-    { icon: Clock, title: t("contact.info.hours"), value: `${t("contact.info.hours.weekdays")}`, note: t("contact.info.hours.note" as any), noteLink: { to: "/ydelser/maler-aften-weekend", label: t("contact.info.hours.link" as any) } },
+    { icon: Clock, title: t("contact.info.hours"), value: `${t("contact.info.hours.weekdays")}`, note: t("contact.info.hours.note"), noteLink: { to: "/ydelser/maler-aften-weekend", label: t("contact.info.hours.link") } },
   ];
 
   return (
 <>
 <Helmet>
 
-<title>Kontakt Maler | Få et Gratis Tilbud | MAN MALER</title>
+<title>Få et tilbud på malerarbejde – kontakt MAN MALER</title>
 
 <meta
 name="description"
-content="Kontakt MAN MALER og få et gratis tilbud på malerarbejde i København og på Sjælland. Indendørs maling, facademaling, renovering og erhvervsmaling."
+content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring på 71 31 64 99, eller skriv til MAN MALER for et uforpligtende tilbud."
 />
 
 <meta
@@ -176,11 +185,11 @@ content="kontakt maler, maler tilbud københavn, få tilbud maler, maler sjælla
 
 {/* OpenGraph */}
 
-<meta property="og:title" content="Kontakt MAN MALER | Få et Gratis Tilbud" />
+<meta property="og:title" content="Få et tilbud på malerarbejde – kontakt MAN MALER" />
 
 <meta
 property="og:description"
-content="Har du brug for en professionel maler? Kontakt MAN MALER i dag og få et gratis tilbud på malerarbejde."
+content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring på 71 31 64 99, eller skriv til MAN MALER for et uforpligtende tilbud."
 />
 
 <meta property="og:type" content="website" />
@@ -193,53 +202,53 @@ content="Har du brug for en professionel maler? Kontakt MAN MALER i dag og få e
 
 <meta name="twitter:card" content="summary_large_image" />
 
-<meta name="twitter:title" content="Kontakt MAN MALER | Gratis Malertilbud" />
+<meta name="twitter:title" content="Få et tilbud på malerarbejde – kontakt MAN MALER" />
 
 <meta
 name="twitter:description"
-content="Kontakt vores malerfirma i København og få et gratis tilbud."
+content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring på 71 31 64 99, eller skriv til MAN MALER for et uforpligtende tilbud."
 />
 
 </Helmet>
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-12 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              {t("contact.title")}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              {lang === "da" ? "Få et tilbud på malerarbejde" : t("contact.title")}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              {t("contact.subtitle")}
+              {lang === "da" ? "Skriv kort, hvad du gerne vil have malet, og hvornår det skal være klar. Du kan vedhæfte op til 8 billeder. Vi svarer typisk inden for 24 timer." : t("contact.subtitle")}
             </p>
           </AnimatedSection>
         </div>
       </section>
 
       {/* CONTACT SECTION */}
-      <section className="py-28 px-6 bg-card">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+      <section className="py-10 px-4 sm:px-6 bg-card">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-start">
           {/* FORM */}
           <AnimatedSection>
-            <div className="bg-card p-10 rounded-3xl shadow-xl border border-border">
+            <div className="bg-card p-4 sm:p-7 rounded-3xl shadow-xl border border-border">
              <h2 className="text-2xl font-display font-semibold mb-6 text-card-foreground">
-  {t("contact.form.title" as any)}
+  {t("contact.form.title")}
 </h2>
 
 {sent ? (
   <AnimatedSection>
-    <div className="text-center py-10 flex flex-col items-center">
+    <div ref={confirmation} role="status" tabIndex={-1} className="text-center py-10 flex flex-col items-center scroll-mt-24">
 
       <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
         <CheckCircle size={32} className="text-primary" />
       </div>
 
       <h3 className="text-xl font-semibold text-foreground mb-2">
-        {t("contact.success.title" as any)}
+        {t("contact.success.title")}
       </h3>
 
       <p className="text-muted-foreground max-w-sm mb-6">
-        {t("contact.success.description" as any)}
+        {t("contact.success.description")}
       </p>
 
       <button
@@ -247,143 +256,86 @@ content="Kontakt vores malerfirma i København og få et gratis tilbud."
         onClick={() => setSent(false)}
         className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:scale-[1.02] hover:shadow-md transition"
       >
-        {t("contact.success.button" as any)}
+        {t("contact.success.button")}
       </button>
 
     </div>
   </AnimatedSection>
 ) : (
 
-<form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-foreground">{t("contact.name")}</label>
-                  <input
-                    type="text"
-                    required
-                    maxLength={100}
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none transition"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-foreground">{t("contact.email")}</label>
-                  <input
-                    type="email"
-                    required
-                    maxLength={255}
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none transition"
-                  />
-                </div>
-<div>
-  <label className="block text-sm font-medium mb-2 text-foreground">
-    {t("contact.phone" as any)}
-  </label>
-  <input
-    type="tel"
-    required
-    maxLength={20}
-    pattern="[0-9+ ]{8,15}"
-    inputMode="tel"
-    value={form.phone}
-    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-    className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none transition"
-  />
-</div>
-                {/* Services Multi-Select Dropdown */}
-                <div>
-                  <label className="block text-sm font-medium mb-2 text-foreground">
-                    {t("contact.services.label" as any)} <span className="text-destructive">*</span>
-                  </label>
-
-                  {/* Selected services chips */}
-                  {selectedServices.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {selectedServices.map((service) => (
-                        <span
-                          key={service}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium"
-                        >
-                          {service}
-                          <button
-                            type="button"
-                            onClick={() => removeService(service)}
-                            className="hover:bg-primary/20 rounded-full p-0.5 transition"
-                          >
-                            <X size={14} />
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setDropdownOpen(!dropdownOpen)}
-                      className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none transition flex items-center justify-between text-left"
-                    >
-                      <span className={selectedServices.length === 0 ? "text-muted-foreground" : "text-foreground"}>
-                        {selectedServices.length === 0
-                          ? t("contact.services.placeholder" as any)
-                          : `${selectedServices.length} ${t("contact.services.selected" as any)}`}
-                      </span>
-                      <ChevronDown
-                        size={18}
-                        className={`text-muted-foreground transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`}
+              <form onSubmit={handleSubmit} aria-busy={sending}>
+                <fieldset disabled={sending} className="min-w-0 space-y-6">
+                  {(["name", "email", "phone"] as const).map((field) => (
+                    <label className="block text-sm font-medium" key={field}>
+                      {t(field === "name" ? "contact.name" : field === "email" ? "contact.email" : "contact.phone")} *
+                      <input
+                        className={inputClass + " mt-2"}
+                        type={field === "name" ? "text" : field === "phone" ? "tel" : "email"}
+                        autoComplete={field === "phone" ? "tel" : field}
+                        name={field}
+                        required
+                        maxLength={field === "phone" ? 20 : field === "name" ? 100 : 255}
+                        pattern={field === "phone" ? "[0-9+ ]{8,20}" : undefined}
+                        value={form[field]}
+                        onChange={(e) => setForm({ ...form, [field]: e.target.value })}
                       />
-                    </button>
-
-                    {dropdownOpen && (
-                      <div className="mt-2 w-full bg-card border border-border rounded-xl shadow-lg overflow-hidden">
-                        {serviceOptions.map((option) => {
-                          const isSelected = selectedServices.includes(option.label);
-                          return (
-                            <button
-                              key={option.key}
-                              type="button"
-                              onClick={() => {
-                                toggleService(option.label);
-                                setDropdownOpen(false);
-                              }}
-                              className={`w-full px-4 py-3 text-left text-sm transition flex items-center gap-3 hover:bg-accent ${
-                                isSelected ? "bg-primary/5 text-primary font-medium" : "text-foreground"
-                              }`}
-                            >
-                              <div
-                                className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition ${
-                                  isSelected ? "bg-primary border-primary" : "border-input"
-                                }`}
-                              >
-                                {isSelected && <CheckCircle size={14} className="text-primary-foreground" />}
-                              </div>
-                              {option.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
+                    </label>
+                  ))}
+                  <fieldset>
+                    <legend className="text-sm font-medium mb-2">{t("contact.services.label")} *</legend>
+                    {choices(services, selectedServices, setSelectedServices)}
+                  </fieldset>
+                  <fieldset className="min-w-0 space-y-3">
+                    <legend className="text-sm font-medium">{en ? "Where and when? (optional)" : "Hvor og hvornår skal vi male? (valgfrit)"}</legend>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3">
+                      <label className="text-sm min-w-0">
+                        {en ? "Postcode" : "Postnummer"}
+                        <input
+                          name="postalCode" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{4}"
+                          maxLength={4} placeholder="2100" className={inputClass + " mt-1"}
+                          value={form.postalCode} onChange={(e) => setForm({ ...form, postalCode: e.target.value })}
+                        />
+                      </label>
+                      {moving && (
+                        <label className="text-sm min-w-0">
+                          {en ? "Access from" : "Adgang fra"}
+                          <input type="date" name="accessDate" className={inputClass + " mt-1"} value={form.accessDate}
+                            onChange={(e) => setForm({ ...form, accessDate: e.target.value })} />
+                        </label>
+                      )}
+                      <label className="text-sm min-w-0">
+                        {moving ? (en ? "Key handover" : "Nøgleaflevering") : (en ? "Preferred date" : "Ønsket dato")}
+                        <input type="date" name="date" className={inputClass + " mt-1"} value={form.date}
+                          min={moving ? form.accessDate : undefined} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+                      </label>
+                    </div>
+                  </fieldset>
+                  <fieldset>
+                    <legend className="text-sm font-medium mb-2">{en ? "Surfaces (optional)" : "Flader (valgfrit)"}</legend>
+                    {choices(surfaces, selectedSurfaces, setSelectedSurfaces)}
+                  </fieldset>
+                  {b2b && (
+                    <p className="text-sm text-muted-foreground">
+                      {en ? "Include your company, location, staffing needs and dates. Email documents to " : "Skriv firma, arbejdssted, antal malere og periode. Send eventuelle dokumenter til "}
+                      <a className="underline" href="mailto:info@manmaler.dk">info@manmaler.dk</a>.
+                    </p>
+                  )}
                 {/* Message / Details */}
                 <div>
-                  <label className="block text-sm font-medium mb-2 text-foreground">
-                    {t("contact.details.label" as any)} <span className="text-destructive">*</span>
+                  <label htmlFor="details" className="block text-sm font-medium mb-2 text-foreground">
+                    {t("contact.details.label")} <span className="text-destructive">*</span>
                   </label>
                   <p className="text-xs text-muted-foreground mb-2">
-                    {t("contact.details.hint" as any)}
+                    {b2b ? (en ? "Describe the assignment and expected start date." : "Beskriv opgaven og den forventede opstart.") : t("contact.details.hint")}
                   </p>
                   <textarea
+                    id="details" name="message"
                     required
                     rows={5}
                     maxLength={1000}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder={t("contact.details.placeholder" as any)}
+                    placeholder={b2b ? undefined : t("contact.details.placeholder")}
                     className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none transition resize-none placeholder:text-muted-foreground/60"
                   />
                 </div>
@@ -391,38 +343,40 @@ content="Kontakt vores malerfirma i København og få et gratis tilbud."
                 {/* Photos (optional) */}
                 <div>
                   <span className="block text-sm font-medium mb-2 text-foreground">
-                    {t("contact.photos.label" as any)}
+                    {t("contact.photos.label")}
                   </span>
                   <PhotoUpload
                     files={photos}
                     onChange={setPhotos}
+                    onBusyChange={setPreparing}
                     disabled={sending}
                     labels={{
-                      button: t("contact.photos.button" as any),
-                      hint: t("contact.photos.hint" as any),
-                      remove: t("contact.photos.remove" as any),
-                      tooLarge: t("contact.photos.tooLarge" as any),
-                      limit: t("contact.photos.limit" as any),
+                      button: t("contact.photos.button"),
+                      hint: t("contact.photos.hint"),
+                      remove: t("contact.photos.remove"),
+                      tooLarge: t("contact.photos.tooLarge"),
+                      limit: t("contact.photos.limit"),
                     }}
                   />
                 </div>
 
                 <button
                   type="submit"
-                  disabled={sending}
+                  disabled={sending || preparing}
                   className="w-full bg-primary text-primary-foreground py-3.5 rounded-xl font-semibold hover:bg-cta-hover hover:scale-[1.02] hover:shadow-lg transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {sending && <Loader2 size={18} className="animate-spin" />}
                   {t("contact.send")}
                 </button>
-</form>
+                </fieldset>
+              </form>
 
 )}
 
 {!sent && (
   <div className="mt-6 text-sm text-muted-foreground flex items-center gap-2">
     <CheckCircle size={16} className="text-primary" />
-    {t("contact.response.time" as any)}
+    {t("contact.response.time")}
   </div>
 )}
             </div>
@@ -432,14 +386,14 @@ content="Kontakt vores malerfirma i København og få et gratis tilbud."
           <AnimatedSection delay={0.2}>
             <div className="space-y-10">
               <h2 className="text-2xl font-display font-semibold text-card-foreground">
-                {t("contact.info.title")}
+                {en ? t("contact.info.title") : "Vil du hellere tale med os?"}
               </h2>
 
               <div className="space-y-6">
                 {infoItems.map((item, i) => {
                   const Icon = item.icon;
                   return (
-                    <div key={i} className="flex items-start gap-5 p-6 rounded-2xl bg-warm-surface hover:bg-warm-surface-hover transition">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-2xl bg-warm-surface hover:bg-warm-surface-hover transition">
                       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                         <Icon className="text-primary" size={22} />
                       </div>
@@ -468,9 +422,9 @@ content="Kontakt vores malerfirma i København og få et gratis tilbud."
 
               {/* Social Media CTA */}
               <div className="p-8 rounded-2xl bg-primary text-primary-foreground">
-                <h3 className="font-semibold text-lg mb-3">Følg os på sociale medier</h3>
+                <h3 className="font-semibold text-lg mb-3">{en ? "Follow us on social media" : "Følg os på sociale medier"}</h3>
                 <p className="text-primary-foreground/90 mb-5 text-sm">
-                  Se vores seneste projekter og få inspiration.
+                  {en ? "See our latest work." : "Se vores seneste projekter og få inspiration."}
                 </p>
                 <div className="flex gap-3">
                   {[
@@ -498,6 +452,23 @@ content="Kontakt vores malerfirma i København og få et gratis tilbud."
           </AnimatedSection>
         </div>
       </section>
+
+      {lang === "da" && (
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-1">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Er det gratis at bede om et tilbud?</h2>
+              <p className="leading-relaxed text-muted-foreground">Ja. Det er gratis og uforpligtende at sende os din opgave.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/priser" className="py-2 font-medium text-primary hover:underline">Vejledende priser →</Link>
+              <Link to="/referencer" className="py-2 font-medium text-primary hover:underline">Se tidligere opgaver →</Link>
+            </div>
+        </div>
+      </section>
+      )}
 
       <ExploreLinks />
     </>

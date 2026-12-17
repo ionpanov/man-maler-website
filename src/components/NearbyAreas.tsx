@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
-import { NEARBY, cityByPath } from "@/lib/cities";
+import { painterIn, NEARBY, cityByPath } from "@/lib/cities";
 import { cityNameEn, langPath } from "@/lib/enRoutes";
 
 export default function NearbyAreas({ current, lang = "da" }: { current: string; lang?: "da" | "en" }) {
@@ -26,7 +26,7 @@ export default function NearbyAreas({ current, lang = "da" }: { current: string;
                 className="flex items-center gap-2 px-4 py-3 rounded-xl bg-warm-surface hover:bg-warm-surface-hover transition text-sm font-medium text-foreground border border-border"
               >
                 <MapPin size={16} className="text-primary flex-shrink-0" />
-                {en ? `Painter in ${name(city!.name)}` : `Maler i ${city!.name}`}
+                {en ? `Painter in ${name(city!.name)}` : painterIn(city!.name)}
               </Link>
             ))}
           </div>

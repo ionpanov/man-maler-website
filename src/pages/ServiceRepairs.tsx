@@ -21,14 +21,38 @@ const data: ServicePageData = {
   path: PATH,
   name: "Mindre reparationer",
   serviceType: "Mindre reparationer og spartling i bolig",
-  title: "Reparation af huller i væg | Mindre reparationer – MAN MALER",
-  description:
-    "Reparation af huller i væg, revner og småskader, også efter montering af døre. Spartling og maling, så væggen ser pæn ud. Gratis tilbud.",
+  title: "Reparation af huller i vægge og lofter – MAN MALER",
+  description: "Huller efter hylder, skruer eller elarbejde? Send et billede med mål og et af hele væggen. Vi vurderer reparationen og behovet for maling.",
   keywords:
     "reparation af huller i væg, spartling af huller i væg, reparation af dybe huller i væg, reparation af store huller i væg, mindre reparationer, reparation efter montering af dør, spartling af huller, småreparationer lejlighed",
-  h1: "Reparation af huller i væg og andre mindre reparationer",
-  lead:
-    "Et hul efter et billede, en skramme efter flytning eller kanterne omkring en nymonteret dør? Små skader ødelægger helhedsindtrykket. Vi reparerer, spartler og maler, så skaden ikke kan ses.",
+  h1: "Reparation af huller i vægge og lofter",
+  lead: "Et hul efter en skrue og en åbning i en gipsplade kræver forskelligt arbejde. Læg gerne en tommestok ved siden af skaden, når du tager billedet, så vi kan se størrelsen.",
+  quote: { text: "Send et billede af skaden", to: "/kontakt" },
+  more: [
+    { to: "/ydelser/renovering", label: "Renovering af overflader" },
+    { to: "/ydelser/maling-ved-fraflytning", label: "Maling ved fraflytning" },
+    { to: "/priser", label: "Priser på malerarbejde" },
+  ],
+  guide: [
+    {
+      title: "Hvad sidder der på væggen?",
+      paragraphs: [
+        "Er væggen malet direkte, eller er der filt, væv eller tapet? Tag et billede i lys fra siden. Det gør det lettere at se strukturen omkring skaden.",
+      ],
+    },
+    {
+      title: "Skal hele væggen males bagefter?",
+      paragraphs: [
+        "Farve, glans og struktur kan have ændret sig med tiden. Vi fortæller dig, hvis en lokal udbedring kan blive synlig, og hvad det vil koste at male hele fladen.",
+      ],
+    },
+    {
+      title: "Når håndværkeren er færdig",
+      paragraphs: [
+        "Har der været en elektriker eller en anden fagperson, så oplys gerne, om arbejdet er afsluttet, og om der fortsat skal være adgang til installationen.",
+      ],
+    },
+  ],
   heroPoints: ["Små opgaver er velkomne", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
   image: { src: imgA, alt: "Maler spartler væg over dør i en entré med rød glittebrætte" },
   images: [
@@ -50,15 +74,9 @@ const data: ServicePageData = {
     ],
   },
   intro: {
-    heading: "Hvilke reparationer kan vi tage?",
+    heading: "En reparation i sidelys",
     paragraphs: [
-      "Vi reparerer huller i vægge, fra små skruehuller til dybe og store huller, revner i spartlede vægge og skader, der opstår ved flytning og håndværkerarbejde.",
-      <>
-        Efter montering af nye døre er der ofte kanter, spartel og lister, der skal pudses af og males. Det tager vi også.
-        Du kan læse mere om vores{" "}
-        <Link to="/ydelser/indendoers-maling" className={link}>indvendige maling</Link>.
-      </>,
-      "Skal reparationen følges af maling, kan vi male hele væggen, så farven bliver ensartet. Ellers retoucherer vi lokalt, hvor det er muligt.",
+      "Et skruehul ved vinduet kan se glat ud lige forfra. Når lyset falder langs væggen, kan man stadig se en kant eller en forskel i glans. Send gerne et billede fra siden og ét af hele væggen.",
     ],
   },
   relatedService: {
@@ -194,6 +212,10 @@ const data: ServicePageData = {
     },
   },
   faqs: [
+    {
+      q: "Kan I give en pris ud fra billeder?",
+      a: "Vi kan ofte give en første vurdering. Hvis underlaget eller hullets dybde er uklart, beder vi om flere oplysninger, inden vi aftaler en fast pris.",
+    },
     {
       q: "Hvordan reparerer man huller i væg?",
       a: "Små huller fyldes med spartel, slibes jævne og males. Dybe og store huller fyldes i flere lag, så overfladen holder. Vi kan tage det for dig, så resultatet bliver jævnt og ikke kan ses.",

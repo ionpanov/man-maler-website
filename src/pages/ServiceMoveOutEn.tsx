@@ -251,7 +251,7 @@ const data: ServicePageData = {
     },
     {
       q: "Can you paint at weekends or in the evening?",
-      a: "Yes, by agreement. Our regular hours are weekdays 07–20, and we also work at weekends by agreement and on urgent jobs.",
+      a: "Yes. You can reach us every day from 07:00 to 20:00. Evening and weekend painting appointments are arranged in advance.",
     },
     {
       q: "Can you also repair holes and damage before painting?",

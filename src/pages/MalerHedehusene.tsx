@@ -51,6 +51,10 @@ const ROOM_TABLE = [
 
 const FAQS = [
   {
+    q: "Kan I også hjælpe med et enkelt værelse?",
+    a: "Ja. Vis os gerne hele rummet, og skriv om det gælder vægge, loft eller begge dele.",
+  },
+  {
     q: "Maler I villaer i Hedehusene?",
     a: "Ja. Hedehusene tæt på Roskilde har overvejende villakvarterer, og vi udfører både facademaling og indendørs maling af villaer i området.",
   },
@@ -81,10 +85,10 @@ export default function MalerHedehusene() {
     <>
       <HreflangLinks daPath="/maler-hedehusene" lang="da" />
       <Helmet>
-        <title>Maler Hedehusene | Malerfirma, indvendig maling & facade</title>
+        <title>Maler i Hedehusene – få et lokalt tilbud fra MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Hedehusene til villaer og rækkehuse. Indvendig maling, kælder/bryggers, facademaling og renovering. Gratis og uforpligtende tilbud."
+          content="MAN MALER holder til i Hedehusene. Få hjælp til maling af hus, lejlighed eller facade i Hedehusene, Fløng og Reerslev. Send billeder af din opgave."
         />
         <meta
           name="keywords"
@@ -93,35 +97,34 @@ export default function MalerHedehusene() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-hedehusene" />
 
-        <meta property="og:title" content="Maler Hedehusene | Malerfirma, indvendig maling & facade" />
+        <meta property="og:title" content="Maler i Hedehusene – få et lokalt tilbud fra MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Hedehusene. Indvendig maling, facademaling, renovering og erhvervsmaling. Gratis og uforpligtende tilbud."
+          content="MAN MALER holder til i Hedehusene. Få hjælp til maling af hus, lejlighed eller facade i Hedehusene, Fløng og Reerslev. Send billeder af din opgave."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-hedehusene" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Hedehusene | Malerfirma, indvendig maling & facade" />
+        <meta name="twitter:title" content="Maler i Hedehusene – få et lokalt tilbud fra MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Hedehusene. Gratis og uforpligtende tilbud."
+          content="MAN MALER holder til i Hedehusene. Få hjælp til maling af hus, lejlighed eller facade i Hedehusene, Fløng og Reerslev. Send billeder af din opgave."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Hedehusene" }]} />
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              Maler i Hedehusene
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              Maler i Hedehusene og omegn
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til villaer i Hedehusene og omegn — facademaling,
-              indendørs maling og renovering.
+              Vi holder til i Hedehusene og kører også til blandt andet Fløng, Baldersbrønde og Reerslev. Skal du have malet i en lejlighed i Nærheden eller sat et hus i stand, kan vi aftale arbejdet rum for rum.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -141,7 +144,7 @@ export default function MalerHedehusene() {
               to="/kontakt"
               className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
-              Få et gratis tilbud
+              Få en pris i Hedehusene
             </Link>
           </AnimatedSection>
         </div>
@@ -170,6 +173,30 @@ export default function MalerHedehusene() {
               <strong>Reerslev</strong>.
             </p>
           </AnimatedSection>
+        </div>
+      </section>
+
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-3">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Fra nøgleoverdragelse til indflytning</h2>
+              <p className="leading-relaxed text-muted-foreground">Har du en kort periode mellem overtagelse og indflytning, så send os begge datoer. Vi ser på, hvilke rum der skal være klar først, og hvornår andre håndværkere skal til.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Hus, vinduer og udvendigt træværk</h2>
+              <p className="leading-relaxed text-muted-foreground">Skal vi vurdere mere end én side af huset, så tag billeder fra haven og vejen. Fortæl os, om vinduer og udhæng også skal med, så tilbuddet dækker de rigtige flader.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Hvad skal tilbuddet dække?</h2>
+              <p className="leading-relaxed text-muted-foreground">Send en kort beskrivelse af boligen, hvilke rum det drejer sig om, og hvad du vil have ændret. Vi vender tilbage, hvis vi har brug for mål eller flere billeder.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/ydelser/indendoers-maling" className="py-2 font-medium text-primary hover:underline">Indvendig maling →</Link>
+              <Link to="/ydelser/facademaling" className="py-2 font-medium text-primary hover:underline">Facademaling →</Link>
+              <Link to="/om-os" className="py-2 font-medium text-primary hover:underline">Om Ion og Victoria →</Link>
+            </div>
         </div>
       </section>
 

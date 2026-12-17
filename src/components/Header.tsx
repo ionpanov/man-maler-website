@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import type { MouseEvent } from "react";
 import { useI18n } from "@/lib/i18n";
+import { langPath } from "@/lib/enRoutes";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo.webp";
@@ -28,6 +29,7 @@ export default function Header() {
   const navItems = [
     { name: t("nav.home"), href: "/" },
     { name: t("nav.services"), href: "/ydelser" },
+    { name: lang === "en" ? "Prices" : "Priser", href: langPath("/priser", lang) },
     { name: t("nav.projects"), href: "/referencer" },
     { name: t("nav.about"), href: "/om-os" },
     { name: t("nav.contact"), href: "/kontakt" },
@@ -42,14 +44,14 @@ export default function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
+        <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">
           {navItems.map((item) => {
             const isActive = location.pathname === item.href;
             return (
               <Link
                 key={item.href}
                 to={item.href}
-                className={`px-5 py-2 rounded-full transition-all duration-200 ${
+                className={`px-3 xl:px-5 py-2 rounded-full transition-all duration-200 ${
                   isActive
                     ? "bg-primary/15 text-primary font-semibold"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -96,14 +98,14 @@ export default function Header() {
           {/* CTA */}
           <Link
             to="/kontakt"
-            className="hidden md:inline-block bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-semibold hover:bg-cta-hover transition"
+            className="hidden lg:inline-block bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-semibold hover:bg-cta-hover transition"
           >
             {t("nav.cta")}
           </Link>
 
           {/* Mobile Menu */}
           <button
-            className="md:hidden text-foreground"
+            className="lg:hidden text-foreground"
             onClick={() => setMobileOpen(!mobileOpen)}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
@@ -118,7 +120,7 @@ export default function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border bg-card overflow-hidden"
+            className="lg:hidden border-t border-border bg-card overflow-hidden"
           >
             <nav className="flex flex-col p-4 gap-2">
               {navItems.map((item) => (

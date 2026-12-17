@@ -40,10 +40,10 @@ const translations = {
 
     "services.extended.hero.title": "Komplette Malerløsninger",
     "services.extended.hero.subtitle": "Fra små opgaver til store projekter – vi leverer kvalitetsmalerarbejde med professionelt resultat hver gang i København og på hele Sjælland.",
-    "services.extended.hero.trust1": "Certificerede malere",
-    "services.extended.hero.trust2": "Miljøvenlige materialer",
-    "services.extended.hero.trust3": "Garanti på alt arbejde",
-    "services.extended.category1.title": "Indendørs Maling",
+    "services.extended.hero.trust1": "Skriftligt tilbud",
+    "services.extended.hero.trust2": "Materialer efter aftale",
+    "services.extended.hero.trust3": "Aftalt tidsplan",
+    "services.extended.category1.title": "Indvendig maling",
     "services.extended.category1.item1": "Vægmaling i alle farver",
     "services.extended.category1.item2": "Loftsmaling og -behandling",
     "services.extended.category1.item3": "Træværk og paneler",
@@ -83,24 +83,24 @@ const translations = {
     "projects.subtitle": "Se et udvalg af vores seneste arbejde og bliv inspireret.",
 
 
-  "projects.1.title": "Maling af Lejlighed",
-  "projects.1.desc": "Indvendig maling af lejlighed i København med maling af vægge, lofter og træværk samt spartling og klargøring af overflader.",
+  "projects.1.title": "Maling af lejlighed i København",
+  "projects.1.desc": "I denne lejlighed omfattede opgaven både vægge, lofter og træværk. Vi klargjorde og spartlede overfladerne, før vi malede. Se især overgangen mellem væg og loft og kanterne langs træværket.",
 
-  "projects.2.title": "Forberedelse før Maling",
-  "projects.2.desc": "Grundig afdækning og forberedelse af gulve og overflader for at sikre et professionelt resultat.",
+  "projects.2.title": "Sådan beskytter vi gulvet",
+  "projects.2.desc": "Før vi går i gang, aftaler vi, hvad der skal flyttes, og hvilke flader der skal dækkes af. Her kan du se, hvordan gulvet bliver beskyttet, mens vi arbejder i rummet.",
 
-  "projects.3.title": "Erhvervsmaling",
-  "projects.3.desc": "Professionel maling af kontorer og erhvervslokaler med holdbare og flotte overflader.",
+  "projects.3.title": "Maling af loft i en trappeopgang",
+  "projects.3.desc": "Her maler vi loftet langs kanten af ovenlyset. Lyset fra vinduet gør det nemt at se, om overgangen til væggen er jævn.",
 
 
-"projects.4.title": "Gulvbehandling",
+"projects.4.title": "Trægulv i entréen",
 "projects.4.desc": "Professionel behandling og finish af trægulv for et rent og holdbart resultat.",
 
-"projects.5.title": "Malerarbejde i Gang",
-"projects.5.desc": "Et kig på vores arbejdsproces under et malerprojekt.",
+"projects.5.title": "Afdækning i stuen",
+"projects.5.desc": "Gulvet er dækket helt ud til kanterne, så vi kan arbejde langs panelerne.",
 
-"projects.6.title": "Færdigt Resultat",
-"projects.6.desc": "Et færdigmalet rum med rene linjer og et professionelt finish.",
+"projects.6.title": "Lyst rum med trægulv",
+"projects.6.desc": "Dagslyset fra vinduerne falder langs de nymalede vægge.",
 
     "videos.title": "Se Vores Arbejde i Praksis",
     "videos.subtitle": "Følg med i vores malerprocesser og se de professionelle resultater vi leverer til kunder på hele Sjælland.",
@@ -140,13 +140,13 @@ const translations = {
 
 "about.subtitle": "Professionelt malerarbejde bygget på præcision, pålidelighed og respekt for hvert eneste rum, vi arbejder i.",
 
-"about.story.title": "Vores Historie",
+"about.story.title": "Sådan arbejder vi sammen",
 
-"about.story.p1": "MAN MALER blev skabt med en klar vision: at levere malerarbejde og overfladebehandling af høj kvalitet til både private hjem og erhvervslokaler. Vi tror på, at godt håndværk begynder med respekt for rummet og afsluttes med et resultat, der holder i mange år.",
+"about.story.p1": "Ion vurderer overfladerne og planlægger, hvad der skal repareres, spartles og males. Det gælder både den enkelte dørkarm og en hel bolig.",
 
-"about.story.p2": "Virksomheden drives af Ion og Victoria, som sammen står bag udviklingen af vores serviceområder. Ion har mange års erfaring inden for malerarbejde, overfladebehandling og renovering og har det primære ansvar for vores malerprojekter. Hans arbejde fokuserer på præcision, rene linjer og et professionelt finish – uanset om det gælder lejligheder, huse eller erhvervsejendomme.",
+"about.story.p2": "Victoria hjælper med at samle oplysninger om din opgave og få de praktiske aftaler på plads. Har du en dato for overtagelse eller flyttesyn, så fortæl os det fra begyndelsen.",
 
-"about.story.p3": "Victoria bidrager med erfaring inden for service og drift og har været med til at opbygge virksomhedens struktur og kundeservice. MANMALER er en del af MAN Maler ApS, hvor både malerarbejde og rengøringsydelser oprindeligt blev udviklet. Efterhånden som virksomheden voksede, blev ydelserne opdelt i specialiserede områder – CleanSpell for rengøring og MANMALER for maler- og renoveringsarbejde – for at sikre bedre fokus og konstant høj kvalitet.",
+"about.story.p3": "Du får opgaven beskrevet på skrift. Hvis vi undervejs opdager noget, der kan påvirke prisen eller tidsplanen, taler vi med dig om det, inden vi går videre med ekstraarbejde.",
 
 "about.values.title": "Vores Værdier",
 
@@ -169,18 +169,18 @@ const translations = {
     "contact.name": "Navn",
     "contact.email": "Email",
     "contact.message": "Besked",
-    "contact.send": "Send besked",
-    "contact.form.title": "Send os en besked",
+    "contact.send": "Send min forespørgsel",
+    "contact.form.title": "Fortæl os om din opgave",
     "contact.services.label": "Hvilke ydelser er du interesseret i?",
     "contact.services.placeholder": "Vælg en eller flere ydelser",
     "contact.services.selected": "ydelser valgt",
     "contact.services.error": "Vælg venligst mindst én ydelse",
     "contact.details.label": "Fortæl os mere om dit projekt",
-    "contact.details.hint": "Beskriv gerne hvad vi kan hjælpe dig med – f.eks. størrelse, ønsker, tidspunkt eller andre detaljer.",
+    "contact.details.hint": "Vælg de flader, vi skal regne med. Kender du kun boligens gulvareal, må du gerne skrive det og sende en plantegning. Du behøver ikke måle alle væggene op først.",
     "contact.details.placeholder": "F.eks. 'Vi skal have malet 3 værelser i vores lejlighed. Vi ønsker lyse farver og har brug for hjælp til farvevalg...'",
     "contact.photos.label": "Tilføj billeder (valgfrit)",
     "contact.photos.button": "Vælg billeder",
-    "contact.photos.hint": "Gerne billeder af rummene, væggene eller skader. Op til 8 billeder. Så kan vi give et mere præcist tilbud.",
+    "contact.photos.hint": "Tag gerne et billede fra døråbningen og et nærbillede af eventuelle skader. Undgå billeder med personlige papirer eller andre private oplysninger. Du kan tilføje op til 8 billeder.",
     "contact.photos.remove": "Fjern billede",
     "contact.photos.tooLarge": "Billedet kunne ikke bruges. Prøv et mindre billede eller JPG/PNG.",
     "contact.photos.limit": "Du kan maksimalt tilføje 8 billeder.",
@@ -194,11 +194,11 @@ const translations = {
     "contact.info.phone": "71 31 64 99",
     "contact.info.phone.title": "Telefon",
     "contact.info.hours": "Åbningstider",
-    "contact.info.hours.weekdays": "Man-Fre: 07:00 – 20:00",
+    "contact.info.hours.weekdays": "Alle dage kl. 07:00–20:00",
     "contact.info.hours.link": "Maler om aftenen og i weekenden",
     "contact.info.hours.note": "Vi tilrettelægger vores tid efter dig. Skal vi komme tidligt, sent eller på et tidspunkt, der passer ind i din hverdag, finder vi en løsning.",
     "contact.success.title": "Tak for din henvendelse!",
-"contact.success.description": "Vi har modtaget din besked og vender typisk tilbage inden for få timer.",
+"contact.success.description": "Vi har modtaget din besked og vender typisk tilbage inden for 24 timer.",
 "contact.success.button": "Send en ny besked",
 "contact.phone": "Telefonnummer",
     "footer.company": "MANMALER",
@@ -216,7 +216,7 @@ const translations = {
 "footer.companyName": "MAN Maler ApS",
 "footer.cvr": "CVR",
 "footer.hours": "Åbningstider",
-"footer.hours.weekdays": "Man–Fre · 07:00–20:00",
+"footer.hours.weekdays": "Alle dage · 07:00–20:00",
 
 "legal.terms.title": "Handelsbetingelser",
 
@@ -357,9 +357,9 @@ const translations = {
 
     "services.extended.hero.title": "Complete Painting Solutions",
     "services.extended.hero.subtitle": "From small tasks to large projects – we deliver quality painting with professional results every time in Copenhagen and across Zealand.",
-    "services.extended.hero.trust1": "Certified painters",
-    "services.extended.hero.trust2": "Eco-friendly materials",
-    "services.extended.hero.trust3": "Warranty on all work",
+    "services.extended.hero.trust1": "Written quotation",
+    "services.extended.hero.trust2": "Agreed materials",
+    "services.extended.hero.trust3": "Agreed schedule",
     "services.extended.category1.title": "Interior Painting",
     "services.extended.category1.item1": "Wall painting in all colors",
     "services.extended.category1.item2": "Ceiling painting & treatment",
@@ -405,14 +405,14 @@ const translations = {
   "projects.2.title": "Room Preparation",
   "projects.2.desc": "Careful preparation of floors, walls and surfaces before painting to ensure a clean and professional result.",
 
-  "projects.3.title": "Commercial Painting",
-  "projects.3.desc": "Professional painting for offices and commercial spaces with durable finishes and attention to detail.",
+  "projects.3.title": "Painting a stairwell ceiling",
+  "projects.3.desc": "Painting the edge of a skylight in a stairwell.",
 
 "projects.4.title": "Floor Finishing",
 "projects.4.desc": "Professional treatment and finishing of wooden floors for a clean and durable result.",
 
-"projects.5.title": "Painting in Progress",
-"projects.5.desc": "A look at our painting process while the work is being carried out.",
+"projects.5.title": "Protecting the floor",
+"projects.5.desc": "Floor protection extends to the skirting boards before painting.",
 
 "projects.6.title": "Finished Room",
 "projects.6.desc": "A completed interior painting project with clean lines and a professional finish.",
@@ -506,7 +506,7 @@ const translations = {
     "contact.info.phone": "71 31 64 99",
     "contact.info.phone.title": "Phone",
     "contact.info.hours": "Opening Hours",
-    "contact.info.hours.weekdays": "Mon-Fri: 07:00 – 20:00",
+    "contact.info.hours.weekdays": "Every day 07:00–20:00",
     "contact.info.hours.link": "Painting in the evening and at weekends",
     "contact.info.hours.note": "We plan our time around yours. If you need us early, late or at a time that fits your day, we will find a solution.",
     "contact.success.title": "Thank you for your message!",
@@ -528,7 +528,7 @@ const translations = {
     "footer.companyName": "MAN Maler ApS",
     "footer.cvr": "CVR",
     "footer.hours": "Opening Hours",
-    "footer.hours.weekdays": "Mon–Fri · 07:00–20:00",
+    "footer.hours.weekdays": "Every day · 07:00–20:00",
 
 "legal.terms.title": "Terms & Conditions",
 

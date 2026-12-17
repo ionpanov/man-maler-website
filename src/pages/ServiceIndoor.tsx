@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { hreflangAlternates } from "@/lib/enRoutes";
-import { PRICES } from "@/lib/prices";
+import { PRICES_COMMON } from "@/lib/prices";
 import ServicePageTemplate, { ServicePageData } from "@/components/ServicePageTemplate";
 import interiorImg from "@/assets/interior.webp";
 
@@ -9,14 +9,57 @@ const data: ServicePageData = {
   path: "/ydelser/indendoers-maling",
   name: "Indvendig maling",
   serviceType: "Indvendig maling og malerarbejde",
-  title: "Indvendig maling | Priser fra 65 kr./m² – MAN MALER",
-  description:
-    "Indvendig maling af vægge, lofter og træværk i København og på Sjælland. Se priserne, fx vægge fra 65 kr./m² inkl. moms, og få et gratis tilbud.",
+  title: "Indvendig maling af vægge, lofter og træværk – MAN MALER",
+  description: "Få malet vægge, lofter, døre og paneler. Se, hvornår der er brug for spartling, og send billeder af dine rum til MAN MALER for et tilbud.",
   keywords:
     "indvendig maling, indendørs maling, maler vægge og lofter, maling af lejlighed, malerfirma københavn, maler pris, fraflytningsmaling, spartling",
-  h1: "Indvendig maling i København og på Sjælland",
-  lead:
-    "Vi maler vægge, lofter, træværk og køkkener i lejligheder, villaer, rækkehuse og erhvervslokaler. Grundigt forarbejde, rene kanter og et tilbud, der er til at forstå.",
+  h1: "Indvendig maling af vægge, lofter og træværk",
+  lead: "Måske er væggene i god stand, og du ønsker bare en anden farve. Måske er der mærker efter hylder og ujævnheder under tapetet. Vi tager udgangspunkt i det rum, du har, og det resultat, du ønsker.",
+  quote: { text: "Beskriv dit rum", to: "/kontakt" },
+  more: [
+    { to: "/priser", label: "Priser på indvendig maling" },
+    { to: "/ydelser/indendoers-maling#lejlighed", label: "Maling af lejlighed" },
+    { to: "/ydelser/mindre-reparationer", label: "Reparation af huller" },
+    { to: "/ydelser/indendoers-maling#spartling-og-filt", label: "Spartling og glasfilt" },
+  ],
+  guide: [
+    {
+      id: "lejlighed",
+      title: "Maling af lejlighed i København",
+      paragraphs: [
+        "Har du lige fået nøglerne, eller skal der males, mens du bor i lejligheden? Vi hjælper med alt fra stuen og entréen til samtlige vægge, lofter og paneler. Du vælger rummene, og vi samler arbejdet i ét skriftligt tilbud.",
+        "Fortæl os, hvornår du får nøglerne, og hvornår møblerne kommer. Skal gulvene slibes i samme periode, aftaler vi rækkefølgen, så der også er tid til paneler og den sidste gennemgang.",
+        "To lejligheder på 70 m² kan have vidt forskellige vægarealer. Små rum, høje lofter og mange døre ændrer omfanget. Send en plantegning og loftshøjden, så vi kan skelne mellem vægge, lofter og træværk.",
+        "Vil du bevare farven på døre og paneler eller male dem sammen med væggene? Tag gerne et billede fra et hjørne, hvor vi kan se overgangen mellem loft, væg og træværk. Så kan vi aftale, hvad der skal med.",
+      ],
+      to: "/ydelser/maling-ved-fraflytning",
+      link: "Se maling ved fraflytning",
+    },
+    {
+      id: "spartling-og-filt",
+      title: "Spartling af vægge og opsætning af glasfilt",
+      paragraphs: [
+        "Små huller efter skruer kan ofte repareres enkeltvis. Hvis hele væggen er ujævn, vurderer vi, om det giver bedre mening at spartle den fra hjørne til hjørne.",
+        "Vi vurderer først, om underlaget er fast og jævnt nok. Når vi sætter filt op, arbejder vi på hele vægflader. En lille lap midt på en væg kan give en synlig overgang, især når lyset falder ind fra siden.",
+        "To lag spartel på vægge starter vejledende ved 85 kr. pr. m². Opsætning af glasfilt starter ved 75 kr. pr. m². Begge priser er inkl. moms og gælder hver sin behandling. Bed om en samlet pris, hvis væggen også skal klargøres og males.",
+        "Vis os gerne en samling, et hjørne og hele væggen. Vi aftaler, om nedtagning skal med, og hvad der skal afklares, hvis væggen bag tapetet viser sig at kræve mere arbejde.",
+      ],
+      to: "/ydelser/renovering#nedtagning-af-tapet",
+      link: "Læs om nedtagning af tapet",
+    },
+    {
+      title: "Fra mørk væg til en lysere farve",
+      paragraphs: [
+        "Vis os gerne både den nuværende farve og den nuance, du ønsker. Underlaget og farveskiftet har betydning for, hvor mange behandlinger vi foreslår. Vi beskriver dem i dit tilbud.",
+      ],
+    },
+    {
+      title: "Sådan gør du klar",
+      paragraphs: [
+        "Vi aftaler, hvilke møbler der skal flyttes, og hvad vi dækker af. Skal gulvet også slibes, afklarer vi rækkefølgen med dig, før vi planlægger den sidste behandling af panelerne.",
+      ],
+    },
+  ],
   heroPoints: ["Gratis og uforpligtende tilbud", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
   image: {
     src: interiorImg,
@@ -28,11 +71,9 @@ const data: ServicePageData = {
     "Hos MAN MALER arbejder vi med indvendig maling af private boliger og erhvervslokaler. Du får et skriftligt tilbud, hvor flader, antal strøg og materialer er beskrevet, så du ved præcis, hvad der er med.",
   ],
   intro: {
-    heading: "Hvad omfatter indvendig maling?",
+    heading: "Hvilke flader skal have ny farve?",
     paragraphs: [
-      "Indvendig maling dækker typisk maling af vægge og lofter, men også lister, fodpaneler, døre, karme, vinduesrammer og paneler. I mange boliger indgår desuden reparation af huller og revner, spartling af ujævne flader og fjernelse af gammelt tapet, så malingen får et plant og stabilt underlag.",
-      "Vi udfører opgaven i alt fra ét enkelt rum til hele boligen, og i kontorer, butikker og andre erhvervslokaler. Mange vælger at få hele lejligheden eller huset malet i ét forløb, fordi det giver et ensartet resultat og samler afdækning, tørretid og oprydning i én periode.",
-      "Opgaven starter altid med en vurdering af underlaget. Nikotinpletter, vandskader, mørke farver og ældre malingslag stiller hver især krav til forbehandlingen, og det er forarbejdet, der afgør, hvor længe resultatet holder.",
+      "Start med at vælge vægge, loft eller begge dele. Kig så på fodpaneler, vindueskarme og døre i dagslys. Hvis de også trænger, kan vi tage dem med som særskilte poster i tilbuddet.",
     ],
   },
   steps: {
@@ -104,7 +145,7 @@ const data: ServicePageData = {
       "Her kan du se vores priser på de mest almindelige opgaver. Vi regner dem i danske kroner inkl. 25 % moms. De er vejledende, fordi forarbejdet og detaljerne ofte fylder mere end selve malingen, så to rum af samme størrelse kan have forskellig pris.",
       "Disse forhold har størst betydning for prisen:",
     ],
-    priceList: PRICES,
+    priceList: PRICES_COMMON,
     priceListAfter: 1,
     items: [
       "Areal og loftshøjde, samt antal rum der skal males.",
@@ -142,6 +183,18 @@ const data: ServicePageData = {
     ],
   },
   faqs: [
+    {
+      q: "Kan I nøjes med at male loftet?",
+      a: "Ja. Send et oversigtsbillede og loftets mål. Hvis der er revner eller skjolder, vil vi også gerne se et nærbillede.",
+    },
+    {
+      q: "Kan jeg selv vælge farve?",
+      a: "Ja. Har du en farvekode, så send den gerne sammen med billederne.",
+    },
+    {
+      q: "Kan I reparere min væg uden at sætte ny filt op?",
+      a: "Det afhænger af skaden og den nuværende overflade. Vi vurderer mulighederne ud fra dine billeder og fortæller, hvis vi har brug for at se væggen tættere på.",
+    },
     {
       q: "Hvor lang tid tager det at male en lejlighed?",
       a: "Det afhænger af størrelsen og underlagets stand. En lejlighed på 70-80 m² kan ofte males på få dage, hvis der ikke skal laves omfattende spartling eller fjernes tapet. Ved større boliger eller mange reparationer planlægger vi en længere periode, som fremgår af tilbuddet.",

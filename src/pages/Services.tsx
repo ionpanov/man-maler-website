@@ -8,8 +8,15 @@ import renovationImg from "@/assets/renovation.webp";
 import commercialImg from "@/assets/commercial.webp";
 import { Helmet } from "react-helmet-async";
 
+const categoryIntros = [
+  "Vælg indvendig maling, hvis det gælder vægge, lofter eller træværk. Skal du flytte, kan du også se, hvad vi skal bruge for at planlægge arbejdet før indflytning eller aflevering.",
+  "Vis os gerne både hele huset og de områder, hvor malingen skaller. Så kan vi afklare underlag, højde og adgang.",
+  "Mærker efter hylder og små huller kræver ofte mindre reparationer. Ved ujævne vægge eller gammelt tapet kan vi vurdere, om spartling og glasfilt er relevant.",
+  "Vi maler blandt andet kontorer, butikker og fællesarealer. Beskriv de tider, hvor lokalerne er i brug, så vi kan planlægge opgaven med jer.",
+];
+
 export default function Services() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   const categories: { icon: typeof Paintbrush; key: string; items: number; image: string; href?: string; linkText?: string }[] = [
     { icon: Paintbrush, key: "category1", items: 8, image: interiorImg, href: "/ydelser/indendoers-maling", linkText: "Læs mere om indvendig maling" },
@@ -22,13 +29,11 @@ export default function Services() {
     <>
 <Helmet>
 
-<title>
-Maler Ydelser | Indendørs & Udendørs Maling | MAN MALER
-</title>
+<title>Malerydelser til private og erhverv – MAN MALER</title>
 
 <meta
 name="description"
-content="Malerydelser i København og på Sjælland: indendørs maling, facademaling, renovering, træbeskyttelse og erhvervsmaling for boliger og virksomheder."
+content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og maling ved fraflytning. Se tidligere opgaver og få en pris fra MAN MALER."
 />
 
 <meta
@@ -42,11 +47,11 @@ content="maler ydelser, indendørs maling, udendørs maling, facademaling, erhve
 
 {/* OpenGraph */}
 
-<meta property="og:title" content="Maler Ydelser | MAN MALER" />
+<meta property="og:title" content="Malerydelser til private og erhverv – MAN MALER" />
 
 <meta
 property="og:description"
-content="Se vores professionelle malerydelser: indendørs maling, facademaling, renovering og erhvervsmaling i København og på Sjælland."
+content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og maling ved fraflytning. Se tidligere opgaver og få en pris fra MAN MALER."
 />
 
 <meta property="og:type" content="website" />
@@ -59,37 +64,51 @@ content="Se vores professionelle malerydelser: indendørs maling, facademaling, 
 
 <meta name="twitter:card" content="summary_large_image" />
 
-<meta name="twitter:title" content="Maler Ydelser | MAN MALER" />
+<meta name="twitter:title" content="Malerydelser til private og erhverv – MAN MALER" />
 
 <meta
 name="twitter:description"
-content="Professionelle malerydelser i København og på Sjælland."
+content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og maling ved fraflytning. Se tidligere opgaver og få en pris fra MAN MALER."
 />
 
 </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              {t("services.extended.hero.title")}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              {lang === "da" ? "Hvilken maleropgave skal du have løst?" : t("services.extended.hero.title")}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              {t("services.extended.hero.subtitle")}
+              {lang === "da" ? "Her kan du finde den opgave, der ligner din. Er du i tvivl om, hvilken behandling væggen har brug for, kan du starte med at sende os et billede." : t("services.extended.hero.subtitle")}
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="flex items-center gap-2">
                   <CheckCircle size={16} className="text-primary" />
-                  {t(`services.extended.hero.trust${i}` as any)}
+                  {t(`services.extended.hero.trust${i}` as Parameters<typeof t>[0])}
                 </div>
               ))}
             </div>
           </AnimatedSection>
         </div>
       </section>
+
+      {lang === "da" && (
+      <nav aria-label="Vælg en maleropgave" className="px-6 max-w-5xl mx-auto">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 justify-center">
+              <Link to="/ydelser/indendoers-maling" className="py-2 font-medium text-primary hover:underline">Indvendig maling →</Link>
+              <Link to="/ydelser/maling-ved-fraflytning" className="py-2 font-medium text-primary hover:underline">Maling ved fraflytning →</Link>
+              <Link to="/ydelser/indendoers-maling#spartling-og-filt" className="py-2 font-medium text-primary hover:underline">Spartling og filt →</Link>
+              <Link to="/ydelser/facademaling" className="py-2 font-medium text-primary hover:underline">Facademaling →</Link>
+              <Link to="/ydelser/erhvervsmaling" className="py-2 font-medium text-primary hover:underline">Erhvervsmaling →</Link>
+              <Link to="/ydelser/mindre-reparationer" className="py-2 font-medium text-primary hover:underline">Reparationer →</Link>
+              <Link to="/ydelser/maler-aften-weekend" className="py-2 font-medium text-primary hover:underline">Aften og weekend →</Link>
+            </div>
+      </nav>
+      )}
 
       {/* SERVICE CATEGORIES */}
       <section className="py-24 px-6 bg-card">
@@ -106,7 +125,7 @@ content="Professionelle malerydelser i København og på Sjælland."
                   <div className="mb-8 overflow-hidden rounded-2xl">
                     <img
                       src={category.image}
-                      alt={t(`services.extended.${category.key}.title` as any)}
+                      alt={t(`services.extended.${category.key}.title` as Parameters<typeof t>[0])}
                       loading="lazy"
                       className="w-full h-64 object-cover transition-transform duration-500 hover:scale-105"
                     />
@@ -119,10 +138,15 @@ content="Professionelle malerydelser i København og på Sjælland."
                     </div>
 
                     <h2 className="text-2xl md:text-3xl font-display font-semibold text-card-foreground">
-                      {t(`services.extended.${category.key}.title` as any)}
+                      {t(`services.extended.${category.key}.title` as Parameters<typeof t>[0])}
                     </h2>
                   </div>
 
+                  {lang === "da" && (
+                    <p className="text-muted-foreground mb-5">
+                      {categoryIntros[index]}
+                    </p>
+                  )}
                   {/* Items */}
                   <div className="grid md:grid-cols-2 gap-4">
                     {Array.from({ length: category.items }).map((_, i) => (
@@ -136,7 +160,7 @@ content="Professionelle malerydelser i København og på Sjælland."
                         />
 
                         <span>
-                          {t(`services.extended.${category.key}.item${i + 1}` as any)}
+                          {t(`services.extended.${category.key}.item${i + 1}` as Parameters<typeof t>[0])}
                         </span>
                       </div>
                     ))}
@@ -158,6 +182,23 @@ content="Professionelle malerydelser i København og på Sjælland."
 
         </div>
       </section>
+
+      {lang === "da" && (
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-1">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Kan vi samle flere opgaver i ét tilbud?</h2>
+              <p className="leading-relaxed text-muted-foreground">Ja. Lav gerne en kort liste rum for rum, så vi kan skelne mellem det, der skal med, og eventuelle tilvalg.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/kontakt" className="py-2 font-medium text-primary hover:underline">Få hjælp til at vælge →</Link>
+              <Link to="/priser" className="py-2 font-medium text-primary hover:underline">Se vores priser →</Link>
+            </div>
+        </div>
+      </section>
+      )}
 
       {/* AREA LINK */}
       <section className="py-10 px-6 text-center flex flex-col items-center gap-3">

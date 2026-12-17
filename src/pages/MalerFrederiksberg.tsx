@@ -48,6 +48,10 @@ const APARTMENT_TABLE = [
 
 const FAQS = [
   {
+    q: "Kan I male, inden vi flytter ind?",
+    a: "Send datoerne for overtagelse og indflytning. Så kan vi vurdere opgaven i forhold til den tid, der er til rådighed.",
+  },
+  {
     q: "Har I erfaring med ældre etageejendomme på Frederiksberg?",
     a: "Ja. Frederiksberg har mange ældre etageejendomme med stuklofter og karakteristiske detaljer, og vi tilpasser vores arbejde efter det — både ved indvendig maling og ved facadearbejde.",
   },
@@ -78,10 +82,10 @@ export default function MalerFrederiksberg() {
     <>
       <HreflangLinks daPath="/maler-frederiksberg" lang="da" />
       <Helmet>
-        <title>Maler Frederiksberg | Priser fra 65 kr./m² – MAN MALER</title>
+        <title>Maler på Frederiksberg – lejligheder og træværk – MAN MALER</title>
         <meta
           name="description"
-          content="Maler på Frederiksberg til lejligheder og ældre ejendomme. Se priserne, fx vægge fra 65 kr./m² inkl. moms, og få et gratis tilbud inden for 24 timer."
+          content="Skal du have malet på Frederiksberg? Vi vurderer vægge, lofter, stuk og paneler hver for sig. Send billeder og få et tilbud på din lejlighed."
         />
         <meta
           name="keywords"
@@ -90,35 +94,34 @@ export default function MalerFrederiksberg() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-frederiksberg" />
 
-        <meta property="og:title" content="Maler Frederiksberg | Priser fra 65 kr./m² – MAN MALER" />
+        <meta property="og:title" content="Maler på Frederiksberg – lejligheder og træværk – MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma på Frederiksberg. Indendørs maling, facademaling og renovering. Gratis og uforpligtende tilbud."
+          content="Skal du have malet på Frederiksberg? Vi vurderer vægge, lofter, stuk og paneler hver for sig. Send billeder og få et tilbud på din lejlighed."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-frederiksberg" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Frederiksberg | Priser fra 65 kr./m² – MAN MALER" />
+        <meta name="twitter:title" content="Maler på Frederiksberg – lejligheder og træværk – MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma på Frederiksberg. Gratis og uforpligtende tilbud."
+          content="Skal du have malet på Frederiksberg? Vi vurderer vægge, lofter, stuk og paneler hver for sig. Send billeder og få et tilbud på din lejlighed."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
-          <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Frederiksberg" }]} />
+          <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler på Frederiksberg" }]} />
           <AnimatedSection>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              Maler i Frederiksberg
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
+              Maler på Frederiksberg
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til lejligheder og ejendomme på Frederiksberg —
-              indendørs maling, facademaling og renovering.
+              I en lejlighed med høje paneler, stuk og fyldningsdøre er der flere detaljer at tage stilling til. Vi aftaler med dig, hvad der skal males, og hvad der skal bevares, før vi regner på opgaven.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -138,7 +141,7 @@ export default function MalerFrederiksberg() {
               to="/kontakt"
               className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
-              Få et gratis tilbud
+              Få et tilbud på Frederiksberg
             </Link>
           </AnimatedSection>
         </div>
@@ -170,6 +173,30 @@ export default function MalerFrederiksberg() {
               <strong>Flintholm</strong> og <strong>Fasanvej</strong>.
             </p>
           </AnimatedSection>
+        </div>
+      </section>
+
+      <section className="py-14 px-6 bg-warm-surface">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid gap-8 md:grid-cols-3">
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Skal stuk og loft have samme farve?</h2>
+              <p className="leading-relaxed text-muted-foreground">Send et billede af overgangen mellem loft og væg. Skriv gerne, om stukken skal indgå i arbejdet, og om der er revner eller tidligere reparationer.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Døre, karme og høje paneler</h2>
+              <p className="leading-relaxed text-muted-foreground">Tæl gerne dørene, og oplys, om de skal males på én eller begge sider. Hvis der er forskel på farven i gangen og stuen, kan vi aftale, hvor overgangen skal ligge.</p>
+            </div>
+            <div>
+              <h2 className="font-display font-semibold mb-3 text-xl">Adgang i etageejendomme</h2>
+              <p className="leading-relaxed text-muted-foreground">Skriv etage, om der er elevator, og om ejendommen har bestemte tider for håndværkere. Det hjælper os med at planlægge levering af materialer og adgang til lejligheden.</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
+              <Link to="/ydelser/indendoers-maling#lejlighed" className="py-2 font-medium text-primary hover:underline">Maling af lejlighed →</Link>
+              <Link to="/ydelser/maling-ved-fraflytning" className="py-2 font-medium text-primary hover:underline">Maling ved fraflytning →</Link>
+              <Link to="/maler-koebenhavn" className="py-2 font-medium text-primary hover:underline">Maler i København →</Link>
+            </div>
         </div>
       </section>
 
@@ -444,16 +471,16 @@ export default function MalerFrederiksberg() {
                 Se alle vores malerydelser →
               </Link>
               <Link to="/ydelser/indendoers-maling" className="inline-block py-1 text-primary font-medium hover:underline">
-                Indvendig maling i Frederiksberg →
+                Indvendig maling på Frederiksberg →
               </Link>
               <Link to="/ydelser/facademaling" className="inline-block py-1 text-primary font-medium hover:underline">
-                Facademaling i Frederiksberg →
+                Facademaling på Frederiksberg →
               </Link>
               <Link to="/ydelser/renovering" className="inline-block py-1 text-primary font-medium hover:underline">
-                Renovering i Frederiksberg →
+                Renovering på Frederiksberg →
               </Link>
               <Link to="/ydelser/erhvervsmaling" className="inline-block py-1 text-primary font-medium hover:underline">
-                Erhvervsmaling i Frederiksberg →
+                Erhvervsmaling på Frederiksberg →
               </Link>
               <Link to="/omraader" className="inline-block py-1.5 text-sm text-muted-foreground hover:underline">
                 Se alle de områder, vi dækker →
