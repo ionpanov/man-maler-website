@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import interiorImg from "@/assets/interior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Ishøj Strand", "Vejleåparken", "Torslunde", "Ishøj Landsby"];
 
@@ -76,10 +77,10 @@ export default function MalerIshoj() {
     <>
       <HreflangLinks daPath="/maler-ishoj" lang="da" />
       <Helmet>
-        <title>Maler Ishøj | Malerfirma, almene boliger & villaer</title>
+        <title>Maler i Ishøj – renovering af hus og lejlighed | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Ishøj til almene boliger, lejligheder og villaer. Indvendig maling ved fraflytning, facademaling og renovering. Gratis tilbud."
+          content="Få en pris på renovering af hus i Ishøj, Torslunde eller Ishøj Landsby. Vi kan samle nye gulve, døre, vægge og malerarbejde i ét skriftligt tilbud."
         />
         <meta
           name="keywords"
@@ -88,25 +89,25 @@ export default function MalerIshoj() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-ishoj" />
 
-        <meta property="og:title" content="Maler Ishøj | Malerfirma, almene boliger & villaer" />
+        <meta property="og:title" content="Maler i Ishøj – renovering af hus og lejlighed | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Ishøj. Indendørs maling, facademaling og renovering. Gratis og uforpligtende tilbud."
+          content="Få en pris på renovering af hus i Ishøj, Torslunde eller Ishøj Landsby. Vi kan samle nye gulve, døre, vægge og malerarbejde i ét skriftligt tilbud."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-ishoj" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Ishøj | Malerfirma, almene boliger & villaer" />
+        <meta name="twitter:title" content="Maler i Ishøj – renovering af hus og lejlighed | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Ishøj. Gratis og uforpligtende tilbud."
+          content="Få en pris på renovering af hus i Ishøj, Torslunde eller Ishøj Landsby. Vi kan samle nye gulve, døre, vægge og malerarbejde i ét skriftligt tilbud."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Ishøj" }]} />
@@ -115,8 +116,7 @@ export default function MalerIshoj() {
               Maler i Ishøj
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til boliger og erhverv i Ishøj — indendørs og
-              udendørs maling, renovering og erhvervsmaling.
+              Vi renoverer og maler boliger i Ishøj, Torslunde og Ishøj Landsby. Send os dine ønsker til ruminddeling, gulve og finish, så vi kan give dig en samlet pris.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -134,40 +134,27 @@ export default function MalerIshoj() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-ishoj#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Ishøj
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Ishøj i den sydvestlige del af Storkøbenhavn har blandet
-              boligbyggeri tæt på kysten — fra etageejendomme til villaer og
-              rækkehuse. Som maler i Ishøj tilpasser vi løsningen efter
-              boligtypen og de forhold, den kystnære beliggenhed giver.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Vind og vejr fra kysten kan slide mere på facader, så vi
-              lægger ekstra vægt på vejrbestandige materialer og korrekt
-              forbehandling.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Ishøj Kommune, herunder{" "}
-              <strong>Vejleåparken</strong>, <strong>Torslunde</strong> og{" "}
-              <strong>Ishøj Landsby</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Renovering af hus i Ishøj"
+        prices={["walls", "ceiling", "door"]}
+        service="renovering"
+        action="Få tilbud på renovering"
+      >
+        <p>Skal du renovere et hus, du lige har overtaget? Start med en liste over det, der skal stå klar før indflytning. Det kan være nye gulve i stue og gang, en væg til et ekstra værelse og maling af lofter og træværk.</p>
+        <p>Vi kan vise de øvrige arbejder som tilvalg i tilbuddet. Så kan du se, hvad det betyder for prisen at bevare de nuværende døre eller lade et rum vente.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#hus">Sådan kan huset renoveres i etaper →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

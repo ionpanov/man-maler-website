@@ -6,7 +6,7 @@ import ExploreLinks from "@/components/ExploreLinks";
 import HreflangLinks from "@/components/HreflangLinks";
 import PriceTable from "@/components/PriceTable";
 import { CheckCircle, Clock, MapPin, ShieldCheck } from "lucide-react";
-import { PRICES, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
+import { PRICES, PRICES_COMMON, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
 import { EN_ROUTES, langPath, ORIGIN } from "@/lib/enRoutes";
 
 type Lang = "da" | "en";
@@ -15,8 +15,8 @@ const link = "text-primary hover:underline";
 
 const COPY = {
   da: {
-    title: "Malerpriser pr. m² og pr. time – se priser hos MAN MALER",
-    description: "Se vejledende priser inkl. moms på maling, spartling og glasfilt. Brug regneeksemplet til at se forskellen på gulvareal og det areal, vi maler.",
+    title: "Pris på malerarbejde pr. m² og pr. time | MAN MALER",
+    description: "Se malerpriser inkl. moms for vægge, lofter, fuldspartling og filt. Se et priseksempel for en stue på 20 m², og få et skriftligt tilbud på din opgave.",
     keywords:
       "maler priser, maler pris københavn, pris på malerarbejde, maling pr. m2, maler timepris, hvad koster en maler, malerpriser sjælland, spartling pris, tapetfjernelse pris",
     crumbHome: "Forside",
@@ -26,7 +26,7 @@ const COPY = {
     lead: "Hvad koster det at male en stue? Start med de flader, du vil have malet. Her finder du vores vejledende priser i kroner inkl. 25 % moms. Den samlede pris afhænger blandt andet af underlaget, farven og adgangen til rummet.",
     points: ["København og hele Sjælland", "Svar inden for 24 timer", "Gratis og uforpligtende tilbud"],
     cta: "Få en pris på din opgave",
-    listTitle: "Sådan læser du prislisten",
+    listTitle: "Hvad koster malerarbejde pr. m²?",
     listIntro: "Vægge og lofter måles hver for sig. Fodlister regnes i løbende meter, mens døre med karm opgøres pr. stk. Vi aftaler, hvilken prisform der gælder for arbejdet, inden vi går i gang.",
     listNote:
       "Priserne er i DKK inkl. 25 % moms. Pris pr. time bruges, hvor opgaven ikke kan måles i m², stk. eller meter.",
@@ -73,8 +73,12 @@ const COPY = {
         a: "Maling af vægge i to strøg koster 65–150 kr./m² inkl. moms. Hvor i intervallet prisen lander, afhænger af underlag, farveskift og adgangsforhold.",
       },
       {
-        q: "Hvad koster en maler pr. time?",
+        q: "Hvad koster en maler i timen?",
         a: "Timeprisen ligger typisk mellem 593,75 og 812,50 kr. inkl. moms, afhængigt af arbejdet. Slibning ligger i den lave ende, mindre rettelser i den høje.",
+      },
+      {
+        q: "Hvad er prisen på tapetsering?",
+        a: `Ved timebetaling koster opsætning af almindeligt tapet ${PRICES[6].hour} i timen og tapet med mønstertilpasning ${PRICES[7].hour} i timen, inkl. moms. Send væggens mål og gerne et billede af tapetrullens etiket, så vi kan vurdere mønsteret og behovet for klargøring.`,
       },
       {
         q: "Hvorfor står nogle opgaver som \"efter opgaven\"?",
@@ -167,6 +171,39 @@ const COPY = {
   },
 } as const;
 
+function WallFinishPrices() {
+  const [, , filling, felt, , finish] = PRICES_COMMON;
+  return (
+    <section id="spartling-og-filt" className="scroll-mt-24 bg-card px-6 py-12">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-4 font-display text-2xl font-semibold md:text-3xl">Hvad koster fuldspartling pr. m²?</h2>
+        <p className="leading-relaxed text-muted-foreground">
+          Vores vejledende pris for to lag spartel på vægge er fra {filling.min} kr. pr. m² inkl. moms.
+          Har væggen gammelt tapet, løst puds eller dybe huller, vurderer vi forarbejdet særskilt.
+          Vi skriver i tilbuddet, om slibning og grunding indgår.
+        </p>
+        <h3 className="mb-3 mt-6 text-lg font-semibold">Hvad er prisen på spartling og filt?</h3>
+        <p className="leading-relaxed text-muted-foreground">
+          På en klargjort væg koster opsætning af glasfilt fra {felt.min} kr. pr. m².
+          Vil du have væggen færdigmalet, starter den samlede pris for spartling, grunding, glasfilt og maling
+          ved {finish.min} kr. pr. m². Begge priser er inkl. moms.
+        </p>
+        {finish.min != null && (
+          <p className="my-4 rounded-xl bg-warm-surface p-4 leading-relaxed">
+            <strong>Eksempel med 20 m² væg</strong> · Den samlede behandling starter ved{" "}
+            <strong>{(20 * finish.min).toLocaleString("da-DK")} kr. inkl. moms</strong>. Her måler vi selve væggen.
+            De enkelte behandlinger skal ikke lægges oveni.
+          </p>
+        )}
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-cta-hover" to="/kontakt?opgave=renovering">Få tilbud på spartling og filt</Link>
+          <Link className="py-2 font-medium text-primary hover:underline" to="/ydelser/renovering#nedtagning-af-tapet">Skal gammelt tapet fjernes først? →</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function RoomExample() {
   const [wall, ceiling] = PRICES;
   if (!wall.min || !wall.max || !ceiling.min || ceiling.max !== ceiling.min) return null;
@@ -204,7 +241,7 @@ function RoomExample() {
               <Link to="/ydelser/indendoers-maling#lejlighed" className="py-2 font-medium text-primary hover:underline">Maling af lejlighed →</Link>
               <Link to="/ydelser/indendoers-maling#spartling-og-filt" className="py-2 font-medium text-primary hover:underline">Spartling og filt →</Link>
             </div>
-        <Link className="inline-block mt-6 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-cta-hover" to="/kontakt">Få en pris på din opgave</Link>
+        <Link className="inline-block mt-6 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-cta-hover" to="/kontakt?opgave=indvendig">Få en pris på dit rum</Link>
       </div>
     </section>
   );
@@ -286,7 +323,10 @@ export default function PagePriser({ lang = "da" }: { lang?: Lang }) {
               {c.cta}
             </Link>
             {lang === "da" && (
-              <div className="mt-4"><Link className="inline-block py-2 text-primary font-medium hover:underline" to="/priser#regneeksempel">Se prisen for en stue på 20 m² ↓</Link></div>
+              <div className="mt-4 flex flex-wrap justify-center gap-x-6">
+                <Link className="py-2 font-medium text-primary hover:underline" to="/priser#regneeksempel">Se prisen for en stue på 20 m² ↓</Link>
+                <Link className="py-2 font-medium text-primary hover:underline" to="/priser#spartling-og-filt">Priser på spartling og filt ↓</Link>
+              </div>
             )}
           </AnimatedSection>
         </div>
@@ -307,6 +347,7 @@ export default function PagePriser({ lang = "da" }: { lang?: Lang }) {
       </section>
 
       {lang === "da" && <RoomExample />}
+      {lang === "da" && <WallFinishPrices />}
 
       {/* WHAT AFFECTS PRICE */}
       <section className="py-20 px-6">

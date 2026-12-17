@@ -4,211 +4,191 @@ import ServicePageTemplate, { ServicePageData } from "@/components/ServicePageTe
 import renovationImg from "@/assets/renovation.webp";
 
 const link = "text-primary hover:underline";
+const quote = "/kontakt?opgave=renovering";
+const path = "/ydelser/renovering";
 
 const data: ServicePageData = {
-  alternates: hreflangAlternates("/ydelser/renovering"),
-  path: "/ydelser/renovering",
+  alternates: hreflangAlternates(path),
+  path,
   name: "Renovering",
-  serviceType: "Renovering og istandsættelse med malerarbejde",
-  title: "Renovering af vægge og lofter i København – MAN MALER",
-  description: "Skal tapetet ned, eller trænger vægge og lofter til en ny overflade? Vi vurderer reparationer, spartling og maling ud fra dit rum og dine ønsker.",
-  keywords:
-    "renovering, istandsættelse, boligrenovering, malerfirma renovering, vandskade maling, skimmelbehandling, loftsrenovering, renovering af lejlighed",
-  h1: "Renovering af vægge og lofter i København",
-  lead: "I ældre boliger gemmer der sig ofte flere lag tapet og tidligere reparationer. Vi begynder med at afklare, hvad der kan bevares, og hvor der er brug for at bygge overfladen op igen.",
-  quote: { text: "Beskriv din renovering", to: "/kontakt" },
-  more: [
-    { to: "/ydelser/mindre-reparationer", label: "Reparation af huller" },
-    { to: "/ydelser/indendoers-maling#spartling-og-filt", label: "Spartling og filt" },
-    { to: "/ydelser/indendoers-maling", label: "Indvendig maling" },
-  ],
-  guide: [
-    {
-      id: "nedtagning-af-tapet",
-      title: "Nedtagning af tapet",
-      paragraphs: [
-        "Send et billede af tapetet og af steder, hvor det løsner sig. Vi beskriver nedtagning og klargøring hver for sig, så du ved, hvad der er taget højde for.",
-      ],
-    },
-    {
-      title: "Når en væg eller et loft er blevet ændret",
-      paragraphs: [
-        "Er der lukket en døråbning, eller har en håndværker trukket nye installationer? Vis os overgangen mellem nyt og gammelt. Vi vurderer, hvor meget af fladen der skal behandles for at få en jævn finish.",
-      ],
-    },
-    {
-      title: "Før vi går videre med malingen",
-      paragraphs: [
-        "Hvis der kommer skader frem under arbejdet, gennemgår vi dem med dig. Vi aftaler eventuelt ekstraarbejde og pris, før vi går videre med det.",
-      ],
-    },
-  ],
-  heroPoints: ["Gratis og uforpligtende tilbud", "Svar inden for 24 timer", "Dækker København og hele Sjælland"],
+  serviceType: "Indvendig renovering af lejligheder og huse",
+  title: "Renovering af lejlighed og hus i København | MAN MALER",
+  description: "Skal du renovere en lejlighed eller et hus i København? Få ét tilbud på skillevægge, lofter, gulve, døre, køkken og malerarbejde. Send billeder af rummene.",
+  keywords: "boligrenovering, renovering af lejlighed, indvendig renovering af hus, gipsvægge, gulvlægning",
+  h1: "Renovering af lejligheder og huse i København",
+  lead: "Skal stuen deles i to, køkkenet skiftes eller hele boligen sættes i stand før indflytning? Hos MAN MALER kan du få ét samlet tilbud på din renovering. Send billeder af rummene, og fortæl, hvad du vil ændre.",
+  quote: { text: "Få tilbud på renovering", to: quote },
+  heroPoints: ["Gratis og uforpligtende tilbud", "Ét tilbud på flere opgaver", "København og hele Sjælland"],
   image: {
     src: renovationImg,
     alt: "Renovering og istandsættelse af overflader i en bolig",
   },
-  imageHeading: "Renovering starter med det, man ikke kan se",
+  imageHeading: "Fra en ny skillevæg til en hel bolig",
   imageParagraphs: [
-    "En renovering lykkes sjældent på selve malingen. Det er underlaget, der afgør resultatet: er væggene plane, er loftet tørt, og er årsagen til en eventuel fugtskade fundet og stoppet? Derfor begynder vi altid med en grundig besigtigelse.",
-    "Hos MAN MALER varetager vi malerarbejdet og klargøringen af overflader. Kræver opgaven autoriserede fagfolk, for eksempel til el, VVS eller tætning af vådrum, koordinerer vi med dem, så rækkefølgen bliver rigtig, og du ikke skal styre det hele selv.",
+    "En ekstra væg i stuen kan give plads til et børneværelse eller hjemmekontor. Men hvor skal døren sidde, og hvordan skal gulv og fodlister møde den nye væg?",
+    "Vi gennemgår de valg med dig, så du kan få en pris på det færdige rum. Har du allerede en plantegning, kan du markere den nye væg og sende tegningen sammen med et billede af rummet.",
   ],
   intro: {
-    heading: "Hvad skal renoveres?",
+    heading: "Renovering og istandsættelse i København",
     paragraphs: [
-      "Vi klargør og maler vægge, lofter og træværk. Vi aftaler, hvad der skal være færdigt, før vi går i gang, hvis der også skal udføres el-, VVS- eller tømrerarbejde.",
+      <>
+        Start med <Link className={link} to={path + "#lejlighed"}>lejligheden</Link> eller{" "}
+        <Link className={link} to={path + "#hus"}>huset</Link>. Du kan også gå direkte til{" "}
+        <Link className={link} to={path + "#gipsvaegge"}>gipsvægge og lofter</Link>,{" "}
+        <Link className={link} to={path + "#gulve"}>gulve og døre</Link>,{" "}
+        <Link className={link} to={path + "#koekken-og-bad"}>køkken og bad</Link> eller{" "}
+        <Link className={link} to={path + "#nedtagning-af-tapet"}>gamle vægbeklædninger</Link>.
+      </>,
     ],
   },
+  guide: [
+    {
+      id: "lejlighed",
+      title: "Totalrenovering af lejlighed i København",
+      paragraphs: [
+        "Har du fået nøglerne til en ældre lejlighed? Vi kan ændre ruminddelingen med nye skillevægge, lægge gulv, montere døre og sætte vægge, lofter og træværk i stand. Fortæl os, om stuk, gamle fyldningsdøre og høje paneler skal bevares.",
+        "Skriv gerne, hvornår du får adgang, og hvornår flyttelæsset kommer. Hvis foreningen har regler om arbejdstider, adgang eller ændringer i boligen, tager vi dem med i planlægningen.",
+      ],
+      to: quote,
+      link: "Få en pris på renovering af din lejlighed",
+    },
+    {
+      id: "hus",
+      title: "Indvendig renovering af hus og rækkehus",
+      paragraphs: [
+        "Vil du renovere i etaper, mens du bor i huset? Vi aftaler, hvilke rum du skal kunne bruge undervejs. Måske skal værelserne stå klar først, så stue og entré kan tages bagefter.",
+        "Beskriv gerne, om gulvet skal skiftes, om lofterne skal bygges om, og hvilke døre der skal blive. Det gør det lettere at planlægge overgange mellem rummene og at bestille de rigtige materialer.",
+      ],
+      to: quote,
+      link: "Beskriv dit hus og de rum, der skal renoveres",
+    },
+    {
+      id: "gipsvaegge",
+      title: "Opsætning af gipsvæg med dør og montering af gipsloft",
+      paragraphs: [
+        "Vil du dele et rum, kan vi bygge en gipsvæg med eller uden dør. Oplys gerne væggens længde og rummets højde. Fortæl også, om der skal hænge skabe eller andet tungt på væggen, så vi kan tage højde for det i opbygningen.",
+        "Ved et nyt gipsloft ser vi på den nuværende loftshøjde og placeringen af lamper og installationer. Vi aftaler, om prisen skal omfatte selve monteringen eller også spartling, filt og maling.",
+      ],
+      to: "/ydelser/mindre-reparationer",
+      link: "Skal et eksisterende gipsloft repareres?",
+    },
+    {
+      id: "gulve",
+      title: "Gulvlægning i København – døre, trin og fodlister",
+      paragraphs: [
+        "Vi lægger nye gulve og kan også slibe og behandle eksisterende trægulve. Skriv, hvilken gulvtype du har i dag, og om det gamle gulv skal fjernes. Send gerne et billede af overgangen til naborummet.",
+        "En ny gulvhøjde kan betyde, at dørene skal tilpasses. Vi kan tage karme, dørtrin og nye fodlister med i samme tilbud.",
+      ],
+    },
+    {
+      id: "koekken-og-bad",
+      title: "Renovering af køkken og badeværelse",
+      paragraphs: [
+        "Hvad koster montering af et køkken? Det afhænger blandt andet af antallet af elementer, tilpasning af bordpladen og om de gamle skabe skal tages ned. Vedhæft gerne køkkentegningen, og skriv, om vægge og gulv skal sættes i stand samtidig.",
+        "På badeværelset er det vigtigt at vide, hvad der skal bevares, og om placeringen af bad, vask eller afløb skal ændres. Vi afklarer opgavens omfang og fordelingen mellem fagene på forhånd. Autorisationskrævende el- og VVS-arbejde skal udføres af autoriserede virksomheder.",
+      ],
+      to: quote,
+      link: "Send billeder af dit køkken eller badeværelse",
+    },
+    {
+      id: "nedtagning-af-tapet",
+      title: "Nedtagning af tapet og klargøring til maling",
+      paragraphs: [
+        "Har du savsmuldstapet og ønsker glatte vægge? Send et billede af strukturen og de steder, hvor tapetet har løsnet sig. Vi prissætter nedtagning og klargøring hver for sig.",
+        "Når tapetet er væk, kan vi se, om enkelte huller kan udbedres lokalt, eller om der er brug for fuldspartling af væggen. Vi aftaler eventuelt ekstraarbejde med dig først.",
+      ],
+      to: "/priser#spartling-og-filt",
+      link: "Se priser på fuldspartling og glasfilt",
+    },
+  ],
   steps: {
-    heading: "Sådan forløber en renovering hos os",
+    heading: "Sådan planlægger vi din renovering",
     items: [
-      {
-        title: "Besigtigelse og afklaring",
-        text: "Vi gennemgår boligen, vurderer underlaget og finder ud af, hvad der er årsag, og hvad der er symptom, for eksempel ved fugt og skimmel.",
-      },
-      {
-        title: "Plan og rækkefølge",
-        text: "Du får et skriftligt tilbud og en plan, hvor vores del er sat ind i forhold til andre håndværkere og eventuelle forsikringssager.",
-      },
-      {
-        title: "Afdækning og nedtagning",
-        text: "Gulve, møbler og installationer beskyttes. Løst tapet, afskallet maling og defekte overflader fjernes.",
-      },
-      {
-        title: "Reparation og forarbejde",
-        text: "Revner og huller repareres, flader spartles og slibes, og vi grunder, hvor underlaget kræver det. Skimmelramte flader behandles, når årsagen er afhjulpet.",
-      },
-      {
-        title: "Maling og finish",
-        text: "Loft først, derefter vægge og til sidst træværk. Normalt to strøg for en dækkende og ensartet overflade.",
-      },
-      {
-        title: "Aflevering",
-        text: "Afdækningen fjernes, boligen ryddes, og vi gennemgår resultatet sammen med dig.",
-      },
+      { title: "Vis os rummene", text: "Send postnummer, billeder og en kort liste over dine ønsker. Skriv gerne, hvad der er vigtigst, og hvad du vil have som tilvalg." },
+      { title: "Afklaring og opmåling", text: "Vi gennemgår materialer, mål og adgang. Hvis vi skal se boligen for at fastlægge prisen, aftaler vi et tidspunkt med dig." },
+      { title: "Skriftligt tilbud", text: "Du kan se, hvilke opgaver og materialer der er med, hvilke fag der skal involveres, og hvad der aftales separat." },
+      { title: "Udførelse og aflevering", text: "Vi følger den aftalte rækkefølge og gennemgår det færdige arbejde med dig. Vi afklarer ændringer og pris med dig, før vi udfører ekstraarbejde." },
     ],
   },
   table: {
-    heading: "Typiske renoveringsopgaver og hvad de kræver",
-    intro:
-      "Mange renoveringer handler om mere end maling. Her er et overblik over de opgaver, vi oftest løser, og hvad du skal være opmærksom på.",
-    columns: ["Opgave", "Det indebærer", "Vær opmærksom på"],
+    heading: "Hvad skal med i tilbuddet?",
+    intro: "Her er fire eksempler på, hvordan du kan beskrive opgaven rum for rum.",
+    columns: ["Rum", "Det vil jeg gerne have lavet", "Det vil jeg gerne bevare"],
     rows: [
-      {
-        p: "Komplet istandsættelse",
-        d: "Afdækning, reparation, spartling og maling af vægge, lofter og træværk i hele boligen.",
-        h: "Aftal rækkefølgen med øvrige håndværkere, så maling ikke ødelægges af efterfølgende arbejde.",
-      },
-      {
-        p: "Vandskade",
-        d: "Afrensning og maling af de berørte flader, når skaden er afhjulpet og underlaget er tørt.",
-        h: "Kilden skal findes og stoppes, og tørring udføres af fagfolk. Kontakt forsikringen, før arbejdet går i gang.",
-      },
-      {
-        p: "Skimmel",
-        d: "Behandling af overfladen, afrensning og maling med en skimmelhæmmende maling.",
-        h: "Årsagen, ofte fugt eller manglende udluftning, skal løses, ellers kommer skimmelen tilbage. Omfattende skimmel bør vurderes af en specialist.",
-      },
-      {
-        p: "Lofter",
-        d: "Reparation af revner og samlinger, spartling og maling. Eventuelt nedtagning af gammelt tapet.",
-        h: "Fugtpletter fra tag eller etagen ovenover skal afklares, før der males.",
-      },
-      {
-        p: "Gulve",
-        d: "Afslibning og behandling af træ- og plankegulve med lak, olie eller maling.",
-        h: "Gulvarbejde planlægges før væggene males, og gulvet beskyttes under det øvrige arbejde.",
-      },
-      {
-        p: "Vådrum",
-        d: "Maling med vådrumsegnet maling på de flader, der ikke er flisebeklædte.",
-        h: "Ved arbejde i vådrum aftaler vi med de øvrige fag, hvilke flader der skal være klar, før vi maler.",
-      },
-      {
-        p: "Efter energirenovering",
-        d: "Spartling, reparation og maling efter nye vinduer, efterisolering eller nye lofter.",
-        h: "Maling bør vente, til sparkel og puds er tørre og afbundne.",
-      },
+      { p: "Stue", d: "Del rummet med en isoleret skillevæg og en dør. Mal begge sider.", h: "Det eksisterende plankegulv og stukken langs loftet." },
+      { p: "Entré", d: "Læg nyt gulv og montér fodlister. Tilpas dørene.", h: "De oprindelige døre og karme." },
+      { p: "Køkken", d: "Tag de gamle skabe ned, ret væggen op og montér det nye køkken.", h: "Gulvet og placeringen af vasken." },
+      { p: "Soveværelse", d: "Fjern tapetet, spartl væggene, sæt filt op og mal.", h: "Loftet og det indbyggede skab." },
     ],
   },
   price: {
-    heading: "Hvad påvirker prisen på renovering?",
+    heading: "Hvad koster en totalrenovering af en lejlighed?",
     paragraphs: [
-      "Renovering kan ikke prissættes ud fra kvadratmeter alene. Underlagets stand, og hvad der gemmer sig bag overfladen, har langt større betydning end selve malingen.",
-      "Disse forhold har størst betydning for prisen:",
+      "To lejligheder på 80 m² kan kræve vidt forskelligt arbejde. En bolig med intakte gulve og døre koster typisk mindre at sætte i stand end en bolig, hvor køkkenet skal skiftes, og rummene skal deles op.",
+      <>På <Link className={link} to="/priser">prislisten for malerarbejde</Link> finder du priser for de enkelte overflader. Vi beregner en samlet pris på renovering ud fra de opgaver, du vælger.</>,
     ],
     items: [
-      "Omfanget: ét rum, flere rum eller hele boligen.",
-      "Underlagets stand: revner, huller, afskalning og gammelt tapet.",
-      "Fugt- og skimmelskader, og om årsagen er afhjulpet.",
-      "Antal flader og detaljer: lofter, lister, døre og træværk.",
-      "Koordinering med andre håndværkere og rækkefølgen i forløbet.",
-      "Adgangsforhold, for eksempel etage uden elevator eller begrænset parkering.",
+      "Antal rum, nye vægge, døre og ændringer i planløsningen.",
+      "Gulvets opbygning, væggenes stand og valg af materialer.",
+      "Hvad der skal tages ned, transporteres og bortskaffes.",
+      "Adgang, etage, elevator og muligheder for at arbejde i flere rum ad gangen.",
     ],
     closing: (
       <>
-        Fordi renovering kan afsløre forhold, som først ses, når overfladerne er åbnet, besigtiger vi altid
-        først og tager forbehold for uforudsete skader i tilbuddet. Send billeder via{" "}
-        <Link to="/kontakt" className={link}>kontaktformularen</Link>, så vender vi tilbage inden for 24 timer.
+        <Link to={quote} className={link}>Send din opgave med op til 8 billeder</Link>. Billederne giver os grundlag for en første vurdering. Vi aftaler den endelige pris, når omfang og forhold er afklaret.
       </>
     ),
   },
   context: {
-    heading: "Renovering af lejligheder, huse og kældre",
+    heading: "Renovering i Storkøbenhavn og på Sjælland",
     paragraphs: [
       <>
-        Ældre huse stiller de største krav til forarbejdet. Villaer og rækkehuse fra midten af 1900-tallet, som vi
-        ofte ser i <Link to="/maler-rodovre" className={link}>Rødovre</Link> og{" "}
-        <Link to="/maler-hvidovre" className={link}>Hvidovre</Link>, har ofte flere lag maling, gamle pudslag og
-        fugt i kælderen. I etageejendomme på <Link to="/maler-frederiksberg" className={link}>Frederiksberg</Link> er
-        det stuklofter, paneler og tapet, der kræver omhu.
+        Vi holder til i <Link to="/maler-hedehusene" className={link}>Hedehusene</Link> og arbejder blandt andet i{" "}
+        <Link to="/maler-koebenhavn" className={link}>København</Link>, på{" "}
+        <Link to="/maler-frederiksberg" className={link}>Frederiksberg</Link> og i{" "}
+        <Link to="/maler-rodovre" className={link}>Rødovre</Link>,{" "}
+        <Link to="/maler-ishoj" className={link}>Ishøj</Link> og{" "}
+        <Link to="/maler-hvidovre" className={link}>Hvidovre</Link>.
       </>,
       <>
-        Fugt i kælder og bryggers er et tilbagevendende tema, som du kan læse mere om under{" "}
-        <Link to="/maler-hedehusene" className={link}>Hedehusene</Link>. Tæt på kysten, som i{" "}
-        <Link to="/maler-greve" className={link}>Greve</Link>, er luftfugtigheden højere, og det stiller ekstra krav til
-        maling i køkken og bad.
-      </>,
-      <>
-        Skal boligen gøres klar til salg eller udlejning, kan en målrettet istandsættelse gøre en stor forskel. Læs
-        mere om salgsklargøring under <Link to="/maler-taastrup" className={link}>Taastrup</Link> og om fraflytning
-        under <Link to="/ydelser/maling-ved-fraflytning" className={link}>maling ved fraflytning</Link>. Når renoveringen er færdig, kan huset også
-        få en ny <Link to="/ydelser/facademaling" className={link}>facade</Link>, eller du kan se, hvordan vi arbejder
-        med <Link to="/ydelser/indendoers-maling" className={link}>indvendig maling</Link>.
+        Skal du aflevere en lejebolig, kan du sende udlejers krav til{" "}
+        <Link to="/ydelser/maling-ved-fraflytning" className={link}>istandsættelse ved fraflytning</Link>.
+        Du kan også få tilbud på <Link to="/ydelser/indendoers-maling" className={link}>indvendigt malerarbejde</Link> eller{" "}
+        <Link to="/ydelser/facademaling" className={link}>facademaling</Link>.
       </>,
     ],
   },
   faqs: [
     {
-      q: "Kan I stå for en hel renovering?",
-      a: "Vi står for malerarbejdet og istandsættelsen af overflader: reparation, spartling, tapet og maling. Kræver opgaven autoriserede fagfolk, for eksempel el, VVS eller tætning af vådrum, koordinerer vi med dem, så rækkefølgen bliver rigtig.",
+      q: "Kan jeg få ét tilbud på en hel renovering?",
+      a: "Ja. Send en liste over opgaverne i hvert rum. Vi samler de aftalte arbejder i ét skriftligt tilbud og angiver, hvad der eventuelt skal aftales særskilt med andre fagfolk.",
     },
     {
-      q: "Hvad gør vi, hvis der er mærker efter vand?",
-      a: "Fortæl os, hvad der er sket, og om årsagen er afklaret. Vi skal vide, at skaden er udbedret, og at underlaget er tørt, før vi kan planlægge malerarbejdet.",
+      q: "Kan jeg få en pris på en skillevæg i gips med dør?",
+      a: "Ja. Skriv længde, loftshøjde og ønsket placering af døren. Oplys også, om vi skal tage isolering, karm, fodlister og en færdigmalet væg med i prisen.",
     },
     {
-      q: "Kan skimmel males over?",
-      a: "Nej. Skimmel skal behandles, og årsagen, typisk fugt eller manglende udluftning, skal løses først. Derefter afrenses fladen, og vi maler med en skimmelhæmmende maling. Omfattende skimmel bør vurderes af en specialist.",
+      q: "Hvad koster renovering af et hus pr. m²?",
+      a: "Prisen pr. m² afhænger af, hvilke rum og installationer der ændres. To nye værelser og et nyt badeværelse kræver forskellige fag og materialer. Send en plantegning og dine ønsker til hvert rum, så vi kan give dig en samlet pris.",
     },
     {
-      q: "Skal jeg flytte ud, mens boligen renoveres?",
-      a: "Ved mindre opgaver kan du ofte blive boende. Ved større renoveringer, hvor flere rum er berørt, og der støves og spartles, anbefaler vi at flytte ud af de berørte rum i perioden. Det giver et bedre resultat og et kortere forløb.",
+      q: "Hvad påvirker prisen på renovering af badeværelse i København?",
+      a: "Vi ser blandt andet på adgangen til lejligheden, hvad der skal fjernes, og om vask, bruser og afløb skal flyttes. Send billeder af de eksisterende forhold og en skitse af den ønskede indretning, så vi kan afklare arbejdet med de relevante fag.",
     },
     {
-      q: "Hvor lang tid tager en renovering?",
-      a: "Det afhænger af omfanget. Et enkelt loft kan klares på få dage, mens en komplet istandsættelse af en bolig tager længere tid, ikke mindst på grund af tørretid på spartel og maling. Tidsplanen fremgår af tilbuddet.",
+      q: "Kan jeg bo i huset under renoveringen?",
+      a: "Det afhænger især af adgangen til køkken, bad og soveplads. Vi kan gennemgå en etapevis løsning med dig og afklare, hvilke rum der kan bruges undervejs.",
     },
     {
-      q: "Hvad koster en renovering?",
-      a: "Prisen afhænger af omfang, underlagets stand, eventuelle fugt- og skimmelskader og koordinering med andre håndværkere. Vi besigtiger og giver et gratis og uforpligtende tilbud, med forbehold for uforudsete skader.",
+      q: "Hvad gør vi, hvis der er fugt eller skimmel?",
+      a: "Fortæl os, hvor du har set tegn på fugt eller skimmel. Årsagen og omfanget skal afklares, før vi kan planlægge den videre istandsættelse af de berørte flader.",
     },
     {
-      q: "Kan I male efter en energirenovering?",
-      a: "Ja. Efter nye vinduer, efterisolering eller nye lofter står der ofte spartling og maling tilbage. Vi udfører det, når underlaget er tørt og afbundet.",
+      q: "Hvilke mål skal jeg sende?",
+      a: "Skriv boligens gulvareal, antal rum og gerne loftshøjden. Gulvarealet er ikke det samme som vægarealet. Har du en plantegning, kan vi bruge den til den første vurdering.",
     },
   ],
-  ctaTitle: "Klar til at få renoveret?",
+  ctaTitle: "Hvilke rum vil du renovere?",
 };
 
 export default function ServiceRenovation() {

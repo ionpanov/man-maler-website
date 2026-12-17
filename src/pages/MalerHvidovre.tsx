@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import exteriorImg from "@/assets/exterior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Hvidovre by", "Avedøre", "Friheden", "Rebæk"];
 
@@ -76,10 +77,10 @@ export default function MalerHvidovre() {
     <>
       <HreflangLinks daPath="/maler-hvidovre" lang="da" />
       <Helmet>
-        <title>Maler Hvidovre | Malerfirma, funkishuse & facade</title>
+        <title>Maler i Hvidovre – boligrenovering og maling | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Hvidovre til funkishuse og rækkehuse fra 1950'erne. Periodekorrekte farver, indvendig maling og facademaling. Gratis tilbud."
+          content="Skal rækkehuset i Hvidovre renoveres? Få en samlet pris på ændringer i køkken og stue, nye gulve, klargøring af vægge og maling. Send dine billeder."
         />
         <meta
           name="keywords"
@@ -88,25 +89,25 @@ export default function MalerHvidovre() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-hvidovre" />
 
-        <meta property="og:title" content="Maler Hvidovre | Malerfirma, funkishuse & facade" />
+        <meta property="og:title" content="Maler i Hvidovre – boligrenovering og maling | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Hvidovre. Facademaling, indendørs maling og renovering. Gratis og uforpligtende tilbud."
+          content="Skal rækkehuset i Hvidovre renoveres? Få en samlet pris på ændringer i køkken og stue, nye gulve, klargøring af vægge og maling. Send dine billeder."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-hvidovre" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Hvidovre | Malerfirma, funkishuse & facade" />
+        <meta name="twitter:title" content="Maler i Hvidovre – boligrenovering og maling | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Hvidovre. Gratis og uforpligtende tilbud."
+          content="Skal rækkehuset i Hvidovre renoveres? Få en samlet pris på ændringer i køkken og stue, nye gulve, klargøring af vægge og maling. Send dine billeder."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Hvidovre" }]} />
@@ -115,8 +116,7 @@ export default function MalerHvidovre() {
               Maler i Hvidovre
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til rækkehuse, villaer og erhverv i Hvidovre —
-              facademaling, indendørs maling og renovering.
+              Vi udfører malerarbejde og indvendig renovering i Hvidovre, Avedøre og Friheden. Få en samlet pris på de rum i huset eller lejligheden, du vil ændre.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -134,40 +134,27 @@ export default function MalerHvidovre() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-hvidovre#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Hvidovre
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Hvidovre har mange rækkehuse og parcelhuse fra midten af
-              1900-tallet, tæt på København. Som maler i Hvidovre møder vi
-              derfor ofte opgaver med facademaling, træbeskyttelse og
-              udvendig vedligeholdelse af ældre bebyggelser.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Mange af husene kræver grundig klargøring før maling —
-              afrensning af gammel maling, reparation af puds eller
-              træværk, og korrekt grundbehandling, så resultatet holder.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Hvidovre Kommune, herunder{" "}
-              <strong>Avedøre</strong>, <strong>Friheden</strong> og{" "}
-              <strong>Rebæk</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Indvendig renovering i Hvidovre – køkken og stue"
+        prices={["filling", "felt", "walls"]}
+        service="renovering"
+        action="Få tilbud på renovering"
+      >
+        <p>Når gamle køkkenskabe tages ned, kan der mangle gulv bag soklen, og væggen kan have huller efter beslag og rør. Vi ser på, hvad der skal repareres, før de nye elementer kan monteres.</p>
+        <p>Skal samme gulv fortsætte ind i stuen, så send et billede af døråbningen og gerne en tegning af det nye køkken. Vi kan tage både overgangen, listerne og de færdige vægge med i tilbuddet.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#koekken-og-bad">Se, hvad en køkkenrenovering kan omfatte →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

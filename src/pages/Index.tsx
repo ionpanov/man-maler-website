@@ -75,11 +75,11 @@ const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 return (
   <>
     <Helmet>
-      <title>MAN MALER – malerfirma i Storkøbenhavn og på Sjælland</title>
+      <title>Malerfirma og renovering i Storkøbenhavn | MAN MALER</title>
 
       <meta
         name="description"
-        content="Vi maler boliger og erhvervslokaler i Storkøbenhavn og på Sjælland. Se vores arbejde og priser, eller send billeder og få et skriftligt tilbud."
+        content="Vi renoverer lejligheder og huse og maler for private og erhverv i Storkøbenhavn og på Sjælland. Få ét tilbud på gipsvægge, gulve, døre og maling."
       />
 
       <meta
@@ -90,20 +90,20 @@ return (
       <meta name="robots" content="index, follow" />
       <link rel="canonical" href="https://manmaler.dk/" />
 
-      <meta property="og:title" content="MAN MALER – malerfirma i Storkøbenhavn og på Sjælland" />
+      <meta property="og:title" content="Malerfirma og renovering i Storkøbenhavn | MAN MALER" />
       <meta
         property="og:description"
-        content="Vi maler boliger og erhvervslokaler i Storkøbenhavn og på Sjælland. Se vores arbejde og priser, eller send billeder og få et skriftligt tilbud."
+        content="Vi renoverer lejligheder og huse og maler for private og erhverv i Storkøbenhavn og på Sjælland. Få ét tilbud på gipsvægge, gulve, døre og maling."
       />
       <meta property="og:type" content="website" />
       <meta property="og:url" content="https://manmaler.dk/" />
       <meta property="og:image" content="https://manmaler.dk/og-home.jpg" />
 
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content="MAN MALER – malerfirma i Storkøbenhavn og på Sjælland" />
+      <meta name="twitter:title" content="Malerfirma og renovering i Storkøbenhavn | MAN MALER" />
       <meta
         name="twitter:description"
-        content="Vi maler boliger og erhvervslokaler i Storkøbenhavn og på Sjælland. Se vores arbejde og priser, eller send billeder og få et skriftligt tilbud."
+        content="Vi renoverer lejligheder og huse og maler for private og erhverv i Storkøbenhavn og på Sjælland. Få ét tilbud på gipsvægge, gulve, døre og maling."
       />
       <meta name="twitter:image" content="https://manmaler.dk/og-home.jpg" />
     </Helmet>
@@ -129,7 +129,7 @@ return (
             transition={{ duration: 0.8 }}
             className="text-3xl sm:text-5xl md:text-6xl font-sans [overflow-wrap:anywhere] font-bold tracking-tight mb-6 leading-tight text-primary-foreground"
           >
-            {lang === "da" ? "Malerfirma i Storkøbenhavn og på Sjælland" : "Painters in Greater Copenhagen and across Zealand"}
+            {lang === "da" ? "Malerarbejde og renovering i Storkøbenhavn og på Sjælland" : "Painting and renovation in Greater Copenhagen and across Zealand"}
           </motion.h1>
 
           <motion.p
@@ -140,8 +140,8 @@ return (
           >
             <span className="block text-lg md:text-xl leading-relaxed">
               {lang === "da"
-                ? "Vi holder til i Hedehusene og kører ud til private og virksomheder. Har du en væg, der skal gøres glat, en lejlighed, der skal males, eller et kontor, der skal være klar til mandag? Fortæl os, hvad du har brug for."
-                : "Based in Hedehusene, we paint homes and commercial spaces. Send us a few photos, the rooms you need painted and your preferred dates for a written quote."}
+                ? "Skal du have malet et enkelt rum eller renoveret hele boligen? Vi bygger skillevægge, lægger gulve, monterer døre og maler. Vi kører fra Hedehusene til private og virksomheder."
+                : "From painting a single room to renovating an entire home, we can include partitions, flooring, doors and painting in one quote. Based in Hedehusene, we work with homeowners and businesses."}
             </span>
           </motion.p>
 
@@ -161,9 +161,12 @@ return (
               to={langPath(PRICE_PATH, lang)}
               className="border-2 border-primary-foreground/80 text-primary-foreground px-8 py-3.5 rounded-lg font-semibold hover:bg-primary-foreground/10 transition-all"
             >
-              {lang === "da" ? "Se priser" : "See prices"}
+              {lang === "da" ? "Se malerpriser" : "See painting prices"}
             </Link>
           </motion.div>
+          <Link to={langPath("/ydelser/renovering", lang)} className="mt-4 inline-block py-2 font-semibold text-primary-foreground underline underline-offset-4">
+            {lang === "da" ? "Se, hvad en renovering kan omfatte →" : "Explore home renovation services →"}
+          </Link>
         </div>
       </section>
 
@@ -598,7 +601,7 @@ return (
             {t("seo.services.renovation")}
           </p>
 
-          <Link to="/ydelser/renovering" className="mt-4 self-start py-1.5 text-sm font-medium text-primary hover:underline">
+          <Link to={langPath("/ydelser/renovering", lang)} className="mt-4 self-start py-1.5 text-sm font-medium text-primary hover:underline">
             {t("seo.services.renovationTitle")} →
           </Link>
 

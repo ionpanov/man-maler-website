@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import renovationImg from "@/assets/renovation.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Rødovre Centrum", "Islev", "Hendriksholm", "Broparken"];
 
@@ -50,8 +51,8 @@ const FAQS = [
     a: "Ja. Rødovre består primært af villakvarterer og rækkehusbebyggelser, og vi udfører både facademaling og indendørs maling tilpasset boligtypen.",
   },
   {
-    q: "Kan I hjælpe med renovering, ikke kun maling?",
-    a: "Ja, vi udfører også spartling, reparation af overflader og klargøring før maling — særligt relevant ved ældre huse, hvor overfladerne kræver mere forarbejde.",
+    q: "Kan I både skifte et loft og gøre det færdigt til brug?",
+    a: "Ja. Vi kan tage nedtagning, montering af gipsloft, spartling og maling med i samme tilbud. Vi aftaler på forhånd, hvordan der skal tages højde for eventuelle installationer.",
   },
   {
     q: "Dækker I også Islev og Hendriksholm?",
@@ -76,10 +77,10 @@ export default function MalerRodovre() {
     <>
       <HreflangLinks daPath="/maler-rodovre" lang="da" />
       <Helmet>
-        <title>Maler Rødovre | Malerfirma, indvendig maling & facade</title>
+        <title>Maler i Rødovre – renovering af lofter og huse | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Rødovre til villaer og rækkehuse fra midten af 1900-tallet. Indvendig maling, renovering og facademaling. Gratis og uforpligtende tilbud."
+          content="Skal dit loft i Rødovre repareres, udskiftes eller males? Send billeder og få en pris på gipsloft, spartling, maling og de øvrige rum i huset."
         />
         <meta
           name="keywords"
@@ -88,25 +89,25 @@ export default function MalerRodovre() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-rodovre" />
 
-        <meta property="og:title" content="Maler Rødovre | Malerfirma, indvendig maling & facade" />
+        <meta property="og:title" content="Maler i Rødovre – renovering af lofter og huse | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Rødovre. Indendørs maling, facademaling og renovering. Gratis og uforpligtende tilbud."
+          content="Skal dit loft i Rødovre repareres, udskiftes eller males? Send billeder og få en pris på gipsloft, spartling, maling og de øvrige rum i huset."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-rodovre" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Rødovre | Malerfirma, indvendig maling & facade" />
+        <meta name="twitter:title" content="Maler i Rødovre – renovering af lofter og huse | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Rødovre. Gratis og uforpligtende tilbud."
+          content="Skal dit loft i Rødovre repareres, udskiftes eller males? Send billeder og få en pris på gipsloft, spartling, maling og de øvrige rum i huset."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Rødovre" }]} />
@@ -115,8 +116,7 @@ export default function MalerRodovre() {
               Maler i Rødovre
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til villaer, rækkehuse og erhverv i Rødovre —
-              facademaling, indendørs maling og renovering.
+              Vi sætter huse og lejligheder i stand i Rødovre, Islev og Hendriksholm. Du kan få hjælp til alt fra et enkelt loft til nye rum, gulve og maling i hele huset.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -134,40 +134,27 @@ export default function MalerRodovre() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-rodovre#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Rødovre
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Rødovre består primært af villakvarterer og
-              rækkehusbebyggelser tæt på København. Som maler i Rødovre
-              udfører vi ofte facademaling, træbeskyttelse og udvendig
-              vedligeholdelse, ud over almindelig indendørs maling.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Mange af boligerne i området er fra midten af 1900-tallet, hvor
-              overfladerne ofte kræver ekstra klargøring før maling for at
-              opnå et holdbart resultat.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Rødovre Kommune, herunder{" "}
-              <strong>Islev</strong>, <strong>Hendriksholm</strong> og{" "}
-              <strong>Broparken</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Renovering af loft i Rødovre"
+        prices={["ceiling", "walls", "skirting"]}
+        service="renovering"
+        action="Få en pris på dit loft"
+      >
+        <p>Har du synlige samlinger mellem gipspladerne, eller er der huller efter gamle lamper? Vi vurderer, om loftet kan repareres, eller om du har brug for et nyt gipsloft. Send et foto af hele loftet og et nærbillede af skaden.</p>
+        <p>Skriv gerne rummets mål og loftshøjde. Hvis du vil sænke loftet, skal vi også kende placeringen af vinduer, skabe og installationer. Prisen på loftsmaling alene gælder for et klargjort loft.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#gipsvaegge">Læs om nye gipslofter →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

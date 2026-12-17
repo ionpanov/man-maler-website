@@ -32,6 +32,11 @@ const surfaces = [
   ["walls", "Vægge", "Walls"],
   ["ceilings", "Lofter", "Ceilings"],
   ["wood", "Træværk", "Woodwork"],
+  ["floors", "Gulve", "Floors"],
+  ["partitions", "Skillevægge og gips", "Partitions and plasterboard"],
+  ["doors", "Døre og fodlister", "Doors and skirting boards"],
+  ["kitchen", "Køkken", "Kitchen"],
+  ["bath", "Badeværelse", "Bathroom"],
   ["other", "Andet", "Other"],
 ] as const;
 
@@ -48,6 +53,7 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const lock = useRef(false);
   const confirmation = useRef<HTMLDivElement>(null);
+  const renovating = selectedServices.includes("renovering");
   const moving = selectedServices.includes("fraflytning");
   const b2b = selectedServices.includes("b2b");
 
@@ -105,7 +111,7 @@ export default function Contact() {
         form.postalCode && "Postnummer: " + form.postalCode,
         moving && form.accessDate && "Adgang fra: " + form.accessDate,
         form.date && (moving ? "Nøgleaflevering: " : "Ønsket dato: ") + form.date,
-        selectedSurfaces.length && "Flader: " + surfaces.filter(([id]) => selectedSurfaces.includes(id)).map(([, label]) => label).join(", "),
+        selectedSurfaces.length && "Omfang: " + surfaces.filter(([id]) => selectedSurfaces.includes(id)).map(([, label]) => label).join(", "),
       ].filter(Boolean);
       let photoUrls: string[] = [];
       if (photos.length) {
@@ -167,11 +173,11 @@ export default function Contact() {
 <>
 <Helmet>
 
-<title>Få et tilbud på malerarbejde – kontakt MAN MALER</title>
+<title>Få tilbud på renovering og malerarbejde | MAN MALER</title>
 
 <meta
 name="description"
-content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring på 71 31 64 99, eller skriv til MAN MALER for et uforpligtende tilbud."
+content="Få ét tilbud på din renovering eller maleropgave. Send dit postnummer, den ønskede dato og op til 8 billeder til MAN MALER, eller ring på 71 31 64 99."
 />
 
 <meta
@@ -185,11 +191,11 @@ content="kontakt maler, maler tilbud københavn, få tilbud maler, maler sjælla
 
 {/* OpenGraph */}
 
-<meta property="og:title" content="Få et tilbud på malerarbejde – kontakt MAN MALER" />
+<meta property="og:title" content="Få tilbud på renovering og malerarbejde | MAN MALER" />
 
 <meta
 property="og:description"
-content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring på 71 31 64 99, eller skriv til MAN MALER for et uforpligtende tilbud."
+content="Få ét tilbud på din renovering eller maleropgave. Send dit postnummer, den ønskede dato og op til 8 billeder til MAN MALER, eller ring på 71 31 64 99."
 />
 
 <meta property="og:type" content="website" />
@@ -202,11 +208,11 @@ content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring
 
 <meta name="twitter:card" content="summary_large_image" />
 
-<meta name="twitter:title" content="Få et tilbud på malerarbejde – kontakt MAN MALER" />
+<meta name="twitter:title" content="Få tilbud på renovering og malerarbejde | MAN MALER" />
 
 <meta
 name="twitter:description"
-content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring på 71 31 64 99, eller skriv til MAN MALER for et uforpligtende tilbud."
+content="Få ét tilbud på din renovering eller maleropgave. Send dit postnummer, den ønskede dato og op til 8 billeder til MAN MALER, eller ring på 71 31 64 99."
 />
 
 </Helmet>
@@ -216,10 +222,10 @@ content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring
         <div className="relative max-w-4xl mx-auto">
           <AnimatedSection>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              {lang === "da" ? "Få et tilbud på malerarbejde" : t("contact.title")}
+              {lang === "da" ? "Få tilbud på renovering og malerarbejde" : t("contact.title")}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              {lang === "da" ? "Skriv kort, hvad du gerne vil have malet, og hvornår det skal være klar. Du kan vedhæfte op til 8 billeder. Vi svarer typisk inden for 24 timer." : t("contact.subtitle")}
+              {lang === "da" ? "Beskriv kort, hvad der skal laves i hvert rum, og hvornår det skal være færdigt. Du kan vedhæfte op til 8 billeder. Vi svarer typisk inden for 24 timer." : t("contact.subtitle")}
             </p>
           </AnimatedSection>
         </div>
@@ -286,7 +292,7 @@ content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring
                     {choices(services, selectedServices, setSelectedServices)}
                   </fieldset>
                   <fieldset className="min-w-0 space-y-3">
-                    <legend className="text-sm font-medium">{en ? "Where and when? (optional)" : "Hvor og hvornår skal vi male? (valgfrit)"}</legend>
+                    <legend className="text-sm font-medium">{en ? "Where and when? (optional)" : "Hvor og hvornår? (valgfrit)"}</legend>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-3">
                       <label className="text-sm min-w-0">
                         {en ? "Postcode" : "Postnummer"}
@@ -311,7 +317,7 @@ content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring
                     </div>
                   </fieldset>
                   <fieldset>
-                    <legend className="text-sm font-medium mb-2">{en ? "Surfaces (optional)" : "Flader (valgfrit)"}</legend>
+                    <legend className="text-sm font-medium mb-2">{en ? "What does the job include? (optional)" : "Hvad omfatter opgaven? (valgfrit)"}</legend>
                     {choices(surfaces, selectedSurfaces, setSelectedSurfaces)}
                   </fieldset>
                   {b2b && (
@@ -326,7 +332,9 @@ content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring
                     {t("contact.details.label")} <span className="text-destructive">*</span>
                   </label>
                   <p className="text-xs text-muted-foreground mb-2">
-                    {b2b ? (en ? "Describe the assignment and expected start date." : "Beskriv opgaven og den forventede opstart.") : t("contact.details.hint")}
+                    {b2b ? (en ? "Describe the assignment and expected start date." : "Beskriv opgaven og den forventede opstart.") : renovating
+                      ? (en ? "List the rooms, what to change and what to keep. Include the floor area if known." : "Skriv, hvilke rum det gælder, hvad der skal ændres, og hvad du vil bevare. Angiv gerne gulvarealet.")
+                      : t("contact.details.hint")}
                   </p>
                   <textarea
                     id="details" name="message"
@@ -335,7 +343,9 @@ content="Send din opgave med postnummer, ønsket dato og op til 8 billeder. Ring
                     maxLength={1000}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder={b2b ? undefined : t("contact.details.placeholder")}
+                    placeholder={b2b ? undefined : renovating
+                      ? (en ? "Example: Divide the living room with a new wall and door, keep the oak floor and paint both rooms." : "Vi vil dele stuen med en gipsvæg og en dør, bevare egetræsgulvet og få malet begge rum.")
+                      : t("contact.details.placeholder")}
                     className="w-full px-4 py-3 rounded-xl border border-input bg-background text-foreground focus:ring-2 focus:ring-primary focus:outline-none transition resize-none placeholder:text-muted-foreground/60"
                   />
                 </div>

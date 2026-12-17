@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import interiorImg from "@/assets/interior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Taastrup Torv", "Nykær", "Reerslev", "Sengeløse"];
 
@@ -81,10 +82,10 @@ export default function MalerTaastrup() {
     <>
       <HreflangLinks daPath="/maler-taastrup" lang="da" />
       <Helmet>
-        <title>Maler Taastrup | Malerfirma, indvendig maling & facade</title>
+        <title>Maler i Taastrup – fraflytning og istandsættelse | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Taastrup til villaer, rækkehuse og erhverv. Indvendig maling, klargøring før boligsalg og facademaling. Gratis og uforpligtende tilbud."
+          content="Se malerpriser i Taastrup og Høje Taastrup. Få en pris på maling ved fraflytning eller istandsættelse før salg, fra små reparationer til hele rum."
         />
         <meta
           name="keywords"
@@ -93,25 +94,25 @@ export default function MalerTaastrup() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-taastrup" />
 
-        <meta property="og:title" content="Maler Taastrup | Malerfirma, indvendig maling & facade" />
+        <meta property="og:title" content="Maler i Taastrup – fraflytning og istandsættelse | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Taastrup. Indendørs maling, facademaling og renovering. Gratis og uforpligtende tilbud."
+          content="Se malerpriser i Taastrup og Høje Taastrup. Få en pris på maling ved fraflytning eller istandsættelse før salg, fra små reparationer til hele rum."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-taastrup" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Taastrup | Malerfirma, indvendig maling & facade" />
+        <meta name="twitter:title" content="Maler i Taastrup – fraflytning og istandsættelse | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Taastrup. Gratis og uforpligtende tilbud."
+          content="Se malerpriser i Taastrup og Høje Taastrup. Få en pris på maling ved fraflytning eller istandsættelse før salg, fra små reparationer til hele rum."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Taastrup" }]} />
@@ -120,8 +121,7 @@ export default function MalerTaastrup() {
               Maler i Taastrup
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til villaer, rækkehuse og erhverv i Taastrup —
-              indendørs og udendørs maling, renovering og erhvervsmaling.
+              Vi hjælper med maling og renovering i Taastrup, Høje Taastrup og Sengeløse. Skal boligen sælges eller afleveres, kan du få et tilbud på netop de rum, der skal sættes i stand.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -139,41 +139,27 @@ export default function MalerTaastrup() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-taastrup#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Taastrup
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Taastrup på Vestegnen har blandet boligbyggeri — fra ældre
-              villaer i de centrale dele af byen til nyere rækkehuse i
-              udkanten. Som maler i Taastrup tilpasser vi altid løsningen
-              efter husets alder, stand og de overflader, der skal
-              behandles.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Vi udfører også gerne maling i forbindelse med boligsalg eller
-              -køb, hvor et frisk lag maling kan gøre en stor forskel for
-              boligens fremtoning.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Høje-Taastrup Kommune, herunder{" "}
-              <strong>Sengeløse</strong>, <strong>Reerslev</strong> og{" "}
-              <strong>Nykær</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Maling ved fraflytning i Taastrup"
+        prices={["walls", "ceiling", "skirting"]}
+        service="fraflytning"
+        action="Få pris på fraflytning"
+      >
+        <p>Er der huller efter hylder eller mærker, hvor sofaen har stået? Et foto tæt på skaden og et af hele væggen gør det lettere at vurdere, om der skal repareres, spartles eller males på hele fladen.</p>
+        <p>Skal boligen sælges, kan du i stedet bede om en pris på de rum, der skal være klar til fotografen. Skriv datoen i formularen, så vi kan afklare, hvad vi kan nå.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/maling-ved-fraflytning">Forbered boligen til flyttesyn →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

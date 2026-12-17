@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import exteriorImg from "@/assets/exterior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = [
   "Roskilde by", "Viby Sjælland", "Vindinge", "Svogerslev",
@@ -88,10 +89,10 @@ export default function MalerRoskilde() {
     <>
       <HreflangLinks daPath="/maler-roskilde" lang="da" />
       <Helmet>
-        <title>Maler Roskilde | Indvendig maling & gratis tilbud</title>
+        <title>Maler i Roskilde – spartling, filt og renovering | MAN MALER</title>
         <meta
           name="description"
-          content="Få hjælp til at vælge maler i Roskilde, afklare arbejdsomfang og vurdere tilbud til indvendig maling, fraflytning og facade."
+          content="Se priser på fuldspartling og filt i Roskilde. Vi fjerner tapet, reparerer vægge og kan samle maling, gulve og døre i ét tilbud på din renovering."
         />
         <meta
           name="keywords"
@@ -100,25 +101,25 @@ export default function MalerRoskilde() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-roskilde" />
 
-        <meta property="og:title" content="Maler Roskilde | Indvendig maling & gratis tilbud" />
+        <meta property="og:title" content="Maler i Roskilde – spartling, filt og renovering | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Roskilde. Indvendig maling, facademaling, renovering og erhvervsmaling. Gratis og uforpligtende tilbud."
+          content="Se priser på fuldspartling og filt i Roskilde. Vi fjerner tapet, reparerer vægge og kan samle maling, gulve og døre i ét tilbud på din renovering."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-roskilde" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Roskilde | Indvendig maling & gratis tilbud" />
+        <meta name="twitter:title" content="Maler i Roskilde – spartling, filt og renovering | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Roskilde. Gratis og uforpligtende tilbud."
+          content="Se priser på fuldspartling og filt i Roskilde. Vi fjerner tapet, reparerer vægge og kan samle maling, gulve og døre i ét tilbud på din renovering."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Roskilde" }]} />
@@ -127,8 +128,7 @@ export default function MalerRoskilde() {
               Maler i Roskilde
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til villaer, rækkehuse og erhverv i Roskilde og omegn —
-              facademaling, indendørs maling og renovering.
+              Har du overtaget en bolig med gammelt tapet, eller skal der lægges nyt gulv? Vi maler og renoverer huse og lejligheder i Roskilde, Vindinge og Jyllinge.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -146,43 +146,27 @@ export default function MalerRoskilde() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-roskilde#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Roskilde-området
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Roskilde og omegn er kendetegnet ved mange villaer, rækkehuse og
-              fritliggende huse — ofte med større facadearealer, træværk og
-              haver end man ser i lejlighedsbyggeri. Som maler i Roskilde
-              møder vi derfor ofte opgaver med facademaling, træbeskyttelse og
-              udvendig vedligeholdelse, ud over almindelig indendørs maling.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Mange af husene i og omkring Roskilde er ældre ejendomme, hvor
-              overfladerne kræver grundig klargøring før maling — afrensning,
-              reparation af puds eller træværk, og korrekt grundbehandling, så
-              resultatet holder i mange år.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker <strong>Roskilde by</strong> samt de omkringliggende
-              områder som <strong>Viby Sjælland</strong>,{" "}
-              <strong>Vindinge</strong>, <strong>Svogerslev</strong> og{" "}
-              <strong>Jyllinge</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Fra savsmuldstapet til glatte vægge i Roskilde"
+        prices={["wallpaper", "filling", "felt"]}
+        service="renovering"
+        action="Få pris på dine vægge"
+      >
+        <p>Send et billede af tapetet i sidelys og af eventuelle løse kanter. Så kan vi bedre vurdere nedtagning og forarbejde. Først når tapetet er fjernet, kan vi se præcist, hvordan pudsen har det.</p>
+        <p>Prisen på fuldspartling og filt afhænger af vægarealet. Kender du kun gulvarealet, må du gerne sende en plantegning med loftshøjden. Vi kan også tage nye gulve og lister med i renoveringen.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/priser#spartling-og-filt">Se et priseksempel for 20 m² væg →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

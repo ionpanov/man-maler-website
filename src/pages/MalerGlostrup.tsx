@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import exteriorImg from "@/assets/exterior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Glostrup by", "Hvissinge", "Ejby", "Stadion-området"];
 
@@ -76,10 +77,10 @@ export default function MalerGlostrup() {
     <>
       <HreflangLinks daPath="/maler-glostrup" lang="da" />
       <Helmet>
-        <title>Maler Glostrup | Malerfirma, rækkehuse & sundhedssektor</title>
+        <title>Maler i Glostrup – renovering og gulve | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Glostrup til rækkehuse, andelsboliger og sundhedssektoren. Indvendig maling, facademaling og hygiejnevenlige overflader. Gratis tilbud."
+          content="Renovering af rækkehus i Glostrup, Hvissinge og Ejby. Få et skriftligt tilbud på gulvlægning, tilpasning af døre, nye fodlister og maling."
         />
         <meta
           name="keywords"
@@ -88,25 +89,25 @@ export default function MalerGlostrup() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-glostrup" />
 
-        <meta property="og:title" content="Maler Glostrup | Malerfirma, rækkehuse & sundhedssektor" />
+        <meta property="og:title" content="Maler i Glostrup – renovering og gulve | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Glostrup. Facademaling, indendørs maling og renovering. Gratis og uforpligtende tilbud."
+          content="Renovering af rækkehus i Glostrup, Hvissinge og Ejby. Få et skriftligt tilbud på gulvlægning, tilpasning af døre, nye fodlister og maling."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-glostrup" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Glostrup | Malerfirma, rækkehuse & sundhedssektor" />
+        <meta name="twitter:title" content="Maler i Glostrup – renovering og gulve | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Glostrup. Gratis og uforpligtende tilbud."
+          content="Renovering af rækkehus i Glostrup, Hvissinge og Ejby. Få et skriftligt tilbud på gulvlægning, tilpasning af døre, nye fodlister og maling."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Glostrup" }]} />
@@ -115,8 +116,7 @@ export default function MalerGlostrup() {
               Maler i Glostrup
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til villaer, rækkehuse og erhverv i Glostrup —
-              facademaling, indendørs maling og renovering.
+              Vi maler og renoverer rækkehuse, villaer og erhvervslokaler i Glostrup, Hvissinge og Ejby. Vi kan samle gulvarbejde, døre og de sidste detaljer i ét tilbud.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -134,38 +134,27 @@ export default function MalerGlostrup() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-glostrup#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Glostrup
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Glostrup er en pendlerby tæt på København med mange rækkehuse
-              og villaer. Som maler i Glostrup udfører vi ofte facademaling,
-              vinduesmaling og indendørs renovering for boligejere i
-              kommunen.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Vi lægger altid vægt på grundig forberedelse af overfladerne
-              før maling, så resultatet holder i mange år.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Glostrup Kommune, herunder{" "}
-              <strong>Hvissinge</strong> og <strong>Ejby</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Gulvlægning ved renovering af rækkehus i Glostrup"
+        prices={["skirting", "door", "walls"]}
+        service="renovering"
+        action="Få tilbud på dit gulv"
+      >
+        <p>Skal der lægges samme gulv i flere rum, er højden ved dørtrin og trappe vigtig. Vis os overgangen mellem rummene og skriv, om gulvet skal lægges oven på det gamle, eller om det gamle skal væk.</p>
+        <p>Vi gennemgår undergulvet og afklarer, om døre skal tilpasses, eller der skal nye fodlister til. Skriv også, om eksisterende lister blot skal males.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#gulve">Se mulighederne for gulve og døre →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

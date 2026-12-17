@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import renovationImg from "@/assets/renovation.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = [
   "Ballerup by", "Skovlunde", "Måløv", "Smørum", "Tapeten", "Egebjerg",
@@ -82,10 +83,10 @@ export default function MalerBallerup() {
     <>
       <HreflangLinks daPath="/maler-ballerup" lang="da" />
       <Helmet>
-        <title>Maler Ballerup | Malerfirma, kontorer & erhverv</title>
+        <title>Maler i Ballerup – flytning og renovering | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Ballerup til kontorvirksomheder, villaer og rækkehuse. Indvendig maling med brandfarver, facademaling og erhvervsmaling. Gratis tilbud."
+          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
         />
         <meta
           name="keywords"
@@ -94,25 +95,25 @@ export default function MalerBallerup() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-ballerup" />
 
-        <meta property="og:title" content="Maler Ballerup | Malerfirma, kontorer & erhverv" />
+        <meta property="og:title" content="Maler i Ballerup – flytning og renovering | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Ballerup. Indendørs maling, facademaling, renovering og erhvervsmaling. Gratis og uforpligtende tilbud."
+          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-ballerup" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Ballerup | Malerfirma, kontorer & erhverv" />
+        <meta name="twitter:title" content="Maler i Ballerup – flytning og renovering | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Ballerup. Gratis og uforpligtende tilbud."
+          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Ballerup" }]} />
@@ -121,9 +122,7 @@ export default function MalerBallerup() {
               Maler i Ballerup
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til villaer, rækkehuse, lejligheder og erhverv i
-              Ballerup Kommune — indendørs og udendørs maling, renovering og
-              erhvervsmaling.
+              Vi maler og renoverer lejligheder, huse og kontorer i Ballerup, Måløv og Skovlunde. Skal lokalerne afleveres, kan du sende os kravene sammen med datoerne.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -141,43 +140,27 @@ export default function MalerBallerup() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-ballerup#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma til Ballerup og omegn
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Ballerup i den vestlige del af Storkøbenhavn har en bred vifte
-              af boligtyper — fra villakvarterer og rækkehuse til nyere
-              etageejendomme og erhvervsområder. Som maler i Ballerup møder vi
-              derfor både opgaver med facademaling af villaer og indendørs
-              maling i lejligheder.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Uanset om du har brug for en enkelt renoveret stue, en hel
-              facade malet, eller en løbende aftale om vedligeholdelse af
-              erhvervslokaler, tilpasser vi løsningen efter opgaven og giver
-              altid et gratis og uforpligtende tilbud, før arbejdet går i
-              gang.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker <strong>Ballerup by</strong> samt de omkringliggende
-              områder som <strong>Skovlunde</strong>, <strong>Måløv</strong>{" "}
-              og <strong>Smørum</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Istandsættelse af lejlighed ved fraflytning i Ballerup"
+        prices={["walls", "ceiling", "door"]}
+        service="fraflytning"
+        action="Få pris på istandsættelse"
+      >
+        <p>Skal lejligheden både males og have ordnet gulvene? Send udlejers skriftlige krav eller skriv de relevante punkter i formularen. Så kan vi skelne mellem det, der kræves ved aflevering, og det, du selv ønsker at få lavet.</p>
+        <p>Oplys, hvornår boligen er tom, og hvornår nøglerne skal afleveres. Er der skader på døre eller karme, så tag billeder af dem, så vi kan vurdere reparation og maling hver for sig.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/maling-ved-fraflytning#istandsaettelse">Hvad koster istandsættelsen? →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

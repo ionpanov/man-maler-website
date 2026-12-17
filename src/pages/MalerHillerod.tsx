@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import interiorImg from "@/assets/interior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Hillerød Bymidte", "Ålholm", "Sophienborg", "Favrholm"];
 
@@ -51,7 +52,7 @@ const FAQS = [
   },
   {
     q: "Kan I hjælpe med renovering af en ældre villa?",
-    a: "Ja, vi udfører gerne renovering af ældre villaer i Hillerød — spartling, reparation af overflader og korrekt grundbehandling før maling.",
+    a: "Ja. Vi kan kombinere nye gulve, skillevægge og døre med istandsættelse af lofter og vægge. Vis os gerne de oprindelige detaljer, der skal bevares.",
   },
   {
     q: "Dækker I også Ålholm og Favrholm?",
@@ -76,10 +77,10 @@ export default function MalerHillerod() {
     <>
       <HreflangLinks daPath="/maler-hillerod" lang="da" />
       <Helmet>
-        <title>Maler Hillerød | Malerfirma, nybyggeri & villaer</title>
+        <title>Maler i Hillerød – indvendig renovering af hus | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Hillerød til nybyggeri i Favrholm og ældre villaer. Indvendig maling, nypudset facade og renovering. Gratis tilbud."
+          content="Skal du sætte en villa i Hillerød i stand? Vi kan bevare ældre træværk, tilpasse døre og lægge gulv. Få ét tilbud på renovering og malerarbejde."
         />
         <meta
           name="keywords"
@@ -88,25 +89,25 @@ export default function MalerHillerod() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-hillerod" />
 
-        <meta property="og:title" content="Maler Hillerød | Malerfirma, nybyggeri & villaer" />
+        <meta property="og:title" content="Maler i Hillerød – indvendig renovering af hus | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Hillerød. Indendørs maling, facademaling og renovering. Gratis og uforpligtende tilbud."
+          content="Skal du sætte en villa i Hillerød i stand? Vi kan bevare ældre træværk, tilpasse døre og lægge gulv. Få ét tilbud på renovering og malerarbejde."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-hillerod" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Hillerød | Malerfirma, nybyggeri & villaer" />
+        <meta name="twitter:title" content="Maler i Hillerød – indvendig renovering af hus | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Hillerød. Gratis og uforpligtende tilbud."
+          content="Skal du sætte en villa i Hillerød i stand? Vi kan bevare ældre træværk, tilpasse døre og lægge gulv. Få ét tilbud på renovering og malerarbejde."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Hillerød" }]} />
@@ -115,8 +116,7 @@ export default function MalerHillerod() {
               Maler i Hillerød
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til villaer og nyere boliger i Hillerød —
-              indendørs og udendørs maling, renovering og erhvervsmaling.
+              Vi maler og renoverer boliger i Hillerød, Ålholm og Favrholm. Vil du bevare nogle af husets oprindelige detaljer, kan du vise os dem på billeder.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -134,39 +134,27 @@ export default function MalerHillerod() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-hillerod#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Hillerød
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Hillerød i Nordsjælland har en blanding af ældre villaer og
-              nyere boligområder som Favrholm og Sophienborg. Som maler i
-              Hillerød tilpasser vi altid løsningen efter boligens alder,
-              stand og de overflader, der skal behandles.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Vi udfører både malerarbejde til private boliger og
-              erhvervsejendomme i og omkring Hillerød.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Hillerød Kommune, herunder{" "}
-              <strong>Ålholm</strong>, <strong>Sophienborg</strong> og{" "}
-              <strong>Favrholm</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Indvendig renovering af hus i Hillerød"
+        prices={["walls", "door", "skirting"]}
+        service="renovering"
+        action="Få tilbud på renovering"
+      >
+        <p>Gamle fyldningsdøre, karme og fodlister kan være værd at beholde. Vi ser på, hvilke dele der kan sættes i stand, og hvilke der skal skiftes, når gulvet eller ruminddelingen ændres.</p>
+        <p>Har du en villa i flere plan, kan vi aftale en rækkefølge, hvor trappe og gang stadig er tilgængelige. Skriv gerne, om huset er tomt, eller om du bor der under arbejdet.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#gulve">Læs om gulve, døre og lister →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">

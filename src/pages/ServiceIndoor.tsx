@@ -9,18 +9,19 @@ const data: ServicePageData = {
   path: "/ydelser/indendoers-maling",
   name: "Indvendig maling",
   serviceType: "Indvendig maling og malerarbejde",
-  title: "Indvendig maling af vægge, lofter og træværk – MAN MALER",
-  description: "Få malet vægge, lofter, døre og paneler. Se, hvornår der er brug for spartling, og send billeder af dine rum til MAN MALER for et tilbud.",
+  title: "Indendørs malerarbejde i hus og lejlighed | MAN MALER",
+  description: "Få tilbud på indvendig maling af hus eller lejlighed. Se priser på vægge, lofter, spartling og filt. Send billeder og fortæl, hvornår du får nøglerne.",
   keywords:
     "indvendig maling, indendørs maling, maler vægge og lofter, maling af lejlighed, malerfirma københavn, maler pris, fraflytningsmaling, spartling",
   h1: "Indvendig maling af vægge, lofter og træværk",
-  lead: "Måske er væggene i god stand, og du ønsker bare en anden farve. Måske er der mærker efter hylder og ujævnheder under tapetet. Vi tager udgangspunkt i det rum, du har, og det resultat, du ønsker.",
-  quote: { text: "Beskriv dit rum", to: "/kontakt" },
+  lead: "Skal du have malet et enkelt værelse eller hele boligen? Vi udfører indendørs malerarbejde i København og på Sjælland. Send billeder af rummene, så vi kan give dig en pris på de flader, du vil have malet.",
+  quote: { text: "Få tilbud på indvendig maling", to: "/kontakt?opgave=indvendig" },
   more: [
     { to: "/priser", label: "Priser på indvendig maling" },
     { to: "/ydelser/indendoers-maling#lejlighed", label: "Maling af lejlighed" },
-    { to: "/ydelser/mindre-reparationer", label: "Reparation af huller" },
+    { to: "/ydelser/indendoers-maling#hus", label: "Indvendig maling af hus" },
     { to: "/ydelser/indendoers-maling#spartling-og-filt", label: "Spartling og glasfilt" },
+    { to: "/ydelser/mindre-reparationer", label: "Reparation af huller" },
   ],
   guide: [
     {
@@ -30,22 +31,30 @@ const data: ServicePageData = {
         "Har du lige fået nøglerne, eller skal der males, mens du bor i lejligheden? Vi hjælper med alt fra stuen og entréen til samtlige vægge, lofter og paneler. Du vælger rummene, og vi samler arbejdet i ét skriftligt tilbud.",
         "Fortæl os, hvornår du får nøglerne, og hvornår møblerne kommer. Skal gulvene slibes i samme periode, aftaler vi rækkefølgen, så der også er tid til paneler og den sidste gennemgang.",
         "To lejligheder på 70 m² kan have vidt forskellige vægarealer. Små rum, høje lofter og mange døre ændrer omfanget. Send en plantegning og loftshøjden, så vi kan skelne mellem vægge, lofter og træværk.",
-        "Vil du bevare farven på døre og paneler eller male dem sammen med væggene? Tag gerne et billede fra et hjørne, hvor vi kan se overgangen mellem loft, væg og træværk. Så kan vi aftale, hvad der skal med.",
       ],
       to: "/ydelser/maling-ved-fraflytning",
       link: "Se maling ved fraflytning",
     },
     {
+      id: "hus",
+      title: "Hvad koster det at male et hus indvendigt?",
+      paragraphs: [
+        "Skal vi male både stuer og værelser, men kun loftet i køkkenet? Markér rummene på en plantegning. Ved maling af et hus indvendigt regner vi vægge, lofter og træværk hver for sig, så du kan se, hvad det koster at tage døre og paneler med.",
+        "Har du loft til kip eller en trappe med høje vægge, så send et billede, der viser højden og pladsen på gulvet. Hvis I bor i huset under arbejdet, kan vi aftale, hvilke rum vi tager først.",
+      ],
+      to: "/kontakt?opgave=indvendig",
+      link: "Få et tilbud på maling af huset",
+    },
+    {
       id: "spartling-og-filt",
-      title: "Spartling af vægge og opsætning af glasfilt",
+      title: "Fuldspartling og filt på vægge",
       paragraphs: [
         "Små huller efter skruer kan ofte repareres enkeltvis. Hvis hele væggen er ujævn, vurderer vi, om det giver bedre mening at spartle den fra hjørne til hjørne.",
-        "Vi vurderer først, om underlaget er fast og jævnt nok. Når vi sætter filt op, arbejder vi på hele vægflader. En lille lap midt på en væg kan give en synlig overgang, især når lyset falder ind fra siden.",
-        "To lag spartel på vægge starter vejledende ved 85 kr. pr. m². Opsætning af glasfilt starter ved 75 kr. pr. m². Begge priser er inkl. moms og gælder hver sin behandling. Bed om en samlet pris, hvis væggen også skal klargøres og males.",
-        "Vis os gerne en samling, et hjørne og hele væggen. Vi aftaler, om nedtagning skal med, og hvad der skal afklares, hvis væggen bag tapetet viser sig at kræve mere arbejde.",
+        "Ved fuldspartling behandler vi hele væggen. Vi sætter også glasfilt op på hele vægflader for at undgå synlige samlinger omkring en reparation.",
+        "Send et billede af hele væggen og et nærbillede af overfladen. Skriv, om du selv vil male, eller om du ønsker væggen færdigmalet. Så kan vi skelne mellem slibning, grunding, filt og maling i tilbuddet.",
       ],
-      to: "/ydelser/renovering#nedtagning-af-tapet",
-      link: "Læs om nedtagning af tapet",
+      to: "/priser#spartling-og-filt",
+      link: "Se priser på spartling og filt pr. m²",
     },
     {
       title: "Fra mørk væg til en lysere farve",
@@ -140,7 +149,7 @@ const data: ServicePageData = {
     ],
   },
   price: {
-    heading: "Priser på indvendig maling og hvad der påvirker dem",
+    heading: "Priser på indendørs malerarbejde",
     paragraphs: [
       "Her kan du se vores priser på de mest almindelige opgaver. Vi regner dem i danske kroner inkl. 25 % moms. De er vejledende, fordi forarbejdet og detaljerne ofte fylder mere end selve malingen, så to rum af samme størrelse kan have forskellig pris.",
       "Disse forhold har størst betydning for prisen:",
@@ -159,7 +168,7 @@ const data: ServicePageData = {
     closing: (
       <>
         Derfor giver vi et skriftligt tilbud, hvor omfanget er beskrevet, i stedet for et løst prisoverslag.
-        Du kan sende billeder og mål via <Link to="/kontakt" className="text-primary hover:underline">kontaktformularen</Link>,
+        Du kan sende billeder og mål via <Link to="/kontakt?opgave=indvendig" className="text-primary hover:underline">kontaktformularen</Link>
         og få svar inden for 24 timer.
       </>
     ),

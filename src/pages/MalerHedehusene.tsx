@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import exteriorImg from "@/assets/exterior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Hedehusene by", "Baldersbrønde", "Fløng", "Reerslev"];
 
@@ -85,10 +86,10 @@ export default function MalerHedehusene() {
     <>
       <HreflangLinks daPath="/maler-hedehusene" lang="da" />
       <Helmet>
-        <title>Maler i Hedehusene – få et lokalt tilbud fra MAN MALER</title>
+        <title>Maler i Hedehusene – gipsvægge og renovering | MAN MALER</title>
         <meta
           name="description"
-          content="MAN MALER holder til i Hedehusene. Få hjælp til maling af hus, lejlighed eller facade i Hedehusene, Fløng og Reerslev. Send billeder af din opgave."
+          content="MAN MALER holder til i Hedehusene. Få ét tilbud på en skillevæg med dør, nye gulve eller en komplet renovering i Hedehusene, Fløng og Reerslev."
         />
         <meta
           name="keywords"
@@ -97,20 +98,20 @@ export default function MalerHedehusene() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-hedehusene" />
 
-        <meta property="og:title" content="Maler i Hedehusene – få et lokalt tilbud fra MAN MALER" />
+        <meta property="og:title" content="Maler i Hedehusene – gipsvægge og renovering | MAN MALER" />
         <meta
           property="og:description"
-          content="MAN MALER holder til i Hedehusene. Få hjælp til maling af hus, lejlighed eller facade i Hedehusene, Fløng og Reerslev. Send billeder af din opgave."
+          content="MAN MALER holder til i Hedehusene. Få ét tilbud på en skillevæg med dør, nye gulve eller en komplet renovering i Hedehusene, Fløng og Reerslev."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-hedehusene" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler i Hedehusene – få et lokalt tilbud fra MAN MALER" />
+        <meta name="twitter:title" content="Maler i Hedehusene – gipsvægge og renovering | MAN MALER" />
         <meta
           name="twitter:description"
-          content="MAN MALER holder til i Hedehusene. Få hjælp til maling af hus, lejlighed eller facade i Hedehusene, Fløng og Reerslev. Send billeder af din opgave."
+          content="MAN MALER holder til i Hedehusene. Få ét tilbud på en skillevæg med dør, nye gulve eller en komplet renovering i Hedehusene, Fløng og Reerslev."
         />
       </Helmet>
 
@@ -142,39 +143,27 @@ export default function MalerHedehusene() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få en pris i Hedehusene
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-hedehusene#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Hedehusene
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Hedehusene tæt på Roskilde har overvejende villakvarterer. Som
-              maler i Hedehusene udfører vi ofte facademaling, træbeskyttelse
-              og udvendig vedligeholdelse, ud over almindelig indendørs
-              maling.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Byens nærhed til Roskilde betyder, at vi hurtigt kan rykke ud
-              til opgaver i både Hedehusene og de omkringliggende områder.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker Hedehusene og omegn, herunder{" "}
-              <strong>Baldersbrønde</strong>, <strong>Fløng</strong> og{" "}
-              <strong>Reerslev</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Ny skillevæg med dør i Hedehusene"
+        prices={["finish", "skirting", "door"]}
+        service="renovering"
+        action="Få pris på en skillevæg"
+      >
+        <p>Skal der være plads til et kontor eller et ekstra børneværelse? Markér gerne på en plantegning, hvor skillevæggen skal stå, og hvilken vej døren skal åbne. Angiv også længde og loftshøjde.</p>
+        <p>Vi kan bygge væggen i gips og montere karm, dør og fodlister. Fortæl, om du ønsker den afleveret klar til maling eller færdigmalet på begge sider.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#gipsvaegge">Se, hvad der indgår i en ny gipsvæg →</Link>
+      </LocalQuote>
 
       <section className="py-14 px-6 bg-warm-surface">
         <div className="max-w-5xl mx-auto">

@@ -10,8 +10,8 @@ const data: ServicePageData = {
   path: "/ydelser/erhvervsmaling",
   name: "Erhvervsmaling",
   serviceType: "Erhvervsmaling og malerarbejde til virksomheder",
-  title: "Erhvervsmaling i København til kontor og butik – MAN MALER",
-  description: "Få malet kontor, butik eller fællesarealer i København. Vi aftaler adgang, etaper og arbejdstider med jer og giver et skriftligt tilbud.",
+  title: "Maling af kontor og butik i København | MAN MALER",
+  description: "Få et tilbud på erhvervsmaling i København og på Sjælland. Vi planlægger maling af kontorer, mødelokaler og butikker i etaper eller efter lukketid.",
   keywords:
     "erhvervsmaling, maler kontor, butiksmaling, maling af lager, malerfirma erhverv, ejendomsvedligeholdelse, maler institution, malerarbejde virksomhed",
   h1: "Erhvervsmaling i København og på Sjælland",
@@ -24,10 +24,14 @@ const data: ServicePageData = {
   ],
   guide: [
     {
-      title: "Kontorer og mødelokaler",
+      id: "kontor",
+      title: "Maling af kontor og mødelokaler efter arbejdstid",
       paragraphs: [
-        "En plantegning og en liste over de rum, der kan frigives først, gør det lettere at planlægge. Vi aftaler, hvem der flytter inventar, og hvordan arbejdspladserne beskyttes.",
+        "Kan I undvære ét mødelokale ad gangen, eller skal hele kontoret males i en weekend? Send en plantegning, jeres åbningstider og den dato, hvor medarbejderne skal kunne bruge lokalerne igen.",
+        "Vi aftaler, hvem der flytter skriveborde og skærme, og hvilke vægge der skal have en særlig farve. Har I glaspartier eller faste reoler, hjælper et billede os med at vurdere, hvor meget der skal males.",
       ],
+      to: "/kontakt?opgave=erhverv",
+      link: "Få en pris på maling af jeres kontor",
     },
     {
       title: "Butikker og fællesarealer",
@@ -163,7 +167,7 @@ const data: ServicePageData = {
     ],
   },
   price: {
-    heading: "Hvad påvirker prisen på erhvervsmaling?",
+    heading: "Hvad koster det at få malet et kontor eller en butik?",
     paragraphs: [
       "Prisen på erhvervsmaling afhænger af mere end kvadratmeterne. Planlægning omkring driften og kravene til materialer fylder ofte mere end selve malingen.",
       "Disse forhold har størst betydning for prisen:",

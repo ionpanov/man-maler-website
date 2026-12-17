@@ -44,8 +44,8 @@ export const SERVICE_PAGES = [
     name: "Renovering",
     nameEn: "Renovation",
     path: "/ydelser/renovering",
-    blurb: "Istandsættelse af overflader, fugt- og skimmelskader, lofter og komplet maling.",
-    blurbEn: "Refurbishing surfaces, moisture and mould damage, ceilings and complete repainting.",
+    blurb: "Renovering af hus og lejlighed med skillevægge, lofter, gulve, døre og malerarbejde.",
+    blurbEn: "Home renovations including partitions, ceilings, floors, doors and painting.",
   },
   {
     name: "Erhvervsmaling",

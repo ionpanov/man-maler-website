@@ -29,11 +29,11 @@ export default function Services() {
     <>
 <Helmet>
 
-<title>Malerydelser til private og erhverv – MAN MALER</title>
+<title>Renovering og malerarbejde i København | MAN MALER</title>
 
 <meta
 name="description"
-content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og maling ved fraflytning. Se tidligere opgaver og få en pris fra MAN MALER."
+content="Se vores ydelser inden for renovering og maling. Få ét tilbud på nye rum, gulve, køkken, bad og malerarbejde i din lejlighed eller dit hus på Sjælland."
 />
 
 <meta
@@ -47,11 +47,11 @@ content="maler ydelser, indendørs maling, udendørs maling, facademaling, erhve
 
 {/* OpenGraph */}
 
-<meta property="og:title" content="Malerydelser til private og erhverv – MAN MALER" />
+<meta property="og:title" content="Renovering og malerarbejde i København | MAN MALER" />
 
 <meta
 property="og:description"
-content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og maling ved fraflytning. Se tidligere opgaver og få en pris fra MAN MALER."
+content="Se vores ydelser inden for renovering og maling. Få ét tilbud på nye rum, gulve, køkken, bad og malerarbejde i din lejlighed eller dit hus på Sjælland."
 />
 
 <meta property="og:type" content="website" />
@@ -64,11 +64,11 @@ content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og
 
 <meta name="twitter:card" content="summary_large_image" />
 
-<meta name="twitter:title" content="Malerydelser til private og erhverv – MAN MALER" />
+<meta name="twitter:title" content="Renovering og malerarbejde i København | MAN MALER" />
 
 <meta
 name="twitter:description"
-content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og maling ved fraflytning. Se tidligere opgaver og få en pris fra MAN MALER."
+content="Se vores ydelser inden for renovering og maling. Få ét tilbud på nye rum, gulve, køkken, bad og malerarbejde i din lejlighed eller dit hus på Sjælland."
 />
 
 </Helmet>
@@ -79,10 +79,10 @@ content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og
         <div className="relative max-w-4xl mx-auto">
           <AnimatedSection>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              {lang === "da" ? "Hvilken maleropgave skal du have løst?" : t("services.extended.hero.title")}
+              {lang === "da" ? "Renovering og malerarbejde for private og erhverv" : t("services.extended.hero.title")}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              {lang === "da" ? "Her kan du finde den opgave, der ligner din. Er du i tvivl om, hvilken behandling væggen har brug for, kan du starte med at sende os et billede." : t("services.extended.hero.subtitle")}
+              {lang === "da" ? "Skal du ændre ruminddelingen, have et nyt køkken eller male før indflytning? Vælg en ydelse, eller send en liste med de opgaver, du vil have samlet i ét tilbud." : t("services.extended.hero.subtitle")}
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
               {[1, 2, 3].map((i) => (
@@ -193,8 +193,9 @@ content="Vælg mellem indvendig maling, facademaling, spartling, reparationer og
             </div>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-1 mt-5 ">
-              <Link to="/kontakt" className="py-2 font-medium text-primary hover:underline">Få hjælp til at vælge →</Link>
-              <Link to="/priser" className="py-2 font-medium text-primary hover:underline">Se vores priser →</Link>
+              <Link to="/ydelser/renovering" className="py-2 font-medium text-primary hover:underline">Se, hvad vi kan renovere →</Link>
+              <Link to="/kontakt?opgave=renovering" className="py-2 font-medium text-primary hover:underline">Få ét samlet tilbud →</Link>
+              <Link to="/priser" className="py-2 font-medium text-primary hover:underline">Se malerpriser →</Link>
             </div>
         </div>
       </section>

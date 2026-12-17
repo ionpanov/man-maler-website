@@ -24,12 +24,12 @@ const data: ServicePageData = {
   name: "Maling ved fraflytning",
   serviceType: "Maling og istandsættelse af lejlighed ved fraflytning",
   title: "Maling ved fraflytning i København – tilbud fra MAN MALER",
-  description: "Skal lejligheden afleveres? Send datoen for flyttesyn, udlejers krav og billeder. Få et skriftligt tilbud på maling og reparation af huller.",
+  description: "Søger du en maler til din flyttelejlighed? Send datoen for nøgleaflevering, udlejers krav og billeder. Få et tilbud på maling og reparation af huller.",
   keywords:
     "istandsættelse ved fraflytning, maling ved fraflytning, maling af flyttelejlighed, maling af lejlighed ved fraflytning, istandsættelse af lejlighed, maler til flyttelejlighed, fraflytningsmaling, maling ved fraflytning af lejebolig",
   h1: "Maling ved fraflytning i København og på Sjælland",
   lead: "Har du fået en dato for fraflytningssynet? Send den sammen med udlejers skriftlige krav og billeder af boligen. Så kan vi gennemgå det arbejde, du ønsker udført, før nøglerne skal afleveres.",
-  quote: { text: "Send dato og billeder", to: "/kontakt?opgave=fraflytning" },
+  quote: { text: "Få en pris på fraflytningsmaling", to: "/kontakt?opgave=fraflytning" },
   more: [
     { to: "/ydelser/mindre-reparationer", label: "Reparation af huller i væggen" },
     { to: "/priser", label: "Se malerpriser" },
@@ -37,9 +37,20 @@ const data: ServicePageData = {
   ],
   guide: [
     {
-      title: "Hvad står der i udlejers krav?",
+      id: "istandsaettelse",
+      title: "Hvad koster istandsættelse af en lejlighed ved fraflytning?",
       paragraphs: [
-        "Skal kun væggene males, eller står lofter, døre og karme også på listen? Vi bruger kravene som udgangspunkt og skriver tydeligt, hvilke rum og flader tilbuddet omfatter.",
+        "En udlejer kan have bedt om nymalede vægge i et enkelt rum eller om en mere omfattende istandsættelse. Skriv, om der også skal repareres døre, ordnes gulve eller gøres rent. Vi kan tage de aftalte opgaver med i ét tilbud.",
+        "Et gulvareal på 70 m² er et godt udgangspunkt, men vi skal også kende antallet af rum, loftshøjden og skaderne på væggene. Send gerne en plantegning og billeder, så vi kan give en første vurdering.",
+      ],
+      to: "/kontakt?opgave=fraflytning",
+      link: "Få en samlet pris på istandsættelse",
+    },
+    {
+      title: "Maling af flyttelejlighed efter udlejers krav",
+      paragraphs: [
+        "Skal kun væggene males, eller står lofter, døre og karme også på listen? Send gerne et billede af det relevante afsnit i udlejers vejledning. Dæk navn, underskrift og andre personlige oplysninger til først.",
+        "Vi beskriver rum og flader i tilbuddet, så du kan sammenholde det med kravene til aflevering. Skriv også, hvis du selv har udbedret huller efter lamper eller hylder.",
       ],
     },
     {
@@ -49,10 +60,12 @@ const data: ServicePageData = {
       ],
     },
     {
-      title: "Hvornår er lejligheden tom?",
+      title: "Hvornår kan maleren komme ind i flyttelejligheden?",
       paragraphs: [
-        "Vi skal kende både den første dag, vi kan komme ind, og den sidste dag, arbejdet kan være i gang. Skriv også, hvis der er aftalt gulvslibning eller rengøring i samme periode.",
+        "Skriv, hvornår boligen er ryddet, og hvornår nøglerne skal afleveres. Hvis gulvslibning eller rengøring allerede er bestilt, så giv os datoerne. Vi tjekker, om der er tid til både arbejdet og tørring, før vi aftaler en startdato.",
       ],
+      to: "/kontakt?opgave=fraflytning",
+      link: "Send datoer og få en pris på fraflytningsmaling",
     },
   ],
   heroPoints: ["Klar til aflevering eller nye lejere", "Svar inden for 24 timer", "Gratis og uforpligtende tilbud"],
@@ -147,7 +160,7 @@ const data: ServicePageData = {
   price: {
     heading: "Hvad koster maling ved fraflytning?",
     paragraphs: [
-      "Prisen afhænger af lejlighedens størrelse, hvor mange skader der skal repareres, og om der skal fjernes tapet eller behandles nikotin. Her er de priser, der oftest indgår. Vi giver et samlet tilbud, når vi har set billeder eller været forbi.",
+      "Prisen på maling ved fraflytning afhænger af de flader, der skal afleveres nymalede. Har du en lejlighed på 60 m², fortæller det os gulvarealet. Vi skal også kende rumfordelingen, loftshøjden og væggenes stand for at kunne regne en samlet pris.",
       "Disse forhold har størst betydning for prisen:",
     ],
     priceList: [0, 1, 2, 8, 9, 12, 13, 15, 16].map((index) => PRICES[index]),

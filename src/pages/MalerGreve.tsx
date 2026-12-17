@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import interiorImg from "@/assets/interior.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Greve Strand", "Karlslunde", "Hundige", "Tune"];
 
@@ -80,10 +81,10 @@ export default function MalerGreve() {
     <>
       <HreflangLinks daPath="/maler-greve" lang="da" />
       <Helmet>
-        <title>Maler i Greve – indvendig maling og facade – MAN MALER</title>
+        <title>Maler i Greve – renovering af hus og facade | MAN MALER</title>
         <meta
           name="description"
-          content="Få malet huset i Greve, Hundige eller Karlslunde. Send billeder af rum, facade eller træværk, og få et skriftligt tilbud på det arbejde, du ønsker."
+          content="Skal huset i Greve, Karlslunde eller Hundige sættes i stand? Få et tilbud på indvendig renovering, maling af hus og facade, samlet eller i etaper."
         />
         <meta
           name="keywords"
@@ -92,20 +93,20 @@ export default function MalerGreve() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-greve" />
 
-        <meta property="og:title" content="Maler i Greve – indvendig maling og facade – MAN MALER" />
+        <meta property="og:title" content="Maler i Greve – renovering af hus og facade | MAN MALER" />
         <meta
           property="og:description"
-          content="Få malet huset i Greve, Hundige eller Karlslunde. Send billeder af rum, facade eller træværk, og få et skriftligt tilbud på det arbejde, du ønsker."
+          content="Skal huset i Greve, Karlslunde eller Hundige sættes i stand? Få et tilbud på indvendig renovering, maling af hus og facade, samlet eller i etaper."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-greve" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler i Greve – indvendig maling og facade – MAN MALER" />
+        <meta name="twitter:title" content="Maler i Greve – renovering af hus og facade | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Få malet huset i Greve, Hundige eller Karlslunde. Send billeder af rum, facade eller træværk, og få et skriftligt tilbud på det arbejde, du ønsker."
+          content="Skal huset i Greve, Karlslunde eller Hundige sættes i stand? Få et tilbud på indvendig renovering, maling af hus og facade, samlet eller i etaper."
         />
       </Helmet>
 
@@ -137,40 +138,27 @@ export default function MalerGreve() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Send din opgave i Greve
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-greve#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Greve
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Greve ved kysten syd for København har mange
-              parcelhuskvarterer. Som maler i Greve udfører vi ofte
-              facademaling, træbeskyttelse og indendørs maling for
-              boligejere i området.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Den kystnære beliggenhed betyder, at facader og træværk kan
-              have brug for ekstra beskyttelse mod vind og vejr — det tager
-              vi højde for i vores materialevalg.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Greve Kommune, herunder{" "}
-              <strong>Karlslunde</strong>, <strong>Hundige</strong> og{" "}
-              <strong>Tune</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Renovering af hus i Greve og Hundige"
+        prices={["walls", "ceiling", "skirting"]}
+        service="renovering"
+        action="Få tilbud på renovering"
+      >
+        <p>Skal stue og værelser stå færdige først, mens bryggers og entré kan vente? Skriv, hvordan I bruger rummene i dag. Vi kan dele tilbuddet op, så I kan prioritere den del af huset, I bruger mest.</p>
+        <p>Vil I også have malet facade eller udvendigt træværk, kan det stå som en særskilt del af tilbuddet. Send gerne billeder af hele facaden og af de steder, hvor malingen skaller.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#hus">Planlæg renoveringen rum for rum →</Link>
+      </LocalQuote>
 
       <section className="py-14 px-6 bg-warm-surface">
         <div className="max-w-5xl mx-auto">

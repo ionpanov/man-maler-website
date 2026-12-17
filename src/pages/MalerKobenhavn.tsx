@@ -66,7 +66,7 @@ export default function MalerKobenhavn() {
         <title>Maler i København – priser og tilbud fra MAN MALER</title>
         <meta
           name="description"
-          content="Skal du have malet i København? Se priser på vægge og lofter, og send billeder af din opgave. Du får et skriftligt tilbud fra MAN MALER."
+          content="Få en pris på maling eller renovering af din lejlighed i København. Se malerpriser inkl. moms, og få ét tilbud på gulve, gipsvægge, lofter og maling."
         />
         <meta
           name="keywords"
@@ -78,7 +78,7 @@ export default function MalerKobenhavn() {
         <meta property="og:title" content="Maler i København – priser og tilbud fra MAN MALER" />
         <meta
           property="og:description"
-          content="Skal du have malet i København? Se priser på vægge og lofter, og send billeder af din opgave. Du får et skriftligt tilbud fra MAN MALER."
+          content="Få en pris på maling eller renovering af din lejlighed i København. Se malerpriser inkl. moms, og få ét tilbud på gulve, gipsvægge, lofter og maling."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-koebenhavn" />
@@ -91,7 +91,7 @@ export default function MalerKobenhavn() {
         <meta name="twitter:title" content="Maler i København – priser og tilbud fra MAN MALER" />
         <meta
           name="twitter:description"
-          content="Skal du have malet i København? Se priser på vægge og lofter, og send billeder af din opgave. Du får et skriftligt tilbud fra MAN MALER."
+          content="Få en pris på maling eller renovering af din lejlighed i København. Se malerpriser inkl. moms, og få ét tilbud på gulve, gipsvægge, lofter og maling."
         />
       </Helmet>
 
@@ -113,7 +113,7 @@ export default function MalerKobenhavn() {
             >
               Send billeder og få et tilbud
             </Link>
-            <Link to="/maler-koebenhavn#priser" className="inline-block px-5 py-4 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            <Link to="/maler-koebenhavn#priser" className="inline-block px-5 py-4 font-semibold text-primary hover:underline">Se malerpriser i København ↓</Link>
             <div className="flex flex-wrap justify-center gap-3 sm:gap-6 text-sm text-muted-foreground mt-6">
               <div className="flex items-center gap-2">
                 <MapPin size={16} className="text-primary" />
@@ -191,6 +191,26 @@ export default function MalerKobenhavn() {
               <Link to="/ydelser/indendoers-maling#lejlighed" className="py-2 font-medium text-primary hover:underline">Maling af lejlighed →</Link>
               <Link to="/ydelser/maling-ved-fraflytning" className="py-2 font-medium text-primary hover:underline">Maling ved fraflytning →</Link>
             </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mb-4 font-display text-2xl font-semibold md:text-3xl">Renovering af lejlighed i København</h2>
+          <p className="max-w-3xl leading-relaxed text-muted-foreground">
+            Vil du dele en stue på Nørrebro, sætte en ældre lejlighed på Østerbro i stand eller skifte køkken før indflytning?
+            Vi kan samle skillevægge, døre, gulve og malerarbejde i ét tilbud. Send en plantegning, hvis du vil flytte rundt på rummene.
+            Vis os gerne, hvilke detaljer som stuk og gamle paneler du vil bevare.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to="/kontakt?opgave=renovering" className="rounded-lg bg-primary px-5 py-3 text-center font-semibold text-primary-foreground hover:bg-cta-hover">Få ét tilbud på renovering</Link>
+            <Link to="/ydelser/renovering#lejlighed" className="py-2 font-medium text-primary hover:underline">Læs om totalrenovering →</Link>
+          </div>
+          <h2 className="mb-3 mt-10 font-display text-xl font-semibold">Maling af kontor i København</h2>
+          <p className="max-w-3xl leading-relaxed text-muted-foreground">
+            Skal et mødelokale deles op, eller skal hele kontoret males? Skriv, hvilke rum der skal være i brug under arbejdet, og om møbler og IT-udstyr er flyttet.
+          </p>
+          <Link to="/ydelser/erhvervsmaling#kontor" className="mt-2 inline-block py-2 font-medium text-primary hover:underline">Planlæg arbejdet på kontoret →</Link>
         </div>
       </section>
 

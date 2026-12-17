@@ -32,8 +32,8 @@ const translations = {
     "services.home.painting.title": "Indendørs & Udendørs Maling",
 "services.home.painting.desc": "Professionel maling af vægge, lofter, facader, vinduer og træværk til både boliger og erhverv.",
 
-"services.home.renovation.title": "Renovering",
-"services.home.renovation.desc": "Renoveringsarbejde inkl. spartling, reparation af overflader, klargøring før maling samt reparation og afslibning af trægulve.",
+"services.home.renovation.title": "Renovering af bolig",
+"services.home.renovation.desc": "Vi renoverer lejligheder og huse. Få ét tilbud på nye skillevægge, gulve, døre, køkken, bad og de sidste penselstrøg.",
 
 "services.home.commercial.title": "Erhvervsmaling",
 "services.home.commercial.desc": "Professionelt malerarbejde til kontorer, butikker og erhvervslokaler med fokus på holdbare resultater.",
@@ -60,14 +60,14 @@ const translations = {
     "services.extended.category2.item5": "Hegn og stakitter",
     "services.extended.category2.item6": "Betonbehandling",
     "services.extended.category2.item7": "Rustbeskyttelse",
-    "services.extended.category3.title": "Renovering",
-    "services.extended.category3.item1": "Komplet boligrenovering",
-    "services.extended.category3.item2": "Vandskadebehandling",
-    "services.extended.category3.item3": "Skimmelbehandling",
-    "services.extended.category3.item4": "Gulvbehandling",
-    "services.extended.category3.item5": "Loftsrenovering",
-    "services.extended.category3.item6": "Vådrumsbehandling",
-    "services.extended.category3.item7": "Energirenovering",
+    "services.extended.category3.title": "Renovering af bolig",
+    "services.extended.category3.item1": "Totalrenovering af lejlighed",
+    "services.extended.category3.item2": "Indvendig renovering af hus",
+    "services.extended.category3.item3": "Skillevægge og gipslofter",
+    "services.extended.category3.item4": "Gulvlægning og gulvafslibning",
+    "services.extended.category3.item5": "Montering af døre og fodlister",
+    "services.extended.category3.item6": "Renovering af køkken og bad",
+    "services.extended.category3.item7": "Spartling, filt og maling",
     "services.extended.category4.title": "Erhverv",
     "services.extended.category4.item1": "Kontormaling",
     "services.extended.category4.item2": "Butiksmaling",
@@ -314,12 +314,12 @@ const translations = {
 
 "seo.services.exterior": "Facademaling, maling af vinduer og døre, træbeskyttelse, tagmaling, maling af hegn, betonbehandling og rustbeskyttelse.",
 
-"seo.services.renovation": "Komplet boligrenovering, behandling af vandskader, skimmelbehandling, gulvbehandling, loftsrenovering, vådrumsbehandling og energirenovering.",
+"seo.services.renovation": "Skal et stort rum blive til to? Vi kan bygge en gipsvæg, montere døren og tilpasse gulv og fodlister. Vi aftaler, om væggene også skal spartles og males.",
 
 "seo.services.commercial": "Kontormaling, butiksmaling, industriel maling, ejendomsvedligeholdelse, institutioner og større malerprojekter.",
 "seo.services.interiorTitle": "Indendørs maling",
 "seo.services.exteriorTitle": "Udendørs maling",
-"seo.services.renovationTitle": "Renovering",
+"seo.services.renovationTitle": "Renovering af hus og lejlighed",
 "seo.services.commercialTitle": "Erhvervsmaling"},
   en: {
     "nav.home": "Home",
@@ -348,8 +348,8 @@ const translations = {
 "services.home.painting.title": "Interior & Exterior Painting",
 "services.home.painting.desc": "Professional painting of walls, ceilings, facades, windows and woodwork for homes and businesses.",
 
-"services.home.renovation.title": "Renovation",
-"services.home.renovation.desc": "Renovation work including surface repair, filling, preparation before painting and repair or sanding of wooden floors.",
+"services.home.renovation.title": "Home renovation",
+"services.home.renovation.desc": "We renovate flats and houses. Get one quote for partitions, floors, doors, kitchens, bathrooms and painting.",
 
 "services.home.commercial.title": "Commercial Painting",
 "services.home.commercial.desc": "Professional painting for offices, shops and commercial spaces with durable finishes.",
@@ -377,14 +377,14 @@ const translations = {
     "services.extended.category2.item5": "Fences",
     "services.extended.category2.item6": "Concrete treatment",
     "services.extended.category2.item7": "Rust protection",
-    "services.extended.category3.title": "Renovation",
-    "services.extended.category3.item1": "Complete home renovation",
-    "services.extended.category3.item2": "Water damage treatment",
-    "services.extended.category3.item3": "Mold treatment",
-    "services.extended.category3.item4": "Floor treatment",
-    "services.extended.category3.item5": "Ceiling renovation",
-    "services.extended.category3.item6": "Wet room treatment",
-    "services.extended.category3.item7": "Energy renovation",
+    "services.extended.category3.title": "Home renovation",
+    "services.extended.category3.item1": "Full apartment renovation",
+    "services.extended.category3.item2": "House interior renovation",
+    "services.extended.category3.item3": "Partition walls and plasterboard ceilings",
+    "services.extended.category3.item4": "Floor installation and sanding",
+    "services.extended.category3.item5": "Doors and skirting boards",
+    "services.extended.category3.item6": "Kitchen and bathroom renovation",
+    "services.extended.category3.item7": "Filling, glass-fibre wall coverings and painting",
     "services.extended.category4.title": "Commercial",
     "services.extended.category4.item1": "Office painting",
     "services.extended.category4.item2": "Retail painting",
@@ -626,12 +626,12 @@ const translations = {
 
 "seo.services.exterior": "Facade painting, painting of windows and doors, wood protection, roof painting, fence painting, concrete treatment and rust protection.",
 
-"seo.services.renovation": "Complete home renovation, water damage treatment, mold treatment, floor treatment, ceiling renovation, wet room treatment and energy renovation.",
+"seo.services.renovation": "Need to turn one room into two? We can build a partition, fit a door and adapt the floors and skirting boards. Let us know if you want the walls filled and painted too.",
 
 "seo.services.commercial": "Office painting, retail painting, industrial painting, property maintenance, institutional painting and large commercial projects.",
 "seo.services.interiorTitle": "Interior Painting",
 "seo.services.exteriorTitle": "Exterior Painting",
-"seo.services.renovationTitle": "Renovation",
+"seo.services.renovationTitle": "House and flat renovation",
 "seo.services.commercialTitle": "Commercial Painting"
 },
 } as const;

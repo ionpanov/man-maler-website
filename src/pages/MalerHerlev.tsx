@@ -6,6 +6,7 @@ import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
 import commercialImg from "@/assets/commercial.webp";
 
 import Breadcrumbs from "@/components/Breadcrumbs";
+import LocalQuote from "@/components/LocalQuote";
 import NearbyAreas from "@/components/NearbyAreas";
 const AREAS = ["Herlev Bygade", "Hjortespring", "Kildegård", "Herlev Hospital-området"];
 
@@ -76,10 +77,10 @@ export default function MalerHerlev() {
     <>
       <HreflangLinks daPath="/maler-herlev" lang="da" />
       <Helmet>
-        <title>Maler Herlev | Malerfirma, butikker & erhverv</title>
+        <title>Maler i Herlev – renovering, priser og tilbud | MAN MALER</title>
         <meta
           name="description"
-          content="Maler i Herlev til butikker, kæder og boliger. Indvendig maling med brandfarver, facademaling og erhvervsmaling uden lukketid. Gratis tilbud."
+          content="Skal du renovere en lejlighed eller have malet i Herlev? Se vejledende malerpriser, og få ét tilbud på vægge, lofter, gulve, døre og lister."
         />
         <meta
           name="keywords"
@@ -88,25 +89,25 @@ export default function MalerHerlev() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-herlev" />
 
-        <meta property="og:title" content="Maler Herlev | Malerfirma, butikker & erhverv" />
+        <meta property="og:title" content="Maler i Herlev – renovering, priser og tilbud | MAN MALER" />
         <meta
           property="og:description"
-          content="Professionelt malerfirma i Herlev. Indendørs maling, facademaling og erhvervsmaling. Gratis og uforpligtende tilbud."
+          content="Skal du renovere en lejlighed eller have malet i Herlev? Se vejledende malerpriser, og få ét tilbud på vægge, lofter, gulve, døre og lister."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-herlev" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler Herlev | Malerfirma, butikker & erhverv" />
+        <meta name="twitter:title" content="Maler i Herlev – renovering, priser og tilbud | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Professionelt malerfirma i Herlev. Gratis og uforpligtende tilbud."
+          content="Skal du renovere en lejlighed eller have malet i Herlev? Se vejledende malerpriser, og få ét tilbud på vægge, lofter, gulve, døre og lister."
         />
       </Helmet>
 
       {/* HERO */}
-      <section className="relative py-28 px-6 text-center overflow-hidden">
+      <section className="relative py-16 px-6 text-center overflow-hidden">
         <div className="absolute inset-0 gradient-warm" />
         <div className="relative max-w-4xl mx-auto">
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Herlev" }]} />
@@ -115,8 +116,7 @@ export default function MalerHerlev() {
               Maler i Herlev
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Malerfirma til boliger og virksomheder i Herlev — indendørs og
-              udendørs maling, renovering og erhvervsmaling.
+              Vi maler og renoverer lejligheder, huse og butikker i Herlev, Hjortespring og Kildegård. Fortæl os, hvilke rum du vil have sat i stand, og hvornår du får nøglerne.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -134,39 +134,27 @@ export default function MalerHerlev() {
             </div>
             <Link
               to="/kontakt"
-              className="inline-block bg-primary text-primary-foreground px-10 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
+              className="inline-block bg-primary text-primary-foreground px-5 py-4 rounded-lg font-semibold text-lg hover:scale-105 hover:shadow-xl transition-all duration-300"
             >
               Få et gratis tilbud
             </Link>
+            <div className="mt-3">
+              <Link to="/maler-herlev#priser" className="inline-block py-2 font-semibold text-primary hover:underline">Se malerpriser ↓</Link>
+            </div>
           </AnimatedSection>
         </div>
       </section>
 
-      {/* INTRO / LOCAL RELEVANCE */}
-      <section className="py-20 px-6 bg-card">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedSection>
-            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med erfaring fra Herlev
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Herlev har en blanding af boligblokke, villakvarterer og store
-              erhvervsområder. Som maler i Herlev udfører vi derfor både
-              indendørs maling for private boligejere og erhvervsmaling til
-              virksomheder, kontorer og institutioner i området.
-            </p>
-            <p className="text-muted-foreground mb-4">
-              Ved erhvervsopgaver planlægger vi gerne arbejdet uden for
-              normal arbejdstid, så det ikke forstyrrer den daglige drift.
-            </p>
-            <p className="text-muted-foreground">
-              Vi dækker hele Herlev Kommune, herunder{" "}
-              <strong>Hjortespring</strong>, <strong>Kildegård</strong> og
-              området omkring <strong>Herlev Hospital</strong>.
-            </p>
-          </AnimatedSection>
-        </div>
-      </section>
+      <LocalQuote
+        heading="Renovering af lejlighed i Herlev før indflytning"
+        prices={["walls", "ceiling", "filling"]}
+        service="renovering"
+        action="Få tilbud på renovering"
+      >
+        <p>Skal gulvene skiftes, og er der gammelt tapet på væggene? Tag gerne ét billede fra døråbningen og et nærbillede af tapetet. Så kan vi se, hvor der er brug for reparation, og hvilke paneler der skal bevares.</p>
+        <p>Send adgangsdato og flyttedato sammen med dine billeder. Vi kan samle gulvlægning, nye fodlister, spartling og maling i ét tilbud og aftale rækkefølgen med dig.</p>
+        <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/renovering#lejlighed">Se mulighederne for din lejlighed →</Link>
+      </LocalQuote>
 
       {/* AREAS */}
       <section className="py-16 px-6">
