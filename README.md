@@ -112,13 +112,14 @@ Closing the dialog discards the chat. The ordinary form remains available.
 
 ### Deployment controls
 
-Production builds omit the helper by default. After approval, set the public
-build switch `VITE_QUOTE_ASSISTANT=true` only in the desired environment and
-rebuild. The contact page also checks `GET /api/quote-assistant` at runtime.
-It returns only a readiness flag and fails closed if any required setting is
-absent. It checks presence, not mail delivery or storage permissions.
+The approved production build enables the public UI switch in `.env.production`.
+The Danish contact page checks `GET /api/quote-assistant` at runtime before
+showing the helper. The endpoint returns only a readiness flag. Missing settings
+or an unavailable endpoint leave just the regular form. Configuration checks
+cannot verify actual mail delivery or storage permissions.
 
 Keep `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO` and
 `BLOB_READ_WRITE_TOKEN` in the hosting provider's server settings. Never put
 their values in version control or in variables with the `VITE_` prefix.
-Removing the public switch and rebuilding disables the helper.
+To disable the helper, set `VITE_QUOTE_ASSISTANT=false` in the build
+environment and rebuild.
