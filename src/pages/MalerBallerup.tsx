@@ -83,10 +83,10 @@ export default function MalerBallerup() {
     <>
       <HreflangLinks daPath="/maler-ballerup" lang="da" />
       <Helmet>
-        <title>Maler i Ballerup – flytning og renovering | MAN MALER</title>
+        <title>Maler i Ballerup – vægge, lofter og fraflytning | MAN MALER</title>
         <meta
           name="description"
-          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
+          content="Søger du et malerfirma i Ballerup, Måløv eller Skovlunde? Få et tilbud på maling af vægge og lofter, reparationer eller istandsættelse ved fraflytning."
         />
         <meta
           name="keywords"
@@ -95,20 +95,20 @@ export default function MalerBallerup() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-ballerup" />
 
-        <meta property="og:title" content="Maler i Ballerup – flytning og renovering | MAN MALER" />
+        <meta property="og:title" content="Maler i Ballerup – vægge, lofter og fraflytning | MAN MALER" />
         <meta
           property="og:description"
-          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
+          content="Søger du et malerfirma i Ballerup, Måløv eller Skovlunde? Få et tilbud på maling af vægge og lofter, reparationer eller istandsættelse ved fraflytning."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-ballerup" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler i Ballerup – flytning og renovering | MAN MALER" />
+        <meta name="twitter:title" content="Maler i Ballerup – vægge, lofter og fraflytning | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
+          content="Søger du et malerfirma i Ballerup, Måløv eller Skovlunde? Få et tilbud på maling af vægge og lofter, reparationer eller istandsættelse ved fraflytning."
         />
       </Helmet>
 
@@ -122,7 +122,7 @@ export default function MalerBallerup() {
               Maler i Ballerup
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Vi maler og renoverer lejligheder, huse og kontorer i Ballerup, Måløv og Skovlunde. Skal lokalerne afleveres, kan du sende os kravene sammen med datoerne.
+              Skal væggene i stuen males, eller skal hele lejligheden stå klar til flyttesyn? Vi maler og renoverer boliger og kontorer i Ballerup, Måløv og Skovlunde.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -198,17 +198,19 @@ export default function MalerBallerup() {
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-card-foreground">
-              Renovering og klargøring af overflader
+              Maling af vægge i en lejlighed i Ballerup
             </h2>
             <p className="text-muted-foreground mb-4">
-              Mange af vores opgaver i Ballerup-området starter med grundig
-              klargøring — spartling, reparation af overflader og korrekt
-              grundbehandling — inden selve malerarbejdet går i gang. Det
-              sikrer et resultat, der holder i mange år.
+              Har du fjernet en væghængt reol eller et tv-beslag? Send et billede af
+              skruehullerne og et af hele væggen. Vi vurderer, om der er brug for{" "}
+              <Link className="underline underline-offset-2" to="/ydelser/mindre-reparationer">reparation og spartling</Link> før maling.
             </p>
             <p className="text-muted-foreground mb-6">
-              Vi arbejder med både private boliger og erhvervsejendomme, og
-              planlægger altid opgaven, så den passer ind i din hverdag.
+              Du kan bede om et tilbud på væggene i ét rum og få loft, døre og
+              fodlister angivet særskilt. Skriv gerne, hvilke rum du selv kan rydde.
+            </p>
+            <p className="mb-3">
+              <Link className="font-semibold text-primary hover:underline" to="/kontakt?opgave=indvendig">Få tilbud på maling af vægge →</Link>
             </p>
             <Link
               to="/referencer"
