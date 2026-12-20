@@ -16,7 +16,7 @@ const link = "text-primary hover:underline";
 const COPY = {
   da: {
     title: "Pris på malerarbejde pr. m² og pr. time | MAN MALER",
-    description: "Se vores prisliste for malerarbejde pr. m² og pr. time inkl. moms. Sammenlign maling af vægge og lofter med spartling og filt, og få et skriftligt tilbud.",
+    description: "Se malerpriser inkl. moms for vægge, lofter, fuldspartling og filt. Se et priseksempel for en stue på 20 m², og få et skriftligt tilbud på din opgave.",
     keywords:
       "maler priser, maler pris københavn, pris på malerarbejde, maling pr. m2, maler timepris, hvad koster en maler, malerpriser sjælland, spartling pris, tapetfjernelse pris",
     crumbHome: "Forside",
@@ -198,7 +198,6 @@ function WallFinishPrices() {
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-cta-hover" to="/kontakt?opgave=renovering">Få tilbud på spartling og filt</Link>
           <Link className="py-2 font-medium text-primary hover:underline" to="/ydelser/renovering#nedtagning-af-tapet">Skal gammelt tapet fjernes først? →</Link>
-          <Link className="py-2 font-medium text-primary hover:underline" to="/maler-roskilde#priser">Maler i Roskilde – fra tapet til glatte vægge →</Link>
         </div>
       </div>
     </section>

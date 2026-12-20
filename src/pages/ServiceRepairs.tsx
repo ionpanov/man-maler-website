@@ -21,29 +21,19 @@ const data: ServicePageData = {
   path: PATH,
   name: "Mindre reparationer",
   serviceType: "Mindre reparationer og spartling i bolig",
-  title: "Små reparationer – huller i vægge og lofter | MAN MALER",
-  description: "Få en pris på reparation af huller i gipsvægge, puds og lofter. Send et foto med mål, og fortæl, om du også ønsker spartling og maling af hele fladen.",
+  title: "Reparation af huller i vægge og lofter – MAN MALER",
+  description: "Huller efter hylder, skruer eller elarbejde? Send et billede med mål og et af hele væggen. Vi vurderer reparationen og behovet for maling.",
   keywords:
     "reparation af huller i væg, spartling af huller i væg, reparation af dybe huller i væg, reparation af store huller i væg, mindre reparationer, reparation efter montering af dør, spartling af huller, småreparationer lejlighed",
   h1: "Reparation af huller i vægge og lofter",
   lead: "Et hul efter en skrue og en åbning i en gipsplade kræver forskelligt arbejde. Læg gerne en tommestok ved siden af skaden, når du tager billedet, så vi kan se størrelsen.",
-  quote: { text: "Send et billede af skaden", to: "/kontakt?opgave=renovering" },
+  quote: { text: "Send et billede af skaden", to: "/kontakt" },
   more: [
     { to: "/ydelser/renovering", label: "Renovering af overflader" },
     { to: "/ydelser/maling-ved-fraflytning", label: "Maling ved fraflytning" },
     { to: "/priser", label: "Priser på malerarbejde" },
   ],
   guide: [
-    {
-      id: "gips",
-      title: "Reparation af hul i gipsvæg eller gipsloft",
-      paragraphs: [
-        "Er der et lille hul efter en dyvel, eller mangler der et stykke af pladen? Oplys hullets bredde og højde, hvis du kender dem. Ved en skade i loftet hjælper det også at kende loftshøjden.",
-        "Skriv, om du vil have skaden udbedret og gjort klar til maling, eller om tilbuddet også skal omfatte maling af hele væggen eller loftet.",
-      ],
-      to: "/kontakt?opgave=renovering",
-      link: "Få tilbud på reparation af gips",
-    },
     {
       title: "Hvad sidder der på væggen?",
       paragraphs: [
@@ -72,7 +62,7 @@ const data: ServicePageData = {
   imageHeading: "Små skader, pænt udført",
   imageParagraphs: [
     "Mindre reparationer er ofte det, der gør forskellen på en lejlighed, der ser færdig ud, og en, der ikke gør. Det kan være skruehuller, revner eller kanter, der er blevet ujævne.",
-    "Vi vurderer, hvor meget der skal spartles, slibes og males. Farve og glans på resten af væggen har betydning for, hvor synlig overgangen bliver.",
+    "Vi spartler, sliber og maler, så reparationen forsvinder i væggen. Både små og store opgaver er velkomne.",
   ],
   summary: {
     heading: "Kort fortalt",
@@ -228,7 +218,7 @@ const data: ServicePageData = {
     },
     {
       q: "Hvordan reparerer man huller i væg?",
-      a: "Vi ser først på væggens materiale og på, hvor dybt hullet er. Et skruehul kan ofte spartles og slibes, mens et større hul i gips kan kræve et nyt stykke plade. Vi afklarer også, hvor meget der skal males bagefter.",
+      a: "Små huller fyldes med spartel, slibes jævne og males. Dybe og store huller fyldes i flere lag, så overfladen holder. Vi kan tage det for dig, så resultatet bliver jævnt og ikke kan ses.",
     },
     {
       q: "Hvad koster reparation af huller i væg?",

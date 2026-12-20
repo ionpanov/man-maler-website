@@ -63,10 +63,10 @@ export default function MalerKobenhavn() {
     <>
       <HreflangLinks daPath="/maler-koebenhavn" lang="da" />
       <Helmet>
-        <title>Maler i København – priser på maling af lejlighed | MAN MALER</title>
+        <title>Maler i København – priser og tilbud fra MAN MALER</title>
         <meta
           name="description"
-          content="Se malerpriser inkl. moms for vægge, lofter og træværk i København. Send billeder af din lejlighed, og få et tilbud på maling, reparationer eller renovering."
+          content="Få en pris på maling eller renovering af din lejlighed i København. Se malerpriser inkl. moms, og få ét tilbud på gulve, gipsvægge, lofter og maling."
         />
         <meta
           name="keywords"
@@ -75,10 +75,10 @@ export default function MalerKobenhavn() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-koebenhavn" />
 
-        <meta property="og:title" content="Maler i København – priser på maling af lejlighed | MAN MALER" />
+        <meta property="og:title" content="Maler i København – priser og tilbud fra MAN MALER" />
         <meta
           property="og:description"
-          content="Se malerpriser inkl. moms for vægge, lofter og træværk i København. Send billeder af din lejlighed, og få et tilbud på maling, reparationer eller renovering."
+          content="Få en pris på maling eller renovering af din lejlighed i København. Se malerpriser inkl. moms, og få ét tilbud på gulve, gipsvægge, lofter og maling."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-koebenhavn" />
@@ -88,10 +88,10 @@ export default function MalerKobenhavn() {
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler i København – priser på maling af lejlighed | MAN MALER" />
+        <meta name="twitter:title" content="Maler i København – priser og tilbud fra MAN MALER" />
         <meta
           name="twitter:description"
-          content="Se malerpriser inkl. moms for vægge, lofter og træværk i København. Send billeder af din lejlighed, og få et tilbud på maling, reparationer eller renovering."
+          content="Få en pris på maling eller renovering af din lejlighed i København. Se malerpriser inkl. moms, og få ét tilbud på gulve, gipsvægge, lofter og maling."
         />
       </Helmet>
 
@@ -163,18 +163,10 @@ export default function MalerKobenhavn() {
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-card-foreground">
-              Hvad koster det at få malet en lejlighed i København?
+              Maling af lejlighed i København
             </h2>
             <p className="text-muted-foreground mb-4 leading-relaxed">I denne lejlighed omfattede opgaven både vægge, lofter og træværk. Vi klargjorde og spartlede overfladerne, før vi malede. Se især overgangen mellem væg og loft og kanterne langs træværket.</p>
-            <p className="mb-4 leading-relaxed text-muted-foreground">
-              To lejligheder med samme gulvareal kan have vidt forskellige vægarealer. I en
-              lejlighed med højt til loftet og mange små rum er der ofte mere at male.
-              Skriv, om du ønsker en pris på væggene alene eller også på lofter, døre og paneler.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <Link to="/kontakt?opgave=indvendig" className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-cta-hover">Få tilbud på maling af din lejlighed</Link>
-              <Link to="/referencer" className="inline-block py-2 text-primary font-medium hover:underline">Se flere billeder af vores malerarbejde →</Link>
-            </div>
+            <Link to="/referencer" className="inline-block py-2 text-primary font-medium hover:underline">Se flere billeder af vores malerarbejde →</Link>
           </AnimatedSection>
         </div>
       </section>
@@ -183,8 +175,8 @@ export default function MalerKobenhavn() {
         <div className="max-w-5xl mx-auto">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
-              <h2 className="font-display font-semibold mb-3 text-xl">Maling af vægge og lofter i København</h2>
-              <p className="leading-relaxed text-muted-foreground">Er der revner i loftet eller huller i væggen efter hylder? Send et billede fra døråbningen og et nærbillede af skaden. Så kan vi vurdere, hvilke <Link to="/ydelser/mindre-reparationer" className="underline underline-offset-2">reparationer</Link> der skal med i tilbuddet.</p>
+              <h2 className="font-display font-semibold mb-3 text-xl">Hvad skal males i din lejlighed?</h2>
+              <p className="leading-relaxed text-muted-foreground">I en lejlighed med højt til loftet kan væggene fylde mere, end plantegningen viser. Send gerne et billede fra døråbningen, så vi kan se loft, paneler og karme. Fortæl, hvilke af dem du vil have med i tilbuddet.</p>
             </div>
             <div>
               <h2 className="font-display font-semibold mb-3 text-xl">Skal boligen afleveres på en bestemt dato?</h2>

@@ -8,8 +8,6 @@ import { Helmet } from "react-helmet-async";
 
 import { trackContact } from "@/lib/analytics";
 import PhotoUpload from "@/components/PhotoUpload";
-import QuoteAssistant from "@/components/QuoteAssistant";
-import { services, surfaces } from "@/lib/quoteOptions";
 import { upload } from "@vercel/blob/client";
 import ExploreLinks from "@/components/ExploreLinks";
 function TikTokIcon({ size = 20 }: { size?: number }) {
@@ -21,8 +19,26 @@ function TikTokIcon({ size = 20 }: { size?: number }) {
 }
 
 const EMPTY = { name: "", phone: "", email: "", message: "", postalCode: "", date: "", accessDate: "" };
-const showAssistant = import.meta.env.DEV || import.meta.env.VITE_QUOTE_ASSISTANT === "true";
 const inputClass = "block w-full min-w-0 max-w-full rounded-xl border border-input bg-background px-3 py-3 text-base text-foreground focus:ring-2 focus:ring-primary focus:outline-none";
+const services = [
+  ["indvendig", "Indvendig maling", "Interior painting"],
+  ["udvendig", "Udvendig maling", "Exterior painting"],
+  ["renovering", "Renovering og reparation", "Renovation and repairs"],
+  ["fraflytning", "Maling ved fraflytning", "Move-out painting"],
+  ["erhverv", "Erhvervsmaling", "Commercial painting"],
+  ["b2b", "Leje af malere (B2B)", "Painters for hire (B2B)"],
+] as const;
+const surfaces = [
+  ["walls", "Vægge", "Walls"],
+  ["ceilings", "Lofter", "Ceilings"],
+  ["wood", "Træværk", "Woodwork"],
+  ["floors", "Gulve", "Floors"],
+  ["partitions", "Skillevægge og gips", "Partitions and plasterboard"],
+  ["doors", "Døre og fodlister", "Doors and skirting boards"],
+  ["kitchen", "Køkken", "Kitchen"],
+  ["bath", "Badeværelse", "Bathroom"],
+  ["other", "Andet", "Other"],
+] as const;
 
 export default function Contact() {
   const { t, lang } = useI18n();
@@ -35,9 +51,6 @@ export default function Contact() {
   const [preparing, setPreparing] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [assisted, setAssisted] = useState(false);
-  const [reviewing, setReviewing] = useState(false);
-  const formStart = useRef<HTMLDivElement>(null);
   const lock = useRef(false);
   const confirmation = useRef<HTMLDivElement>(null);
   const renovating = selectedServices.includes("renovering");
@@ -54,13 +67,6 @@ export default function Contact() {
   useEffect(() => {
     if (sent) confirmation.current?.focus();
   }, [sent]);
-
-  useEffect(() => {
-    if (assisted) {
-      formStart.current?.focus({ preventScroll: true });
-      formStart.current?.scrollIntoView({ block: "start" });
-    }
-  }, [assisted, reviewing]);
 
   const choices = (
     options: ReadonlyArray<readonly [string, string, string]>,
@@ -83,25 +89,9 @@ export default function Contact() {
     </div>
   );
 
-  // The confirmation screen and the existing endpoint use exactly the same fields.
-  const details = [
-    form.postalCode && "Postnummer: " + form.postalCode,
-    moving && form.accessDate && "Adgang fra: " + form.accessDate,
-    form.date && (moving ? "Nøgleaflevering: " : "Ønsket dato: ") + form.date,
-    selectedSurfaces.length && "Omfang: " + surfaces.filter(([id]) => selectedSurfaces.includes(id)).map(([, label]) => label).join(", "),
-    form.message.trim(),
-  ].filter(Boolean);
-  const request = {
-    name: form.name.trim(),
-    email: form.email.trim(),
-    phone: form.phone.trim(),
-    message: details.join("\n"),
-    services: services.filter(([id]) => selectedServices.includes(id)).map(([, label]) => label),
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (lock.current || preparing || sent || reviewing) return;
+    if (lock.current || preparing || sent) return;
     if (![form.name, form.email, form.phone, form.message].every((v) => v.trim())) {
       toast.error(en ? "Please complete all required fields." : "Udfyld alle de obligatoriske felter.");
       return;
@@ -114,15 +104,15 @@ export default function Contact() {
       toast.error(en ? "Check the access and handover dates." : "Tjek datoerne for adgang og nøgleaflevering.");
       return;
     }
-    if (assisted) setReviewing(true);
-    else void sendRequest();
-  };
-
-  const sendRequest = async () => {
-    if (lock.current || preparing || sent || (assisted && !reviewing)) return;
     lock.current = true;
     setSending(true);
     try {
+      const details = [
+        form.postalCode && "Postnummer: " + form.postalCode,
+        moving && form.accessDate && "Adgang fra: " + form.accessDate,
+        form.date && (moving ? "Nøgleaflevering: " : "Ønsket dato: ") + form.date,
+        selectedSurfaces.length && "Omfang: " + surfaces.filter(([id]) => selectedSurfaces.includes(id)).map(([, label]) => label).join(", "),
+      ].filter(Boolean);
       let photoUrls: string[] = [];
       if (photos.length) {
         try {
@@ -147,7 +137,11 @@ export default function Contact() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...request,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          message: [...details, form.message.trim()].join("\n"),
+          services: services.filter(([id]) => selectedServices.includes(id)).map(([, label]) => label),
           photos: photoUrls,
         }),
       });
@@ -155,8 +149,6 @@ export default function Contact() {
         throw new Error("Unconfirmed submission");
       }
       setSent(true);
-      setAssisted(false);
-      setReviewing(false);
       setForm(EMPTY);
       setSelectedServices([]);
       setSelectedSurfaces([]);
@@ -277,51 +269,8 @@ content="Få ét tilbud på din renovering eller maleropgave. Send dit postnumme
   </AnimatedSection>
 ) : (
 
-            <div ref={formStart} tabIndex={-1} className="scroll-mt-24 focus:outline-none">
-              {showAssistant && !en && !assisted && !sending && !preparing && (
-                <QuoteAssistant
-                  job={{ services: selectedServices, surfaces: selectedSurfaces, postalCode: form.postalCode, date: form.date, accessDate: form.accessDate }}
-                  hasPhotos={photos.length > 0}
-                  onApply={(result) => {
-                    const message = [form.message.trim(), result.message].filter(Boolean).join("\n");
-                    if (message.length > 1000) {
-                      toast.error("Forkort beskrivelsen i formularen, så der er plads til udkastet.");
-                      return;
-                    }
-                    setForm({ ...form, postalCode: result.postalCode, date: result.date, accessDate: result.accessDate ?? form.accessDate, message });
-                    setSelectedServices(result.services);
-                    setSelectedSurfaces(result.surfaces);
-                    setAssisted(true);
-                  }}
-                />
-              )}
-              {assisted && !reviewing && (
-                <p className="mb-5 rounded-xl bg-warm-surface p-4 text-sm" role="status">
-                  {en ? "Check the draft and add your contact details. You can review it before sending."
-                    : "Dit udkast er sat ind. Tjek oplysningerne, og tilføj dine kontaktoplysninger. Du ser en oversigt, før du sender."}
-                </p>
-              )}
-              {reviewing && (
-                <section aria-labelledby="review-title" className="space-y-4 [overflow-wrap:anywhere]">
-                  <h3 id="review-title" className="font-display text-xl font-bold">{en ? "Review your request" : "Tjek din forespørgsel"}</h3>
-                  <div className="space-y-3 rounded-xl bg-warm-surface p-4 text-sm">
-                    <p className="font-semibold">{request.services.join(", ")}</p>
-                    <p className="whitespace-pre-line">{request.message}</p>
-                    <p>{request.name}<br />{request.phone}<br />{request.email}</p>
-                    {photos.length > 0 && <p>{en ? "Photos" : "Billeder"} ({photos.length}) · {photos.map((file) => file.name).join(", ")}</p>}
-                  </div>
-                  <p className="text-sm">{en ? "Only the details above and selected photos go to MAN MALER. The team confirms prices and dates separately." : "Kun oplysningerne ovenfor og de valgte billeder sendes til MAN MALER. Teamet bekræfter pris og tidspunkt særskilt."}</p>
-                  <button type="button" disabled={sending} onClick={sendRequest} className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-800 px-3 py-3.5 font-semibold text-white hover:bg-orange-900 disabled:opacity-60">
-                    {sending && <Loader2 className="animate-spin" size={18} />}
-                    {en ? "Confirm and send request" : "Bekræft og send forespørgsel"}
-                  </button>
-                  <button type="button" disabled={sending} className="w-full py-3 font-semibold underline" onClick={() => setReviewing(false)}>
-                    {en ? "Edit details" : "Ret oplysninger"}
-                  </button>
-                </section>
-              )}
-              <form onSubmit={handleSubmit} aria-busy={sending} hidden={reviewing}>
-                <fieldset disabled={sending || reviewing} className="min-w-0 space-y-6">
+              <form onSubmit={handleSubmit} aria-busy={sending}>
+                <fieldset disabled={sending} className="min-w-0 space-y-6">
                   {(["name", "email", "phone"] as const).map((field) => (
                     <label className="block text-sm font-medium" key={field}>
                       {t(field === "name" ? "contact.name" : field === "email" ? "contact.email" : "contact.phone")} *
@@ -427,11 +376,10 @@ content="Få ét tilbud på din renovering eller maleropgave. Send dit postnumme
                   className="w-full bg-primary text-primary-foreground py-3.5 rounded-xl font-semibold hover:bg-cta-hover hover:scale-[1.02] hover:shadow-lg transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {sending && <Loader2 size={18} className="animate-spin" />}
-                  {assisted ? (en ? "Review request" : "Gennemse forespørgsel") : t("contact.send")}
+                  {t("contact.send")}
                 </button>
                 </fieldset>
               </form>
-            </div>
 
 )}
 

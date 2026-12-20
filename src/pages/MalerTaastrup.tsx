@@ -82,10 +82,10 @@ export default function MalerTaastrup() {
     <>
       <HreflangLinks daPath="/maler-taastrup" lang="da" />
       <Helmet>
-        <title>Maler i Taastrup og Høje-Taastrup – fraflytning | MAN MALER</title>
+        <title>Maler i Taastrup – fraflytning og istandsættelse | MAN MALER</title>
         <meta
           name="description"
-          content="Få tilbud på maling af din lejlighed i Taastrup eller Høje-Taastrup. Send udlejers krav, datoen for nøgleaflevering og billeder af eventuelle skader."
+          content="Se malerpriser i Taastrup og Høje Taastrup. Få en pris på maling ved fraflytning eller istandsættelse før salg, fra små reparationer til hele rum."
         />
         <meta
           name="keywords"
@@ -94,20 +94,20 @@ export default function MalerTaastrup() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-taastrup" />
 
-        <meta property="og:title" content="Maler i Taastrup og Høje-Taastrup – fraflytning | MAN MALER" />
+        <meta property="og:title" content="Maler i Taastrup – fraflytning og istandsættelse | MAN MALER" />
         <meta
           property="og:description"
-          content="Få tilbud på maling af din lejlighed i Taastrup eller Høje-Taastrup. Send udlejers krav, datoen for nøgleaflevering og billeder af eventuelle skader."
+          content="Se malerpriser i Taastrup og Høje Taastrup. Få en pris på maling ved fraflytning eller istandsættelse før salg, fra små reparationer til hele rum."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-taastrup" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler i Taastrup og Høje-Taastrup – fraflytning | MAN MALER" />
+        <meta name="twitter:title" content="Maler i Taastrup – fraflytning og istandsættelse | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Få tilbud på maling af din lejlighed i Taastrup eller Høje-Taastrup. Send udlejers krav, datoen for nøgleaflevering og billeder af eventuelle skader."
+          content="Se malerpriser i Taastrup og Høje Taastrup. Få en pris på maling ved fraflytning eller istandsættelse før salg, fra små reparationer til hele rum."
         />
       </Helmet>
 
@@ -118,10 +118,10 @@ export default function MalerTaastrup() {
           <Breadcrumbs items={[{ name: "Forside", to: "/" }, { name: "Områder", to: "/omraader" }, { name: "Maler i Taastrup" }]} />
           <AnimatedSection>
             <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
-              Maler i Taastrup og Høje-Taastrup
+              Maler i Taastrup
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10">
-              Skal du aflevere din lejlighed eller gøre huset klar til salg? Vi maler, reparerer og sætter boliger i stand i Taastrup, Høje-Taastrup og Sengeløse.
+              Vi hjælper med maling og renovering i Taastrup, Høje Taastrup og Sengeløse. Skal boligen sælges eller afleveres, kan du få et tilbud på netop de rum, der skal sættes i stand.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground mb-10">
               <div className="flex items-center gap-2">
@@ -151,13 +151,12 @@ export default function MalerTaastrup() {
       </section>
 
       <LocalQuote
-        heading="Maling af lejlighed ved fraflytning i Taastrup"
+        heading="Maling ved fraflytning i Taastrup"
         prices={["walls", "ceiling", "skirting"]}
         service="fraflytning"
         action="Få pris på fraflytning"
       >
-        <p>Hvad kræver udlejer ved flyttesynet? Skriv, hvilke rum og flader kravet gælder, hvornår vi kan få adgang, og hvornår nøglerne skal afleveres.</p>
-        <p>Sidder der stadig rawlplugs efter hylderne? Vis os hele væggen og et nærbillede, så vi kan tage <Link className="underline underline-offset-2" to="/ydelser/mindre-reparationer">spartling af huller</Link> med i tilbuddet.</p>
+        <p>Er der huller efter hylder eller mærker, hvor sofaen har stået? Et foto tæt på skaden og et af hele væggen gør det lettere at vurdere, om der skal repareres, spartles eller males på hele fladen.</p>
         <p>Skal boligen sælges, kan du i stedet bede om en pris på de rum, der skal være klar til fotografen. Skriv datoen i formularen, så vi kan afklare, hvad vi kan nå.</p>
         <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/ydelser/maling-ved-fraflytning">Forbered boligen til flyttesyn →</Link>
       </LocalQuote>

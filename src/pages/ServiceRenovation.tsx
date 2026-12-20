@@ -12,8 +12,8 @@ const data: ServicePageData = {
   path,
   name: "Renovering",
   serviceType: "Indvendig renovering af lejligheder og huse",
-  title: "Renovering og istandsættelse i København | MAN MALER",
-  description: "Få ét tilbud på indvendig renovering af din lejlighed eller dit hus i København. Vi kan samle gipsvægge, gulve, døre, reparationer og maling i samme opgave.",
+  title: "Renovering af lejlighed og hus i København | MAN MALER",
+  description: "Skal du renovere en lejlighed eller et hus i København? Få ét tilbud på skillevægge, lofter, gulve, døre, køkken og malerarbejde. Send billeder af rummene.",
   keywords: "boligrenovering, renovering af lejlighed, indvendig renovering af hus, gipsvægge, gulvlægning",
   h1: "Renovering af lejligheder og huse i København",
   lead: "Skal stuen deles i to, køkkenet skiftes eller hele boligen sættes i stand før indflytning? Hos MAN MALER kan du få ét samlet tilbud på din renovering. Send billeder af rummene, og fortæl, hvad du vil ændre.",
@@ -61,16 +61,6 @@ const data: ServicePageData = {
       ],
       to: quote,
       link: "Beskriv dit hus og de rum, der skal renoveres",
-    },
-    {
-      id: "maling-ved-renovering",
-      title: "Maling ved renovering – hvor går grænsen for arbejdet?",
-      paragraphs: [
-        "Når en dør flyttes, kan der være huller i væggen, afbrudte fodlister og en synlig overgang til den gamle maling. Fortæl os, om du vil have åbningen lukket og gjort klar til maling, eller om hele væggen skal males bagefter.",
-        "Du kan også dele opgaven op rum for rum. Markér, hvilke rum der skal stå færdige først, og hvad du selv vil stå for. Så kan vi afgrænse tilbuddet til det, du har brug for nu.",
-      ],
-      to: "/ydelser/mindre-reparationer#gips",
-      link: "Få vurderet en skade i en eksisterende gipsvæg eller et loft",
     },
     {
       id: "gipsvaegge",

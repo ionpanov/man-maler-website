@@ -89,10 +89,10 @@ export default function MalerRoskilde() {
     <>
       <HreflangLinks daPath="/maler-roskilde" lang="da" />
       <Helmet>
-        <title>Maler i Roskilde – priser på maling og spartling | MAN MALER</title>
+        <title>Maler i Roskilde – spartling, filt og renovering | MAN MALER</title>
         <meta
           name="description"
-          content="Hvad koster en maler i Roskilde? Se priser på spartling og filt, og få et tilbud på maling af vægge og lofter med eller uden fjernelse af tapet."
+          content="Se priser på fuldspartling og filt i Roskilde. Vi fjerner tapet, reparerer vægge og kan samle maling, gulve og døre i ét tilbud på din renovering."
         />
         <meta
           name="keywords"
@@ -101,20 +101,20 @@ export default function MalerRoskilde() {
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-roskilde" />
 
-        <meta property="og:title" content="Maler i Roskilde – priser på maling og spartling | MAN MALER" />
+        <meta property="og:title" content="Maler i Roskilde – spartling, filt og renovering | MAN MALER" />
         <meta
           property="og:description"
-          content="Hvad koster en maler i Roskilde? Se priser på spartling og filt, og få et tilbud på maling af vægge og lofter med eller uden fjernelse af tapet."
+          content="Se priser på fuldspartling og filt i Roskilde. Vi fjerner tapet, reparerer vægge og kan samle maling, gulve og døre i ét tilbud på din renovering."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-roskilde" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler i Roskilde – priser på maling og spartling | MAN MALER" />
+        <meta name="twitter:title" content="Maler i Roskilde – spartling, filt og renovering | MAN MALER" />
         <meta
           name="twitter:description"
-          content="Hvad koster en maler i Roskilde? Se priser på spartling og filt, og få et tilbud på maling af vægge og lofter med eller uden fjernelse af tapet."
+          content="Se priser på fuldspartling og filt i Roskilde. Vi fjerner tapet, reparerer vægge og kan samle maling, gulve og døre i ét tilbud på din renovering."
         />
       </Helmet>
 
@@ -158,13 +158,12 @@ export default function MalerRoskilde() {
       </section>
 
       <LocalQuote
-        heading="Hvad koster en maler i Roskilde?"
+        heading="Fra savsmuldstapet til glatte vægge i Roskilde"
         prices={["wallpaper", "filling", "felt"]}
         service="renovering"
         action="Få pris på dine vægge"
       >
-        <p><strong className="text-foreground">Hvis væggen er glat.</strong> Skal den blot have en ny farve, så se <Link className="underline underline-offset-2" to="/priser#regneeksempel">priseksemplet for maling af en stue</Link>. Oplys gerne, om loftet også skal males.</p>
-        <p><strong className="text-foreground">Fra savsmuldstapet til glatte vægge.</strong> Send et billede i sidelys og af eventuelle løse kanter. Først når tapetet er fjernet, kan vi se præcist, hvor meget puds der skal repareres.</p>
+        <p>Send et billede af tapetet i sidelys og af eventuelle løse kanter. Så kan vi bedre vurdere nedtagning og forarbejde. Først når tapetet er fjernet, kan vi se præcist, hvordan pudsen har det.</p>
         <p>Prisen på fuldspartling og filt afhænger af vægarealet. Kender du kun gulvarealet, må du gerne sende en plantegning med loftshøjden. Vi kan også tage nye gulve og lister med i renoveringen.</p>
         <Link className="inline-block py-1 font-medium text-primary hover:underline" to="/priser#spartling-og-filt">Se et priseksempel for 20 m² væg →</Link>
       </LocalQuote>
