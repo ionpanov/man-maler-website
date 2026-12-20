@@ -86,3 +86,39 @@ The JavaScript client hydrates the existing HTML, preserving navigation, languag
 switching and contact forms. Main content is visible even with JavaScript disabled.
 
 Run `npm run verify:seo` after building to validate all generated pages.
+
+## Danish quote assistant
+
+The optional helper on `/kontakt` uses local Danish rules and quick replies.
+It has no external model, access to customer records, pricing data or calendar.
+Only recognised job details are transferred to the editable form. Free text can
+be misunderstood, so the customer checks the scope and contact details before
+confirming. Only then can the existing upload and contact requests run.
+Closing the dialog discards the chat. The ordinary form remains available.
+
+### Local checks
+
+1. Run `npm ci` and `npm run dev -- --host 127.0.0.1`. Open `/kontakt` and choose
+   **Få hjælp til din forespørgsel**. Local development shows the helper.
+2. Try “Jeg skal have malet vægge og lofter i min lejlighed på 80 m² i 2630.
+   Kan jeg få rabat?” Select a smaller job, then ask “Kan jeg booke i morgen?”
+   Check the surfaces and date after choosing **Brug i formularen**.
+3. Use fictitious data in the isolated test. Run `npm test` for conversation,
+   configuration and mock mail tests. Run `npx playwright install chromium`
+   once, or set `CHROMIUM_PATH` to an installed executable. Then run
+   `node scripts/verify-quote.mjs`. This starts its own local server and
+   intercepts outbound requests, including uploads and email submissions.
+4. Run `npm run build`, `npm run verify:seo` and `npm run verify:hydration`.
+
+### Deployment controls
+
+Production builds omit the helper by default. After approval, set the public
+build switch `VITE_QUOTE_ASSISTANT=true` only in the desired environment and
+rebuild. The contact page also checks `GET /api/quote-assistant` at runtime.
+It returns only a readiness flag and fails closed if any required setting is
+absent. It checks presence, not mail delivery or storage permissions.
+
+Keep `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_TO` and
+`BLOB_READ_WRITE_TOKEN` in the hosting provider's server settings. Never put
+their values in version control or in variables with the `VITE_` prefix.
+Removing the public switch and rebuilding disables the helper.
