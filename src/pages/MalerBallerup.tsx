@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 import HreflangLinks from "@/components/HreflangLinks";
+import PriceTable from "@/components/PriceTable";
+import { PRICES_COMMON, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
 import { Helmet } from "react-helmet-async";
 import AnimatedSection from "@/components/AnimatedSection";
 import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
@@ -65,8 +67,32 @@ const FAQS = [
     a: "Ja, vi udfører erhvervsmaling til kontorer, butikker og erhvervslokaler i Ballerup, ofte planlagt uden for normal arbejdstid for at undgå at forstyrre driften.",
   },
   {
-    q: "Hvad koster malerarbejde i Ballerup?",
-    a: "Prisen afhænger af opgavens omfang, overfladernes stand og materialevalg. Vi giver altid et gratis og uforpligtende tilbud, efter vi har set eller fået beskrevet opgaven.",
+    q: "Hvad koster en maler i Ballerup?",
+    a: "Prisen afhænger af vægfladen, antal lofter og underlagets stand. Vægge koster 65–150 kr./m² og lofter 115 kr./m² (inkl. moms), og fjernelse af almindeligt tapet er 155 kr./m². Send billeder og mål, så får du et samlet tilbud inden for 24 timer.",
+  },
+  {
+    q: "Hvad er prisen for en maler pr. m² i Ballerup?",
+    a: "Maling af vægge (2 strøg) koster 65–150 kr. pr. m², maling af lofter 115 kr. pr. m², og spartling af vægge fra 85 kr. pr. m². Alle priser er inkl. 25 % moms. Hvor i intervallet prisen lander, afhænger af underlag, farveskift og adgangsforhold.",
+  },
+  {
+    q: "Hvad er timeprisen for en maler i Ballerup?",
+    a: "Vores timepriser ligger mellem 593,75 og 812,50 kr. inkl. moms, afhængigt af arbejdet. Fx er timeprisen 625 kr. for maling af vægge og 687,50 kr. for spartling af vægge. Se hele listen på prissiden.",
+  },
+  {
+    q: "Hvad koster det at male en lejlighed i Ballerup?",
+    a: "Tag prisen pr. m² og gang med de vægge og lofter, der skal males. Fx koster 20 m² væg 1.300–3.000 kr. (65–150 kr./m²), og 20 m² loft koster 2.300 kr. (115 kr./m²), begge inkl. moms. Døre og karme koster 700 kr. pr. stk. i hvid. Send billeder og mål for et samlet tilbud.",
+  },
+  {
+    q: "Hvad koster det at få malet et hus på 100 m² i Ballerup?",
+    a: "Det afhænger af, hvor mange kvadratmeter væg og loft der skal males, og hvor meget forarbejde der er. Bruger du priserne pr. m² ovenfor, kan du regne et overslag ud. Facademaling prissættes efter besigtigelse. Send billeder og mål, så får du et gratis og uforpligtende tilbud.",
+  },
+  {
+    q: "Hvordan finder jeg en billig maler i Ballerup?",
+    a: "Sammenlign det samme: antal strøg, om spartling og tapetfjernelse er med, og om prisen er inkl. moms. Vores priser står åbent på prissiden, så du kan se dem, før du kontakter os.",
+  },
+  {
+    q: "Maler I også til entreprenører og boligforeninger i Ballerup?",
+    a: "Ja. Vi kan stille malere eller et helt malerhold til rådighed for entreprenører og boligforeninger, eller tage hele malerarbejdet som underentreprenør. Læs mere under B2B.",
   },
   {
     q: "Kan I male efter virksomhedens brandfarver?",
@@ -78,38 +104,57 @@ const FAQS = [
   },
 ];
 
+const TITLE = "Maler Ballerup | Priser fra 65 kr./m² – MAN MALER";
+const DESCRIPTION =
+  "Maler i Ballerup: se priser på maling af vægge og lofter fra 65 kr./m² inkl. moms. Send billeder og få et gratis tilbud inden for 24 timer.";
+
 export default function MalerBallerup() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Malerarbejde i Ballerup",
+    serviceType: "Malerarbejde",
+    url: "https://manmaler.dk/maler-ballerup",
+    provider: { "@id": "https://manmaler.dk/#organization" },
+    areaServed: { "@type": "City", name: "Ballerup" },
+    hasOfferCatalog: priceOfferCatalog(PRICES_COMMON),
+  };
+
   return (
     <>
       <HreflangLinks daPath="/maler-ballerup" lang="da" />
       <Helmet>
-        <title>Maler i Ballerup – flytning og renovering | MAN MALER</title>
-        <meta
-          name="description"
-          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
-        />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
         <meta
           name="keywords"
-          content="maler ballerup, malerfirma ballerup, indvendig maling ballerup, facademaling ballerup, maler skovlunde, maler måløv, erhvervsmaling kontor"
+          content="maler ballerup, malerfirma ballerup, billig maler ballerup, maling af lejlighed ballerup, maler ballerup pris, maler priser ballerup, maler skovlunde, maler måløv, erhvervsmaling ballerup, malerarbejde pris ballerup"
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-ballerup" />
 
-        <meta property="og:title" content="Maler i Ballerup – flytning og renovering | MAN MALER" />
-        <meta
-          property="og:description"
-          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
-        />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-ballerup" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler i Ballerup – flytning og renovering | MAN MALER" />
-        <meta
-          name="twitter:description"
-          content="Få hjælp til istandsættelse ved fraflytning i Ballerup, Skovlunde eller Måløv. Send datoer og krav til vægge, gulve og træværk for et skriftligt tilbud."
-        />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
 
       {/* HERO */}
@@ -344,7 +389,7 @@ export default function MalerBallerup() {
             </div>
 
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              MAN MALER: fra kontormaling til private boliger
+              Malerfirma i Ballerup: fra kontormaling til private boliger
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
@@ -423,7 +468,75 @@ export default function MalerBallerup() {
         </div>
       </section>
 
+      {/* LEJLIGHED, FRAFLYTNING, B2B */}
+      <section className="py-20 px-6 bg-card">
+        <div className="max-w-4xl mx-auto">
+          <AnimatedSection>
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
+              Maling af lejlighed og flyttelejlighed i Ballerup
+            </h2>
+            <div className="space-y-5 text-muted-foreground leading-relaxed mb-10">
+              <p>
+                Vi maler lejligheder i Ballerup, Skovlunde og Måløv: vægge, lofter, døre og lister. Skal lejligheden
+                afleveres, kan vi tage både maling og de mindre reparationer, som udlejer kræver. Læs mere om vores{" "}
+                <Link to="/ydelser/maling-ved-fraflytning" className="text-primary hover:underline">
+                  maling og istandsættelse ved fraflytning
+                </Link>{" "}
+                og om{" "}
+                <Link to="/ydelser/mindre-reparationer" className="text-primary hover:underline">
+                  mindre reparationer
+                </Link>{" "}
+                af huller og skader.
+              </p>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
+              Maler til entreprenører og boligforeninger i Ballerup
+            </h2>
+            <div className="space-y-5 text-muted-foreground leading-relaxed">
+              <p>
+                Ud over kontorer og butikker, som du kan læse om under{" "}
+                <Link to="/ydelser/erhvervsmaling" className="text-primary hover:underline">erhvervsmaling</Link>, kan
+                vi stille malere eller et helt malerhold til rådighed for entreprenører og boligforeninger, eller tage
+                hele malerarbejdet som underentreprenør. Se{" "}
+                <Link to="/b2b" className="text-primary hover:underline">leje af malere til firmaer og entreprenører</Link>.
+              </p>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       <NearbyAreas current="/maler-ballerup" />
+
+      {/* PRIS */}
+      <section id="ballerup-priser" className="py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <AnimatedSection>
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-foreground">
+              Hvad koster en maler i Ballerup?
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              Priserne er de samme i Ballerup som i resten af København og på Sjælland. Her er de mest almindelige
+              opgaver. Priserne er i danske kroner inkl. 25 % moms og vejledende, for den endelige pris afhænger af
+              opgaven. Timepriserne ligger mellem 593,75 og 812,50 kr. inkl. moms, afhængigt af arbejdet. Facademaling
+              prissættes efter besigtigelse.
+            </p>
+            <div className="mb-6">
+              <PriceTable rows={PRICES_COMMON} />
+            </div>
+            <p className="text-sm text-muted-foreground mb-8">
+              Se alle priser, også på spartling, tapet, døre og reparationer, på{" "}
+              <Link to={PRICE_PATH} className="text-primary hover:underline">prissiden</Link>.
+            </p>
+            <Link
+              to="/kontakt"
+              className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-all duration-300"
+            >
+              Få et gratis tilbud
+            </Link>
+          </AnimatedSection>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="py-20 px-6 bg-card">

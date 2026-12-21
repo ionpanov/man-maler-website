@@ -7,12 +7,16 @@ import renovationImg from "@/assets/renovation.webp";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import NearbyAreas from "@/components/NearbyAreas";
 import HreflangLinks from "@/components/HreflangLinks";
+import PriceTable from "@/components/PriceTable";
+import { PRICES_COMMON, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
 import { EN_ROUTES, ORIGIN, langPath } from "@/lib/enRoutes";
 
 const DA_PATH = "/maler-ballerup";
 const L = (daPath: string) => langPath(daPath, "en");
 const URL = `${ORIGIN}${EN_ROUTES[DA_PATH]}`;
-const TITLE = "Painter Ballerup | Painting Company, Offices & Business";
+const TITLE = "Painter Ballerup | Prices from 65 DKK/m² – MAN MALER";
+const DESCRIPTION =
+  "Painter in Ballerup: see prices for painting walls and ceilings from 65 DKK/m² incl. VAT. Send photos and get a free quote within 24 hours.";
 
 const AREAS = [
   "Ballerup by", "Skovlunde", "Måløv", "Smørum", "Tapeten", "Egebjerg",
@@ -71,8 +75,32 @@ const FAQS = [
     a: "Yes, we do commercial painting for offices, shops and business premises in Ballerup, often planned outside normal working hours to avoid disturbing operations.",
   },
   {
-    q: "What does painting work cost in Ballerup?",
-    a: "The price depends on the scope of the job, the condition of the surfaces and the choice of materials. We always give a free, no-obligation quote once we have seen or had the job described.",
+    q: "What does a painter cost in Ballerup?",
+    a: "The price depends on the wall area, the number of ceilings and the condition of the surfaces. Walls cost 65–150 DKK/m² and ceilings 115 DKK/m² (incl. VAT), and removing standard wallpaper is 155 DKK/m². Send photos and measurements and you get a combined quote within 24 hours.",
+  },
+  {
+    q: "What is the price of a painter per m² in Ballerup?",
+    a: "Painting walls (2 coats) costs 65–150 DKK per m², painting ceilings 115 DKK per m², and filling walls from 85 DKK per m². All prices include 25% VAT. Where in the range the price lands depends on the surface, colour change and access.",
+  },
+  {
+    q: "What is a painter's hourly rate in Ballerup?",
+    a: "Our hourly rates are between 593.75 and 812.50 DKK incl. VAT, depending on the work. For example, the hourly rate is 625 DKK for painting walls and 687.50 DKK for filling walls. See the full list on the prices page.",
+  },
+  {
+    q: "What does it cost to paint an apartment in Ballerup?",
+    a: "Take the price per m² and multiply by the walls and ceilings to be painted. For example, 20 m² of wall costs 1,300–3,000 DKK (65–150 DKK/m²), and 20 m² of ceiling costs 2,300 DKK (115 DKK/m²), both incl. VAT. Doors and frames cost 700 DKK each in white. Send photos and measurements for a combined quote.",
+  },
+  {
+    q: "What does it cost to have a 100 m² house painted in Ballerup?",
+    a: "It depends on how many square metres of wall and ceiling are to be painted and how much preparation is needed. Using the prices per m² above you can work out an estimate. Facade painting is priced after a visit. Send photos and measurements and you get a free, no-obligation quote.",
+  },
+  {
+    q: "How do I find a cheap painter in Ballerup?",
+    a: "Compare like with like: the number of coats, whether filling and wallpaper removal are included, and whether the price includes VAT. Our prices are published openly on the prices page, so you can see them before you contact us.",
+  },
+  {
+    q: "Do you also paint for contractors and housing associations in Ballerup?",
+    a: "Yes. We can provide painters or a whole painting team for contractors and housing associations, or take on the entire painting job as a subcontractor. Read more under B2B.",
   },
   {
     q: "Can you paint in the company's brand colours?",
@@ -85,37 +113,52 @@ const FAQS = [
 ];
 
 export default function MalerBallerupEn() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Painting in Ballerup",
+    serviceType: "Painting",
+    url: URL,
+    provider: { "@id": `${ORIGIN}/#organization` },
+    areaServed: { "@type": "City", name: "Ballerup" },
+    hasOfferCatalog: priceOfferCatalog(PRICES_COMMON, "en"),
+  };
+
   return (
     <>
       <HreflangLinks daPath={DA_PATH} lang="en" />
       <Helmet>
         <title>{TITLE}</title>
-        <meta
-          name="description"
-          content="Painter in Ballerup for office companies, houses and terraced houses. Interior painting in brand colours, facade painting and commercial painting. Free quote."
-        />
+        <meta name="description" content={DESCRIPTION} />
         <meta
           name="keywords"
-          content="painter ballerup, painting company ballerup, interior painting ballerup, facade painting ballerup, painter skovlunde, painter måløv, commercial office painting"
+          content="painter ballerup, painting company ballerup, cheap painter ballerup, apartment painting ballerup, painter ballerup price, painter prices ballerup, painter skovlunde, painter måløv, commercial painting ballerup"
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={URL} />
 
         <meta property="og:title" content={TITLE} />
-        <meta
-          property="og:description"
-          content="Professional painting company in Ballerup. Interior painting, facade painting, renovation and commercial painting. Free, no-obligation quote."
-        />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={URL} />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
-        <meta
-          name="twitter:description"
-          content="Professional painting company in Ballerup. Free, no-obligation quote."
-        />
+        <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
 
       {/* HERO */}
@@ -368,7 +411,7 @@ export default function MalerBallerupEn() {
             </div>
 
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              MAN MALER: from office painting to private homes
+              Painting company in Ballerup: from office painting to private homes
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
@@ -446,7 +489,76 @@ export default function MalerBallerupEn() {
         </div>
       </section>
 
+      {/* APARTMENTS, MOVE-OUT, B2B */}
+      <section className="py-20 px-6 bg-card">
+        <div className="max-w-4xl mx-auto">
+          <AnimatedSection>
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
+              Painting apartments and move-out apartments in Ballerup
+            </h2>
+            <div className="space-y-5 text-muted-foreground leading-relaxed mb-10">
+              <p>
+                We paint apartments in Ballerup, Skovlunde and Måløv: walls, ceilings, doors and trim. If the
+                apartment has to be handed back, we can take both the painting and the minor repairs the landlord
+                requires. Read more about our{" "}
+                <Link to={L("/ydelser/maling-ved-fraflytning")} className="text-primary hover:underline">
+                  move-out painting and restoration
+                </Link>{" "}
+                and{" "}
+                <Link to={L("/ydelser/mindre-reparationer")} className="text-primary hover:underline">
+                  minor repairs
+                </Link>{" "}
+                of holes and damage.
+              </p>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
+              Painters for contractors and housing associations in Ballerup
+            </h2>
+            <div className="space-y-5 text-muted-foreground leading-relaxed">
+              <p>
+                Besides offices and shops, which you can read about under{" "}
+                <Link to={L("/ydelser/erhvervsmaling")} className="text-primary hover:underline">commercial painting</Link>,
+                we can provide painters or a whole painting team for contractors and housing associations, or take
+                on the entire painting job as a subcontractor. See{" "}
+                <Link to={L("/b2b")} className="text-primary hover:underline">painters for hire for businesses and contractors</Link>.
+              </p>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       <NearbyAreas current={DA_PATH} lang="en" />
+
+      {/* PRICES */}
+      <section id="ballerup-prices" className="py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <AnimatedSection>
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-foreground">
+              What does a painter cost in Ballerup?
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              Prices are the same in Ballerup as in the rest of Copenhagen and Zealand. Here are the most common
+              jobs. Prices are in Danish kroner incl. 25% VAT and indicative, because the final price depends on the
+              job. Hourly rates are between 593.75 and 812.50 DKK incl. VAT, depending on the work. Facade painting
+              is priced after a visit.
+            </p>
+            <div className="mb-6">
+              <PriceTable rows={PRICES_COMMON} lang="en" />
+            </div>
+            <p className="text-sm text-muted-foreground mb-8">
+              See all prices, including filling, wallpaper, doors and repairs, on the{" "}
+              <Link to={L(PRICE_PATH)} className="text-primary hover:underline">prices page</Link>.
+            </p>
+            <Link
+              to="/kontakt"
+              className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-all duration-300"
+            >
+              Get a free quote
+            </Link>
+          </AnimatedSection>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="py-20 px-6 bg-card">
