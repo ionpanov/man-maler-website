@@ -7,12 +7,16 @@ import exteriorImg from "@/assets/exterior.webp";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import NearbyAreas from "@/components/NearbyAreas";
 import HreflangLinks from "@/components/HreflangLinks";
+import PriceTable from "@/components/PriceTable";
+import { PRICES_COMMON, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
 import { EN_ROUTES, ORIGIN, langPath } from "@/lib/enRoutes";
 
 const DA_PATH = "/maler-roskilde";
 const L = (daPath: string) => langPath(daPath, "en");
 const URL = `${ORIGIN}${EN_ROUTES[DA_PATH]}`;
-const TITLE = "Painter Roskilde | Interior Painting & Free Quote";
+const TITLE = "Painter Roskilde | Prices from 65 DKK/m² – MAN MALER";
+const DESCRIPTION =
+  "Painter in Roskilde: see prices for painting walls and ceilings from 65 DKK/m² incl. VAT. Send photos and get a free quote within 24 hours.";
 
 const AREAS = [
   "Roskilde by", "Viby Sjælland", "Vindinge", "Svogerslev",
@@ -33,8 +37,32 @@ const FAQS = [
     a: "Yes, we cover all of Roskilde Municipality and the surrounding areas — including Viby Sjælland, Vindinge, Svogerslev, Himmelev and Jyllinge.",
   },
   {
-    q: "What does it cost to have a house painted in Roskilde?",
-    a: "The price depends on the size of the house, the condition of the surfaces and how much preparation is needed. We always give a free, no-obligation quote once we have seen the job.",
+    q: "What does a painter cost in Roskilde?",
+    a: "The price depends on the wall area, the number of ceilings and the condition of the surfaces. Walls cost 65–150 DKK/m² and ceilings 115 DKK/m² (incl. VAT), and removing standard wallpaper is 155 DKK/m². Send photos and measurements and you get one overall quote within 24 hours.",
+  },
+  {
+    q: "What is the price of a painter per m² in Roskilde?",
+    a: "Painting walls (2 coats) costs 65–150 DKK per m², painting ceilings 115 DKK per m², and filling walls from 85 DKK per m². All prices include 25% VAT. Where in the range the price lands depends on the surface, any colour change and access.",
+  },
+  {
+    q: "What is the hourly rate of a painter in Roskilde?",
+    a: "Our hourly rates are between 593.75 and 812.50 DKK incl. VAT, depending on the work. For example, the hourly rate is 625 DKK for painting walls and 687.50 DKK for filling walls. See the full list on the prices page.",
+  },
+  {
+    q: "What does it cost to have a house or villa painted in Roskilde?",
+    a: "It depends on how many square metres of wall and ceiling need painting and how much preparation there is. Take the prices per m² above and multiply by the surfaces to be painted. Facade painting is priced after a visit. Send photos and measurements and you get a free, no-obligation quote.",
+  },
+  {
+    q: "How do I find a cheap painter in Roskilde?",
+    a: "Compare like with like: the number of coats, whether filling and wallpaper removal are included, and whether the price includes VAT. Our prices are shown openly on the prices page, so you can see them before you contact us.",
+  },
+  {
+    q: "Where can I find a painting company in Roskilde?",
+    a: "MAN MALER is based in Hedehusene, close to Roskilde, and comes out to the whole Roskilde area. You can send photos through the contact form and get a reply within 24 hours.",
+  },
+  {
+    q: "Do you paint for housing associations, businesses and contractors in Roskilde?",
+    a: "Yes. We paint offices, shops and common areas, and we can provide painters or a whole painting team to contractors and housing associations. Read more under B2B.",
   },
   {
     q: "Can you do outdoor and indoor jobs at the same time?",
@@ -91,37 +119,52 @@ const MALING_TABLE = [
 ];
 
 export default function MalerRoskildeEn() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Painting in Roskilde",
+    serviceType: "Painting",
+    url: URL,
+    provider: { "@id": `${ORIGIN}/#organization` },
+    areaServed: { "@type": "City", name: "Roskilde" },
+    hasOfferCatalog: priceOfferCatalog(PRICES_COMMON, "en"),
+  };
+
   return (
     <>
       <HreflangLinks daPath={DA_PATH} lang="en" />
       <Helmet>
         <title>{TITLE}</title>
-        <meta
-          name="description"
-          content="Get help choosing a painter in Roskilde, defining the scope of work and judging quotes for interior painting, move-out painting and facades."
-        />
+        <meta name="description" content={DESCRIPTION} />
         <meta
           name="keywords"
-          content="painter roskilde, painting company roskilde, interior painting roskilde, facade painting roskilde, painter viby sjælland, painter vindinge"
+          content="painter roskilde, painting company roskilde, painter roskilde price, cheap painter roskilde, facade painting roskilde, commercial painter roskilde, painter housing association roskilde, move-out painting roskilde"
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href={URL} />
 
         <meta property="og:title" content={TITLE} />
-        <meta
-          property="og:description"
-          content="Professional painting company in Roskilde. Interior painting, facade painting, renovation and commercial painting. Free, no-obligation quote."
-        />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={URL} />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={TITLE} />
-        <meta
-          name="twitter:description"
-          content="Professional painting company in Roskilde. Free, no-obligation quote."
-        />
+        <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
 
       {/* HERO */}
@@ -397,7 +440,7 @@ export default function MalerRoskildeEn() {
             </div>
 
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              MAN MALER: your experienced and thorough painter in Roskilde
+              Painting company in Roskilde: experienced and thorough painters
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed mb-8">
               <p>
@@ -459,7 +502,7 @@ export default function MalerRoskildeEn() {
             </ul>
 
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Painting when moving out: quotes and quality
+              Move-out painting in Roskilde: quotes and quality
             </h2>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
@@ -486,6 +529,33 @@ export default function MalerRoskildeEn() {
                 So book in good time, especially around the turn of the
                 month, and always keep written records of the agreement, the
                 price and the work done.
+              </p>
+              <p>
+                Read more about our{" "}
+                <Link to={L("/ydelser/maling-ved-fraflytning")} className="text-primary hover:underline">
+                  move-out painting and repairs
+                </Link>{" "}
+                and about{" "}
+                <Link to={L("/ydelser/mindre-reparationer")} className="text-primary hover:underline">
+                  minor repairs
+                </Link>{" "}
+                of holes and damage before the apartment is handed back.
+              </p>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mt-12 mb-6 text-card-foreground">
+              Painter for businesses, housing associations and contractors in Roskilde
+            </h2>
+            <div className="space-y-5 text-muted-foreground leading-relaxed">
+              <p>
+                We also paint offices, shops and common areas in Roskilde and can plan the work outside opening
+                hours. Read more about our{" "}
+                <Link to={L("/ydelser/erhvervsmaling")} className="text-primary hover:underline">commercial painting</Link>.
+              </p>
+              <p>
+                If you are a contractor or manage a housing association, we can provide painters or a whole
+                painting team, or take on the whole painting job as a subcontractor. See{" "}
+                <Link to={L("/b2b")} className="text-primary hover:underline">painters for hire for businesses and contractors</Link>.
               </p>
             </div>
           </AnimatedSection>
@@ -540,6 +610,36 @@ export default function MalerRoskildeEn() {
       </section>
 
       <NearbyAreas current={DA_PATH} lang="en" />
+
+      {/* PRICES */}
+      <section id="roskilde-prices" className="py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <AnimatedSection>
+            <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-foreground">
+              What does a painter cost in Roskilde?
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              Prices are the same in Roskilde as in the rest of Copenhagen and Zealand. Here are the most common
+              jobs. Prices are in Danish kroner incl. 25% VAT and indicative, because the final price depends on the
+              job. Hourly rates are between 593.75 and 812.50 DKK incl. VAT, depending on the work. Facade painting
+              is priced after a visit.
+            </p>
+            <div className="mb-6">
+              <PriceTable rows={PRICES_COMMON} lang="en" />
+            </div>
+            <p className="text-sm text-muted-foreground mb-8">
+              See all prices, including filling, wallpaper, doors and repairs, on the{" "}
+              <Link to={L(PRICE_PATH)} className="text-primary hover:underline">prices page</Link>.
+            </p>
+            <Link
+              to="/kontakt"
+              className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:scale-105 transition-all duration-300"
+            >
+              Get a free quote
+            </Link>
+          </AnimatedSection>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="py-20 px-6 bg-card">
