@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import PriceTable from "@/components/PriceTable";
-import { PRICES_COMMON, PRICE_PATH } from "@/lib/prices";
+import { PRICES_COMMON, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
 import { NEARBY, cityByPath } from "@/lib/cities";
 import { langPath } from "@/lib/enRoutes";
 import { Helmet } from "react-helmet-async";
@@ -64,8 +64,24 @@ const FAQS = [
     a: "Yes, we do facade painting and exterior maintenance on buildings in Frederiksberg, including preparing older surfaces before painting.",
   },
   {
-    q: "What does it cost to have an apartment painted?",
-    a: "The price depends on the size and condition of the apartment. We always give a free, no-obligation quote once we have seen the job or had it described to us.",
+    q: "What does it cost to have an apartment painted in Frederiksberg?",
+    a: "The price depends on the wall area, the number of ceilings and the condition of the surfaces. Walls cost 65–150 DKK/m² and ceilings 115 DKK/m² (incl. VAT), and removing standard wallpaper is 155 DKK/m². Send photos and measurements and you get a free, no-obligation quote within 24 hours.",
+  },
+  {
+    q: "What does a painter cost per m² in Frederiksberg?",
+    a: "Painting walls (2 coats) costs 65–150 DKK per m², painting ceilings 115 DKK per m², and filling walls from 85 DKK per m². All prices include 25% VAT. The difference depends on the condition of the surface and whether preparation is needed, which is common in older apartments.",
+  },
+  {
+    q: "What is a painter's hourly rate in Frederiksberg?",
+    a: "Our hourly rates are between 593.75 and 812.50 DKK incl. VAT, depending on the work. For example, the hourly rate is 625 DKK for painting walls and 687.50 DKK for filling walls. See the full list on the price page.",
+  },
+  {
+    q: "Can you paint a move-out apartment in Frederiksberg?",
+    a: "Yes. Painting a move-out apartment is priced from the same price list as other interior painting, and we can adapt the work to the move-out or move-in date. Send the dates and photos of the apartment and we will give you a quote.",
+  },
+  {
+    q: "How do I find a cheap painter in Frederiksberg?",
+    a: "Compare like with like: the number of coats, whether filling and wallpaper removal are included, and whether the price includes VAT. Our prices are published openly on the price page, so you can see them before contacting us.",
   },
   {
     q: "Can you paint around stucco ceilings without damaging them?",
@@ -115,10 +131,33 @@ function NearbyAreasEn({ current }: { current: string }) {
 }
 
 export default function MalerFrederiksbergEn() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Painting in Frederiksberg",
+    serviceType: "Painting",
+    url: URL,
+    provider: { "@id": "https://manmaler.dk/#organization" },
+    areaServed: { "@type": "City", name: "Frederiksberg" },
+    hasOfferCatalog: priceOfferCatalog(PRICES_COMMON, "en"),
+  };
+
   return (
     <>
       <HreflangLinks daPath={DA_PATH} lang="en" />
       <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <title>{TITLE}</title>
         <meta
           name="description"

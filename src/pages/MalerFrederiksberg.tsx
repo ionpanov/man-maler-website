@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import HreflangLinks from "@/components/HreflangLinks";
 import PriceTable from "@/components/PriceTable";
-import { PRICES_COMMON, PRICE_PATH } from "@/lib/prices";
+import { PRICES_COMMON, PRICE_PATH, priceOfferCatalog } from "@/lib/prices";
 import { Helmet } from "react-helmet-async";
 import AnimatedSection from "@/components/AnimatedSection";
 import { CheckCircle, MapPin, Clock, ShieldCheck } from "lucide-react";
@@ -64,8 +64,24 @@ const FAQS = [
     a: "Ja, vi udfører facademaling og udvendig vedligeholdelse på ejendomme på Frederiksberg, herunder klargøring af ældre overflader før maling.",
   },
   {
-    q: "Hvad koster det at få malet en lejlighed?",
-    a: "Prisen afhænger af lejlighedens størrelse og stand. Vi giver altid et gratis og uforpligtende tilbud, efter vi har set opgaven eller fået den beskrevet.",
+    q: "Hvad koster det at få malet en lejlighed på Frederiksberg?",
+    a: "Prisen afhænger af vægfladen, antal lofter og underlagets stand. Vægge koster 65–150 kr./m² og lofter 115 kr./m² (inkl. moms), og fjernelse af almindeligt tapet er 155 kr./m². Send billeder og mål, så får du et gratis og uforpligtende tilbud inden for 24 timer.",
+  },
+  {
+    q: "Hvad er prisen for en maler pr. m² på Frederiksberg?",
+    a: "Maling af vægge (2 strøg) koster 65–150 kr. pr. m², maling af lofter 115 kr. pr. m², og spartling af vægge fra 85 kr. pr. m². Alle priser er inkl. 25 % moms. Forskellen afhænger af underlagets stand og af, om der er behov for forarbejde, hvilket er almindeligt i ældre lejligheder.",
+  },
+  {
+    q: "Hvad er timeprisen for en maler på Frederiksberg?",
+    a: "Vores timepriser ligger mellem 593,75 og 812,50 kr. inkl. moms, afhængigt af arbejdet. Fx er timeprisen 625 kr. for maling af vægge og 687,50 kr. for spartling af vægge. Se hele listen på prissiden.",
+  },
+  {
+    q: "Kan I male en flyttelejlighed på Frederiksberg?",
+    a: "Ja. Maling af flyttelejlighed prissættes efter samme prisliste som øvrigt indvendigt malerarbejde, og vi kan tilpasse arbejdet efter dato for fraflytning eller indflytning. Send datoerne og billeder af lejligheden, så giver vi et tilbud.",
+  },
+  {
+    q: "Hvordan finder jeg en billig maler på Frederiksberg?",
+    a: "Sammenlign det samme: antal strøg, om spartling og tapetfjernelse er med, og om prisen er inkl. moms. Vores priser står åbent på prissiden, så du kan se dem, før du kontakter os.",
   },
   {
     q: "Kan I male rundt om stuklofter uden at ødelægge dem?",
@@ -77,38 +93,57 @@ const FAQS = [
   },
 ];
 
+const TITLE = "Maler Frederiksberg | Priser fra 65 kr./m² – MAN MALER";
+const DESCRIPTION =
+  "Maler på Frederiksberg: se priser på maling af lejlighed, vægge og lofter fra 65 kr./m² inkl. moms. Send billeder og få et gratis tilbud inden for 24 timer.";
+
 export default function MalerFrederiksberg() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Malerarbejde på Frederiksberg",
+    serviceType: "Malerarbejde",
+    url: "https://manmaler.dk/maler-frederiksberg",
+    provider: { "@id": "https://manmaler.dk/#organization" },
+    areaServed: { "@type": "City", name: "Frederiksberg" },
+    hasOfferCatalog: priceOfferCatalog(PRICES_COMMON),
+  };
+
   return (
     <>
       <HreflangLinks daPath="/maler-frederiksberg" lang="da" />
       <Helmet>
-        <title>Maler på Frederiksberg – lejligheder og træværk – MAN MALER</title>
-        <meta
-          name="description"
-          content="Skal du have malet på Frederiksberg? Vi vurderer vægge, lofter, stuk og paneler hver for sig. Send billeder og få et tilbud på din lejlighed."
-        />
+        <title>{TITLE}</title>
+        <meta name="description" content={DESCRIPTION} />
         <meta
           name="keywords"
-          content="maler frederiksberg, malerfirma frederiksberg, indvendig maling frederiksberg, facademaling frederiksberg, maler solbjerg, maler flintholm"
+          content="maler frederiksberg, maler på frederiksberg, malerfirma frederiksberg, billig maler frederiksberg, maling af lejlighed frederiksberg, maling af flyttelejlighed frederiksberg, maler pris frederiksberg"
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://manmaler.dk/maler-frederiksberg" />
 
-        <meta property="og:title" content="Maler på Frederiksberg – lejligheder og træværk – MAN MALER" />
-        <meta
-          property="og:description"
-          content="Skal du have malet på Frederiksberg? Vi vurderer vægge, lofter, stuk og paneler hver for sig. Send billeder og få et tilbud på din lejlighed."
-        />
+        <meta property="og:title" content={TITLE} />
+        <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://manmaler.dk/maler-frederiksberg" />
         <meta property="og:image" content="https://manmaler.dk/og-image.jpg" />
 
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Maler på Frederiksberg – lejligheder og træværk – MAN MALER" />
-        <meta
-          name="twitter:description"
-          content="Skal du have malet på Frederiksberg? Vi vurderer vægge, lofter, stuk og paneler hver for sig. Send billeder og få et tilbud på din lejlighed."
-        />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
       </Helmet>
 
       {/* HERO */}
@@ -152,8 +187,13 @@ export default function MalerFrederiksberg() {
         <div className="max-w-4xl mx-auto">
           <AnimatedSection>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-card-foreground">
-              Malerfirma med kendskab til Frederiksberg
+              Malerfirma på Frederiksberg med kendskab til ældre ejendomme
             </h2>
+            <p className="text-muted-foreground mb-4">
+              MAN MALER er et malerfirma, der maler lejligheder og ejendomme på
+              Frederiksberg. Priserne står åbent på siden, og du får et gratis
+              og uforpligtende tilbud inden for 24 timer.
+            </p>
             <p className="text-muted-foreground mb-4">
               Frederiksberg er tæt bebygget og kendetegnet ved mange ældre
               etageejendomme med stuklofter, høje paneler og karakteristiske
@@ -236,7 +276,7 @@ export default function MalerFrederiksberg() {
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-card-foreground">
-              Indendørs maling af lejligheder
+              Maling af lejlighed og flyttelejlighed på Frederiksberg
             </h2>
             <p className="text-muted-foreground mb-4">
               Mange af vores opgaver på Frederiksberg handler om indendørs
@@ -244,9 +284,21 @@ export default function MalerFrederiksberg() {
               med respekt for ældre bygningsdetaljer som stuklofter og
               gerichter.
             </p>
-            <p className="text-muted-foreground mb-6">
+            <p className="text-muted-foreground mb-4">
               Vi klargør altid overfladerne grundigt før maling, så
               resultatet bliver holdbart og professionelt.
+            </p>
+            <p className="text-muted-foreground mb-6">
+              Skal lejligheden males før indflytning eller ved fraflytning,
+              tilpasser vi arbejdet efter datoerne. Læs mere om{" "}
+              <Link to="/ydelser/maling-ved-fraflytning" className="text-primary hover:underline">
+                maling ved fraflytning
+              </Link>{" "}
+              eller{" "}
+              <Link to="/ydelser/indendoers-maling#lejlighed" className="text-primary hover:underline">
+                indvendig maling af lejlighed
+              </Link>
+              .
             </p>
             <Link
               to="/referencer"
@@ -367,7 +419,8 @@ export default function MalerFrederiksberg() {
               Priserne er de samme på Frederiksberg som i resten af København og på Sjælland. Her er de mest
               almindelige opgaver. Priserne er i danske kroner inkl. 25 % moms og vejledende, for den endelige pris
               afhænger af opgaven. I ældre lejligheder med stuklofter, tapet og høje lofter kan forarbejdet fylde
-              mere, så send gerne billeder.
+              mere, så send gerne billeder. Timepriserne ligger mellem 593,75 og 812,50 kr. inkl. moms,
+              afhængigt af arbejdet.
             </p>
             <div className="mb-6">
               <PriceTable rows={PRICES_COMMON} />
